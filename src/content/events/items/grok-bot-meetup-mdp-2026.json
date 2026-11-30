@@ -6,9 +6,18 @@
   "endDate": "2026-11-27T21:00:00-03:00",
   "venue": "UTN FRMdP · Av. Dorrego 281",
   "city": "Mar del Plata",
-  "hosts": ["Luigi Canoro", "Franco Petruccelli"],
+  "hosts": [
+    "Luigi Canoro",
+    "Franco Petruccelli",
+    "Cristian Fontana",
+    "Yamil Buabud"
+  ],
   "lumaUrl": "https://luma.com/fktjzk1y",
-  "tags": ["meetup", "IA", "taller"],
+  "tags": [
+    "meetup",
+    "IA",
+    "taller"
+  ],
   "tier": "community",
-  "verifiedAt": "2026-10-28"
+  "verifiedAt": "2026-11-30"
 }
