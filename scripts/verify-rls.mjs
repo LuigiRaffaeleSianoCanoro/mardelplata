@@ -105,6 +105,16 @@ async function main() {
     issues++;
   }
 
+  const qrCol = await rest("/rest/v1/profiles_public?select=qr_code&limit=1", {
+    key: anon,
+  });
+  if (qrCol.status >= 400) {
+    pass("columna qr_code no expuesta en profiles_public");
+  } else {
+    fail("profiles_public podría exponer qr_code");
+    issues++;
+  }
+
   // ── Test 4: service role puede listar admins (sanity) ───────────────────
   header("Test 4: service role — conteo de admins");
   const admins = await rest(
