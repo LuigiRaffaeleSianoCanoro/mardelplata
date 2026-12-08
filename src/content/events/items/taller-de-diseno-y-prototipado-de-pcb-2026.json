@@ -1,0 +1,21 @@
+{
+  "id": "taller-de-diseno-y-prototipado-de-pcb-2026",
+  "title": "Taller de diseño y prototipado de PCB",
+  "excerpt": "¡Llevá tus ideas de la protoboard a tu propio PCB! Taller de diseño y prototipado de placas de circuito impreso de señal mixta, en tres jornadas presenciales con KiCad y Altium Designer.",
+  "date": "2026-12-09T10:00:00-03:00",
+  "endDate": "2026-12-11T19:00:00-03:00",
+  "venue": "Aula 102 · Facultad de Ingeniería UNMDP · Av. Juan B. Justo 4302",
+  "city": "Mar del Plata",
+  "hosts": [
+    "Demian N. Mozo",
+    "IEEE UNMDP Student Branch"
+  ],
+  "lumaUrl": "https://luma.com/a9qwcwex",
+  "tags": [
+    "taller",
+    "universidad"
+  ],
+  "tier": "city",
+  "verifiedAt": "2026-12-08",
+  "price": "$5.000"
+}

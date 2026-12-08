@@ -1,0 +1,21 @@
+{
+  "id": "merry-shipmas-mar-del-plata-2026",
+  "title": "Merry Shipmas · Mar del Plata",
+  "excerpt": "MERRY SHIPMAS 🎄 La hackatón más nerd de Navidad. Esta es la edición Mar del Plata, junto a Mar del Plata Dev. Sábado 12 de diciembre, de 10:00 a 18:00.",
+  "date": "2026-12-12T10:00:00-03:00",
+  "endDate": "2026-12-12T18:00:00-03:00",
+  "venue": "UCIP · cowork (a confirmar)",
+  "city": "Mar del Plata",
+  "hosts": [
+    "NERDCONF",
+    "Mardevplata",
+    "Luigi Canoro"
+  ],
+  "lumaUrl": "https://luma.com/he0b0xco",
+  "tags": [
+    "hackatón",
+    "IA"
+  ],
+  "tier": "community",
+  "verifiedAt": "2026-12-08"
+}

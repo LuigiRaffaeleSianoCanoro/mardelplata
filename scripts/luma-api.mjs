@@ -13,6 +13,7 @@ export const LUMA_EXCLUDE_SLUGS = new Set([
   "uj5tsf5b", // Forward Watch Party (Basement MDP) — no aprobado para publicar
   "ot4itlsp", // MdP Data Challenge (16 oct 2026) — cancelado, página Luma eliminada
   "ux0x0sjg", // Meet Team1 — URL vieja eliminada; ahora luma.com/ggrzeglh
+  "akwp9rsf", // Especial Fin de Año ATEEZ — fan event, fuera de scope tech
 ]);
 
 export const EVENT_EXCLUDE_PATTERNS = [
