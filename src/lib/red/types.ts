@@ -82,13 +82,14 @@ export interface IdeaProjectLink {
 
 /** Card shape — project summary with derived counters. */
 export interface ProjectCardData extends Project {
-  followers_count: number;
+  /** Null cuando la cuenta no es legible para quien mira (el total vive en una tabla sin GRANT anónimo). */
+  followers_count: number | null;
   contributors_count: number;
 }
 
 /** Card shape — idea summary with counters and derived link counts. */
 export interface IdeaCardData extends Idea {
-  followers_count: number;
+  followers_count: number | null;
   projects_count: number;
 }
 

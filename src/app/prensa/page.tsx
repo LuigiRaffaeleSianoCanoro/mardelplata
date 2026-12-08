@@ -5,27 +5,21 @@ import PressCard from "@/components/prensa/PressCard";
 import ArchiveNotice from "@/components/prensa/ArchiveNotice";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
-import { ogImageUrl } from "@/lib/seo/site";
+import { pageMeta } from "@/lib/seo/site";
 import {
   getAllPressItems,
   getPressEventTags,
   hasArchive,
 } from "@/content/prensa";
 
-export const metadata: Metadata = {
-  title: "Prensa e histórico de la comunidad",
+export const metadata: Metadata = pageMeta({
+  title: "Prensa",
   description:
-    "Archivo público de notas periodísticas sobre Mar del Plata Dev, sus eventos y alianzas. Cada clipping conserva enlace al original y copia de respaldo.",
-  alternates: { canonical: "/prensa" },
-  openGraph: {
-    title: "Prensa e histórico — Mar del Plata Dev",
-    description:
-      "Notas de medios locales y gacetillas oficiales sobre la comunidad tech de Mar del Plata, con archivo de respaldo.",
-    url: "/prensa",
-    type: "website",
-    images: [ogImageUrl("Prensa e histórico", "Archivo de la comunidad")],
-  },
-};
+    "Archivo de notas sobre la comunidad tech de Mar del Plata. Cada clipping conserva el enlace al original y una copia de respaldo.",
+  path: "/prensa",
+  ogTitle: "Prensa e histórico",
+  ogEyebrow: "Archivo de la comunidad",
+});
 
 export default function PrensaPage() {
   const items = getAllPressItems();

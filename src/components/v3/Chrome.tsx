@@ -38,21 +38,28 @@ export function PiedraRoot({ page = true }: { page?: boolean }) {
   );
 }
 
-const PRIMARY: { href: string; label: string; match?: (p: string) => boolean }[] = [
-  { href: "/eventos", label: "Eventos", match: (p) => p.startsWith("/eventos") },
+const PRIMARY: { href: string; label: string; keywords?: string; match?: (p: string) => boolean }[] = [
+  { href: "/eventos", label: "Eventos", keywords: "UTN meetup hackathon calendario luma", match: (p) => p.startsWith("/eventos") },
   { href: "/?tab=comunidad", label: "Comunidad", match: (p) => p === "/" },
   { href: "/prensa", label: "Prensa", match: (p) => p.startsWith("/prensa") },
-  { href: "/bolsa", label: "Empleos", match: (p) => p.startsWith("/bolsa") || p.startsWith("/primer-trabajo") },
+  { href: "/bolsa", label: "Empleos", keywords: "trabajo bolsa freelance", match: (p) => p.startsWith("/bolsa") || p.startsWith("/primer-trabajo") },
 ];
 
-const MORE: { href: string; label: string; group: string }[] = [
+export type HeaderEvent = {
+  id: string;
+  title: string;
+  venue: string;
+  tags: string;
+};
+
+const MORE: { href: string; label: string; group: string; keywords?: string }[] = [
   { href: "/proyectos", label: "Proyectos", group: "Comunidad" },
   { href: "/red", label: "Red", group: "Comunidad" },
   { href: "/blog", label: "Lectura", group: "Comunidad" },
   { href: "/codigo-de-conducta", label: "Código de conducta", group: "Comunidad" },
   { href: "/primer-trabajo", label: "Primer trabajo", group: "Aprender" },
   { href: "/primer-trabajo/entrevista-hr", label: "Entrevista con HR", group: "Aprender" },
-  { href: "/estudiar", label: "Estudiar", group: "Aprender" },
+  { href: "/estudiar", label: "Estudiar", group: "Aprender", keywords: "UTN UNMDP UFASTA universidad facultad sistemas" },
   { href: "/vivir-en-mardelplata", label: "Vivir en Mar del Plata", group: "Ciudad" },
   { href: "/trabajar", label: "Cafés y coworkings", group: "Ciudad" },
   { href: "/que-hacer", label: "Qué hacer", group: "Ciudad" },
@@ -71,12 +78,13 @@ function isActive(pathname: string, href: string, match?: (p: string) => boolean
   return pathname === href || pathname.startsWith(href + "/");
 }
 
-export function SiteHeader() {
+export function SiteHeader({ events = [] }: { events?: HeaderEvent[] }) {
   const pathname = usePathname() || "/";
   const router = useRouter();
   const user = useSessionUser();
   const [theme, setTheme] = useTheme();
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [cmdQuery, setCmdQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [modKey, setModKey] = useState("⌘");
 
@@ -214,12 +222,20 @@ export function SiteHeader() {
                   </Link>
                 </li>
               ))}
-              <li className="my-2 border-t" />
-              {MORE.slice(0, 8).map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="flex min-h-11 items-center rounded-lg px-3 text-[14px] text-muted-foreground">
-                    {l.label}
-                  </Link>
+              {groups.map(([group, items]) => (
+                <li key={group}>
+                  <p className="px-3 pt-4 pb-1 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
+                    {group}
+                  </p>
+                  <ul className="flex flex-col gap-1">
+                    {items.map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} className="flex min-h-11 items-center rounded-lg px-3 text-[14px] text-muted-foreground">
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               ))}
             </ul>
@@ -227,17 +243,24 @@ export function SiteHeader() {
         ) : null}
       </header>
 
-      <CommandDialog open={cmdOpen} onOpenChange={setCmdOpen}>
-        <CommandInput placeholder="Buscá una sección…" />
+      <CommandDialog
+        open={cmdOpen}
+        onOpenChange={(open) => {
+          setCmdOpen(open);
+          if (!open) setCmdQuery("");
+        }}
+      >
+        <CommandInput placeholder="Buscá una sección o un evento…" value={cmdQuery} onValueChange={setCmdQuery} />
         <CommandList>
           <CommandEmpty>Sin resultados.</CommandEmpty>
           <CommandGroup heading="Secciones">
-            <CommandItem onSelect={() => { setCmdOpen(false); router.push("/"); }}>
+            <CommandItem value="inicio home" onSelect={() => { setCmdOpen(false); router.push("/"); }}>
               Inicio
             </CommandItem>
             {PRIMARY.map((l) => (
               <CommandItem
                 key={l.href}
+                value={`${l.label} ${l.keywords ?? ""}`}
                 onSelect={() => {
                   setCmdOpen(false);
                   router.push(l.href);
@@ -247,12 +270,29 @@ export function SiteHeader() {
               </CommandItem>
             ))}
           </CommandGroup>
+          {cmdQuery.trim() ? (
+            <CommandGroup heading="Eventos">
+              {events.map((event) => (
+                <CommandItem
+                  key={event.id}
+                  value={`${event.title} ${event.venue} ${event.tags}`}
+                  onSelect={() => {
+                    setCmdOpen(false);
+                    router.push(`/?evento=${event.id}`);
+                  }}
+                >
+                  {event.title}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          ) : null}
           <CommandSeparator />
           {groups.map(([group, items]) => (
             <CommandGroup key={group} heading={group}>
               {items.map((l) => (
                 <CommandItem
                   key={l.href}
+                  value={`${l.label} ${l.keywords ?? ""} ${l.href}`}
                   onSelect={() => {
                     setCmdOpen(false);
                     router.push(l.href);
@@ -284,13 +324,13 @@ export function SiteFooter() {
           </p>
         </div>
         <div className="flex flex-wrap gap-x-4 gap-y-2 text-[13px]">
-          <Link href="/eventos" className="text-muted-foreground hover:text-foreground">
+          <Link href="/eventos" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">
             Eventos
           </Link>
-          <Link href="/prensa" className="text-muted-foreground hover:text-foreground">
+          <Link href="/prensa" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">
             Prensa
           </Link>
-          <Link href="/bolsa" className="text-muted-foreground hover:text-foreground">
+          <Link href="/bolsa" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">
             Empleos
           </Link>
           <Link href="/codigo-de-conducta" className="text-muted-foreground hover:text-foreground">

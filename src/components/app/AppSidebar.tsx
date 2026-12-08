@@ -11,6 +11,7 @@ import {
   Network,
   Shield,
   Settings,
+  LogIn,
   LogOut,
   UserCircle2,
   QrCode,
@@ -161,6 +162,7 @@ function PillarButton({
       {pillar.navigate ? (
         <Link
           href={pillar.basePath}
+          aria-label={pillar.label}
           onClick={onClick}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
@@ -250,6 +252,7 @@ function TabButton({
       ) : (
         <Link
           href={tab.href ?? "#"}
+          aria-label={tab.label}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
           className={className}
@@ -307,7 +310,7 @@ function FooterButton({
   return (
     <SidebarTooltip label={label} icon={Icon} active={active}>
       {href ? (
-        <Link href={href}>{inner}</Link>
+        <Link href={href} aria-label={label}>{inner}</Link>
       ) : (
         <button type="button" onClick={onClick} aria-label={label} className="block">
           {inner}
@@ -475,6 +478,7 @@ export default function AppSidebar({ isAdmin, user, onOpenSearch }: AppSidebarPr
         href="/"
         className="relative z-10 mb-5 mt-1 flex items-center justify-center group"
         title="mardelplata.dev.ar"
+        aria-label="mardelplata.dev.ar, inicio"
       >
         <span className="flex size-10 items-center justify-center rounded-xl border border-border bg-card transition-transform duration-300 group-hover:scale-105">
           <LogoMark className="size-[22px] text-foreground" title="mardelplata.dev.ar" />
@@ -545,8 +549,14 @@ export default function AppSidebar({ isAdmin, user, onOpenSearch }: AppSidebarPr
             onClick={onOpenSearch}
           />
         )}
-        <FooterButton label="Configuración" icon={Settings} href="/perfil" />
-        <FooterButton label="Cerrar sesión" icon={LogOut} onClick={handleLogout} />
+        {user ? (
+          <>
+            <FooterButton label="Configuración" icon={Settings} href="/perfil" />
+            <FooterButton label="Cerrar sesión" icon={LogOut} onClick={handleLogout} />
+          </>
+        ) : (
+          <FooterButton label="Entrar" icon={LogIn} href="/auth/login" />
+        )}
       </div>
 
       <QrDialog

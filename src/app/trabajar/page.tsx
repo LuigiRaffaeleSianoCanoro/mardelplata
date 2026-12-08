@@ -6,27 +6,21 @@ import CafeDirectory from "@/components/cafes/CafeDirectory";
 import CafeSubmitForm from "@/components/cafes/CafeSubmitForm";
 import CafeMap from "@/components/cafes/CafeMap";
 import { breadcrumbSchema, itemListSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
-import { ogImageUrl } from "@/lib/seo/site";
+import { pageMeta } from "@/lib/seo/site";
 import { getCafes, cafeZonas, cafeSlug } from "@/lib/cafes";
 
 // ISR: la data sale de Supabase (vista pública sin cookies). Revalida cada 10 min
 // para reflejar votos y altas de la comunidad.
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-  title: "Dónde trabajar en Mar del Plata: cafés y coworkings",
+export const metadata: Metadata = pageMeta({
+  title: "Cafés y coworkings",
   description:
-    "Cafés work-friendly y espacios de coworking en Mar del Plata, con WiFi y enchufes verificados por la comunidad. El mapa para nómades digitales y remote workers de la costa.",
-  alternates: { canonical: "/trabajar" },
-  openGraph: {
-    title: "Dónde trabajar en Mar del Plata — MdPDev",
-    description:
-      "Cafés work-friendly y coworkings con WiFi, verificados por la comunidad.",
-    url: "/trabajar",
-    type: "website",
-    images: [ogImageUrl("Dónde trabajar en Mar del Plata", "Cafés y coworkings work-friendly")],
-  },
-};
+    "Cafés y coworkings de Mar del Plata con WiFi y enchufes que la comunidad confirma. El mapa para trabajar remoto en la costa.",
+  path: "/trabajar",
+  ogTitle: "Dónde trabajar en Mar del Plata",
+  ogEyebrow: "Cafés y coworkings",
+});
 
 export default async function TrabajarPage() {
   const cafes = await getCafes();
@@ -71,7 +65,9 @@ export default async function TrabajarPage() {
         <section className="shell-section shell-section--soft">
           <div className="shell-inner">
             {cafes.length === 0 ? (
-              <p className="bolsa-x-empty">Estamos cargando los lugares. Volvé pronto.</p>
+              <p className="bolsa-x-empty">
+                Todavía no hay cafés ni coworkings publicados. Si conocés uno con wifi, cargalo acá abajo.
+              </p>
             ) : (
               <Reveal>
                 <CafeDirectory cafes={cafes} zonas={zonas} />

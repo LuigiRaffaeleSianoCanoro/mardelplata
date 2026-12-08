@@ -5,7 +5,7 @@ import { PageFrame } from "@/components/v3/Page";
 import JsonLd from "@/components/seo/JsonLd";
 import CafeVote from "@/components/cafes/CafeVote";
 import { breadcrumbSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
-import { ogImageUrl } from "@/lib/seo/site";
+import { clampMeta, pageMeta } from "@/lib/seo/site";
 import { getCafes, getCafeBySlug, cafeSlug, cafeKindLabel, type Cafe } from "@/lib/cafes";
 
 export const revalidate = 600;
@@ -22,20 +22,19 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const cafe = await getCafeBySlug(slug);
-  if (!cafe) return { title: "Lugar no encontrado" };
+  if (!cafe) return { title: "Lugar no encontrado", robots: { index: false, follow: false } };
   const kind = cafe.kind === "cowork" ? "coworking" : "café para trabajar";
-  return {
-    title: `${cafe.name} — ${kind} en Mar del Plata`,
-    description: `${cafe.name}: ${kind} work-friendly en Mar del Plata${cafe.neighborhood ? ` (${cafe.neighborhood})` : ""}. WiFi y enchufes verificados por la comunidad.`,
-    alternates: { canonical: `/trabajar/${cafeSlug(cafe.name)}` },
-    openGraph: {
-      title: `${cafe.name} — MdPDev`,
-      description: `${kind} work-friendly en Mar del Plata.`,
-      url: `/trabajar/${cafeSlug(cafe.name)}`,
-      type: "website",
-      images: [ogImageUrl(cafe.name, cafeKindLabel(cafe.kind) + " · Mar del Plata")],
-    },
-  };
+  const where = cafe.neighborhood ? ` (${cafe.neighborhood})` : "";
+  return pageMeta({
+    title: clampMeta(`${cafe.name} en Mar del Plata`, 42),
+    description: clampMeta(
+      `${cafe.name}: ${kind} en Mar del Plata${where}. WiFi y enchufes que la comunidad confirma.`,
+      155,
+    ),
+    path: `/trabajar/${cafeSlug(cafe.name)}`,
+    ogTitle: cafe.name,
+    ogEyebrow: `${cafeKindLabel(cafe.kind)} · Mar del Plata`,
+  });
 }
 
 function localBusinessSchema(cafe: Cafe): JsonLdObject {

@@ -6,30 +6,22 @@ import StatCard from "@/components/nomad/StatCard";
 import LangSwitcher from "@/components/nomad/LangSwitcher";
 import Faq from "@/components/nomad/Faq";
 import { breadcrumbSchema, faqPageSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
-import { ogImageUrl } from "@/lib/seo/site";
+import { pageMeta } from "@/lib/seo/site";
+import { WHATSAPP_COMMUNITY_URL } from "@/lib/community";
 import { cityStats } from "@/content/nomad";
 
-// Contacto B2B por LinkedIn (sin WhatsApp como CTA).
-const CONTACT_URL = "https://www.linkedin.com/company/mardelplata-dev";
+const CONTACT_URL = WHATSAPP_COMMUNITY_URL;
 const ATICMA_URL = "https://www.aticma.org.ar/";
 
-export const metadata: Metadata = {
-  title: "Invertir en tecnología en Mar del Plata",
+export const metadata: Metadata = pageMeta({
+  title: "Invertir en tecnología",
   description:
-    "Por qué instalar tu empresa de tecnología en Mar del Plata: 3er polo tech de Argentina y 1er clúster de IA del país. 200+ empresas, 10.000+ talentos, USD 600M de facturación (fuente: ATICMA).",
-  alternates: {
-    canonical: "/invertir",
-    languages: { es: "/invertir", en: "/en/invest", "x-default": "/invertir" },
-  },
-  openGraph: {
-    title: "Invertir en tecnología en Mar del Plata — MdPDev",
-    description:
-      "3er polo tecnológico de Argentina y 1er clúster de IA. Talento, costos competitivos y calidad de vida costera.",
-    url: "/invertir",
-    type: "website",
-    images: [ogImageUrl("Invertí en el tech de la costa", "El polo de IA frente al mar")],
-  },
-};
+    "Traer una empresa de tecnología a Mar del Plata: 3er polo tech de Argentina y 1er clúster de IA. Fuente: ATICMA, 2025.",
+  path: "/invertir",
+  ogTitle: "Invertí en el tech de la costa",
+  ogEyebrow: "El polo de IA frente al mar",
+  languages: { es: "/invertir", en: "/en/invest", "x-default": "/invertir" },
+});
 
 export default function InvertirPage() {
   const schemas: JsonLdObject[] = [
@@ -161,7 +153,7 @@ export default function InvertirPage() {
               </p>
               <div style={{ marginTop: "1.4rem" }}>
                 <a className="shell-btn-primary" href={CONTACT_URL} target="_blank" rel="noopener noreferrer">
-                  Hablemos por LinkedIn
+                  Hablemos por WhatsApp
                 </a>
               </div>
             </Reveal>

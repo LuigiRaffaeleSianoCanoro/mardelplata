@@ -88,6 +88,7 @@ export interface ShellLink {
   label: string;
   description?: string;
   group: "comunidad" | "aprender" | "ciudad" | "ecosistema" | "cuenta";
+  keywords?: string;
 }
 
 export interface ShellData {
@@ -98,4 +99,6 @@ export interface ShellData {
   projects: ProjectVM[];
   members: MemberVM[];
   links: ShellLink[];
+  /** La bolsa no es legible sin cuenta: no mostrar «no hay búsquedas». */
+  jobsLocked: boolean;
 }

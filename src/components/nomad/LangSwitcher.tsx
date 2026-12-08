@@ -18,8 +18,8 @@ export default function LangSwitcher({ es, en, current }: LangSwitcherProps) {
       <Link
         href={es}
         hrefLang="es"
-        className={`shell-tag ${current === "es" ? "shell-tag--violet" : ""}`}
-        style={{ textDecoration: "none", opacity: current === "es" ? 1 : 0.6 }}
+        className={`shell-tag inline-flex min-h-11 min-w-11 items-center justify-center text-[13px] tracking-[0.08em] ${current === "es" ? "shell-tag--violet" : ""}`}
+        style={{ textDecoration: "none", color: current === "es" ? undefined : "#d0d0d0" }}
         aria-current={current === "es" ? "true" : undefined}
       >
         ES
@@ -27,8 +27,8 @@ export default function LangSwitcher({ es, en, current }: LangSwitcherProps) {
       <Link
         href={en}
         hrefLang="en"
-        className={`shell-tag ${current === "en" ? "shell-tag--violet" : ""}`}
-        style={{ textDecoration: "none", opacity: current === "en" ? 1 : 0.6 }}
+        className={`shell-tag inline-flex min-h-11 min-w-11 items-center justify-center text-[13px] tracking-[0.08em] ${current === "en" ? "shell-tag--violet" : ""}`}
+        style={{ textDecoration: "none", color: current === "en" ? undefined : "#d0d0d0" }}
         aria-current={current === "en" ? "true" : undefined}
       >
         EN

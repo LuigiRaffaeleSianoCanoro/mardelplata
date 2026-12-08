@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { COMMUNITY_SIZE_LABEL } from "@/lib/v3/brand";
+import { COMMUNITY_SIZE_LABEL, samePlaceName } from "@/lib/v3/brand";
+import { WHATSAPP_COMMUNITY_URL } from "@/lib/community";
 import { Button } from "./button";
 import { Label } from "./label";
 import { Kbd } from "@/components/shadcn/kbd";
@@ -28,6 +29,7 @@ export function HomeHero({
   venueAddress?: string | null;
   city?: string | null;
 }) {
+  const venueLabel = venueName && !samePlaceName(venueName, city) ? venueName : null;
   return (
     <section className="relative isolate min-w-0 shrink-0 overflow-hidden px-4 pt-5 pb-4 shorter:pt-3 shorter:pb-2.5 lg:flex lg:min-w-0 lg:flex-col lg:justify-between lg:gap-6 lg:border-r lg:px-[min(56px,4vw)] lg:pt-[min(48px,5dvh)] lg:pb-[min(40px,4.4dvh)]">
       <div className="v3-hero-photo" aria-hidden>
@@ -59,13 +61,16 @@ export function HomeHero({
         <p className="mt-[min(28px,3dvh)] hidden max-w-[560px] text-[18px] leading-[1.5] text-muted-foreground lg:block">
           {brand} junta a la gente que hace software en Mar del Plata: meetups, hackathons, empleos y lo que sale en los medios.
         </p>
-        <div className="mt-8 hidden items-center gap-3 lg:flex dshort:mt-6">
+        <div className="mt-8 hidden flex-wrap items-center gap-3 lg:flex dshort:mt-6">
           {nextUrl ? (
             <Button href={nextUrl} target="_blank" size="xl">
               Anotarme al próximo
               <ArrowUpRight className="size-4" strokeWidth={ICON_STROKE} aria-hidden />
             </Button>
           ) : null}
+          <Button href={WHATSAPP_COMMUNITY_URL} target="_blank" variant="outline" size="xl">
+            Sumate al WhatsApp
+          </Button>
           <Button variant="outline" size="xl" className="gap-3 px-4" onClick={onExplore}>
             Explorar <Kbd>{modKey}K</Kbd>
           </Button>
@@ -73,7 +78,7 @@ export function HomeHero({
       </div>
       <div
         className={
-          venueName
+          venueLabel
             ? "mt-auto hidden min-w-0 overflow-hidden rounded-xl border bg-background/80 lg:grid lg:grid-cols-3"
             : "mt-auto hidden min-w-0 overflow-hidden rounded-xl border bg-background/80 lg:grid lg:grid-cols-2"
         }
@@ -88,11 +93,13 @@ export function HomeHero({
         <div className="mt-2 text-[28px] font-semibold tracking-[-0.04em]">Mar del Plata</div>
         <div className="text-[13px] text-muted-foreground">Costa atlántica</div>
       </div>
-      {venueName ? (
+      {venueLabel ? (
         <div className="min-w-0 border-l p-5">
           <Label>Próxima sede</Label>
-          <div className="mt-2 truncate text-[28px] font-semibold tracking-[-0.04em]">{venueName}</div>
-          <div className="truncate text-[13px] text-muted-foreground">{venueAddress ?? city}</div>
+          <div className="mt-2 truncate text-[28px] font-semibold tracking-[-0.04em]">{venueLabel}</div>
+          <div className="truncate text-[13px] text-muted-foreground">
+            {venueAddress && !samePlaceName(venueAddress, venueLabel) ? venueAddress : city}
+          </div>
         </div>
       ) : null}
       </div>

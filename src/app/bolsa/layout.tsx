@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "Bolsa de trabajo — MdPDev",
+export const metadata = pageMeta({
+  title: "Bolsa de trabajo",
   description:
-    "Ofertas laborales y servicios freelance de la comunidad marplatense. Clasificados locales.",
-};
+    "Avisos de laburo y freelance de la comunidad de Mar del Plata. Entrá con tu cuenta para verlos, publicar y votar.",
+  path: "/bolsa",
+  ogTitle: "Bolsa de trabajo",
+  ogEyebrow: "Empleos",
+});
 
 export default function BolsaLayout({ children }: { children: React.ReactNode }) {
   return <div className="bolsa-root min-h-screen font-sans antialiased">{children}</div>;

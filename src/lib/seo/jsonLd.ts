@@ -62,6 +62,8 @@ export interface EventSchemaInput {
   url?: string | null;
   isOnline?: boolean;
   image?: string | null;
+  /** Solo cuando el dato dice «Gratis». No inventar precio. */
+  isAccessibleForFree?: boolean;
 }
 
 /** Event individual (rich results de eventos). Ver F2 en el plan. */
@@ -96,6 +98,17 @@ export function eventSchema(input: EventSchemaInput): JsonLdObject {
     location,
     ...(input.image ? { image: [input.image] } : {}),
     ...(input.url ? { url: input.url } : {}),
+    ...(input.isAccessibleForFree
+      ? {
+          isAccessibleForFree: true,
+          offers: {
+            "@type": "Offer",
+            price: 0,
+            priceCurrency: "ARS",
+            availability: "https://schema.org/InStock",
+          },
+        }
+      : {}),
     organizer: { "@id": `${SITE_URL}/#organization` },
   };
 }

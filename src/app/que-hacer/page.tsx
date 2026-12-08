@@ -4,7 +4,7 @@ import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/seo/JsonLd";
 import Faq from "@/components/nomad/Faq";
 import { breadcrumbSchema, faqPageSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
-import { ogImageUrl } from "@/lib/seo/site";
+import { pageMeta } from "@/lib/seo/site";
 import { activities } from "@/content/nomad";
 
 const QUE_HACER_FAQ = [
@@ -20,20 +20,14 @@ const QUE_HACER_FAQ = [
   },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Qué hacer en Mar del Plata",
   description:
-    "Playas, naturaleza, gastronomía y cultura en Mar del Plata. Qué hacer cuando cerrás la laptop, pensado para quien trabaja remoto desde la costa.",
-  alternates: { canonical: "/que-hacer" },
-  openGraph: {
-    title: "Qué hacer en Mar del Plata — MdPDev",
-    description:
-      "Playas, naturaleza, gastronomía y cultura para quien vive y trabaja remoto desde la costa.",
-    url: "/que-hacer",
-    type: "website",
-    images: [ogImageUrl("Qué hacer en Mar del Plata", "Cuando cerrás la laptop")],
-  },
-};
+    "Playas, naturaleza, gastronomía y cultura en Mar del Plata para quien trabaja remoto desde la costa.",
+  path: "/que-hacer",
+  ogTitle: "Qué hacer en Mar del Plata",
+  ogEyebrow: "Cuando cerrás la laptop",
+});
 
 export default function QueHacerPage() {
   const schemas: JsonLdObject[] = [

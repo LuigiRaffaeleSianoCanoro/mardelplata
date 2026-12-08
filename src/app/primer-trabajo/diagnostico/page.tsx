@@ -1,6 +1,15 @@
 import Link from "next/link";
 import DiagnosticoClient from "@/components/primer-trabajo/DiagnosticoClient";
 import { PageFrame } from "@/components/v3/Page";
+import { pageMeta } from "@/lib/seo/site";
+
+export const metadata = pageMeta({
+  title: "Diagnóstico",
+  description: "Preguntas para ver cómo te leen quienes seleccionan, con el resultado guardado en el navegador.",
+  path: "/primer-trabajo/diagnostico",
+  ogTitle: "Diagnóstico",
+  ogEyebrow: "Primer trabajo",
+});
 
 export default function DiagnosticoPage() {
   return (

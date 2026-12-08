@@ -5,6 +5,7 @@ import { PageFrame } from "@/components/v3/Page";
 import JsonLd from "@/components/seo/JsonLd";
 import SourceTag from "@/components/nomad/SourceTag";
 import { breadcrumbSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
+import { clampMeta, pageMeta } from "@/lib/seo/site";
 import { companies, companyBySlug, type Company } from "@/content/nomad";
 
 interface PageProps {
@@ -18,18 +19,18 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const company = companyBySlug(slug);
-  if (!company) return { title: "Empresa no encontrada" };
-  return {
-    title: `${company.name} — empresa tech en Mar del Plata`,
-    description: `${company.name}: ${company.tagline}. Parte del ecosistema tecnológico de Mar del Plata.`,
-    alternates: { canonical: `/empresas/${company.slug}` },
-    openGraph: {
-      title: `${company.name} — MdPDev`,
-      description: company.tagline,
-      url: `/empresas/${company.slug}`,
-      type: "profile",
-    },
-  };
+  if (!company) return { title: "Empresa no encontrada", robots: { index: false, follow: false } };
+  return pageMeta({
+    title: clampMeta(`${company.name} en Mar del Plata`, 42),
+    description: clampMeta(
+      `${company.name}: ${company.tagline}. Parte del ecosistema tech de Mar del Plata.`,
+      155,
+    ),
+    path: `/empresas/${company.slug}`,
+    ogTitle: company.name,
+    ogEyebrow: "Empresas tech",
+    type: "profile",
+  });
 }
 
 function organizationSchema(company: Company): JsonLdObject {
