@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  * `render` para links) + estilos de la marca (Óxido en el ring, press 160ms).
  */
 const buttonVariants = cva(
-  "v3-press inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "v3-press inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring,#ff5c26)] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {

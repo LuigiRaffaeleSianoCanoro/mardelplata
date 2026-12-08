@@ -5,26 +5,21 @@ import JsonLd from "@/components/seo/JsonLd";
 import SourceTag from "@/components/nomad/SourceTag";
 import CompanyDirectory from "@/components/nomad/CompanyDirectory";
 import { breadcrumbSchema, itemListSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
-import { ogImageUrl } from "@/lib/seo/site";
+import { pageMeta } from "@/lib/seo/site";
 import { companies, companySectors } from "@/content/nomad";
 
-// Contacto B2B por LinkedIn (sin WhatsApp como CTA).
-const CONTACT_URL = "https://www.linkedin.com/company/mardelplata-dev";
+import { WHATSAPP_COMMUNITY_URL } from "@/lib/community";
 
-export const metadata: Metadata = {
-  title: "Empresas de tecnología en Mar del Plata",
+const CONTACT_URL = WHATSAPP_COMMUNITY_URL;
+
+export const metadata: Metadata = pageMeta({
+  title: "Empresas de tecnología",
   description:
-    "Directorio del ecosistema tech de Mar del Plata: empresas de software, inteligencia artificial, agtech, e-commerce y más. El polo tech de la costa atlántica.",
-  alternates: { canonical: "/empresas" },
-  openGraph: {
-    title: "Empresas de tecnología en Mar del Plata — MdPDev",
-    description:
-      "Directorio del ecosistema tech: software, IA, agtech, e-commerce y más.",
-    url: "/empresas",
-    type: "website",
-    images: [ogImageUrl("Empresas tech de Mar del Plata", "El ecosistema, en un mapa")],
-  },
-};
+    "Directorio del ecosistema tech de Mar del Plata: software, inteligencia artificial, agtech y e-commerce. El polo de la costa atlántica.",
+  path: "/empresas",
+  ogTitle: "Empresas tech de Mar del Plata",
+  ogEyebrow: "El ecosistema, en un mapa",
+});
 
 export default function EmpresasPage() {
   const sectors = companySectors();

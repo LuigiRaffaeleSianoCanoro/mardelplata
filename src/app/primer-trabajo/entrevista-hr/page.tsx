@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import HrInterviewQuizClient from "@/components/primer-trabajo/HrInterviewQuizClient";
 import { PageFrame } from "@/components/v3/Page";
+import { pageMeta } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "Simulador Recursos Humanos — Primer Trabajo OS — Mar del Plata Devs",
+export const metadata: Metadata = pageMeta({
+  title: "Simulador de entrevista",
   description:
-    "Preguntas tipo entrevista de selección con feedback inmediato. El puntaje se guarda en el navegador y actualiza la señal de preparación para entrevistas en el diagnóstico principal.",
-};
+    "Preguntas de entrevista de selección con feedback inmediato. El puntaje queda en el navegador y actualiza el diagnóstico.",
+  path: "/primer-trabajo/entrevista-hr",
+  ogTitle: "Simulador de entrevista",
+  ogEyebrow: "Primer trabajo",
+});
 
 export default function EntrevistaHrPage() {
   return (

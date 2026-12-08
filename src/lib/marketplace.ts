@@ -48,7 +48,7 @@ export const MARKETPLACE_FAQ: FaqEntry[] = [
   {
     question: "¿MdPDev recomienda invertir en estas startups?",
     answer:
-      "No. Esto es un tablero de la comunidad, no un banco ni un broker. Cada parte hace su propia due diligence. Publicamos fichas aprobadas para que founders y gente interesada se encuentren.",
+      "Cada ficha es un aviso de la comunidad para que founders y gente interesada se encuentren. Quien invierte hace su propia due diligence.",
   },
   {
     question: "¿Por qué no veo emails ni decks en las fichas?",
@@ -58,17 +58,17 @@ export const MARKETPLACE_FAQ: FaqEntry[] = [
   {
     question: "¿Quién aprueba lo que se publica?",
     answer:
-      "Un admin de MdPDev. En la práctica, Luigi firma cada alta (startup o pedido) antes de que salga a público. Mientras tanto queda en cola como pendiente.",
+      "Quien modera la comunidad revisa cada alta antes de publicarla. Hasta entonces la ficha queda en cola y no se ve en el listado.",
   },
   {
     question: "¿Esto reemplaza la bolsa de empleo?",
     answer:
-      "No. /bolsa sigue siendo laburo y freelance. El Marketplace es para startups, capital y pedidos de producto o cofounders.",
+      "La bolsa, en /bolsa, sigue siendo laburo y freelance. El marketplace es para startups, capital y pedidos de producto o cofounders.",
   },
 ];
 
 export const MARKETPLACE_DISCLAIMER =
-  "MdPDev no es broker, no intermedia equity y no recomienda inversiones. Las fichas son señal de la comunidad. La due diligence es de las partes.";
+  "Las fichas son un contacto moderado de la comunidad. Quien invierte o cierra un acuerdo hace su propia due diligence.";
 
 function asStartup(row: MarketplaceStartupPublic): MarketplaceStartupPublic {
   return {
@@ -86,6 +86,16 @@ function asPedido(row: MarketplacePedidoPublic): MarketplacePedidoPublic {
   };
 }
 
+/**
+ * Fichas de smoke que quedaron published en producción. El alta real se
+ * despublica en Supabase; este filtro evita indexarlas mientras tanto.
+ */
+const NON_PUBLIC_STARTUP_SLUGS = new Set(["smoke-test-mdpdev"]);
+
+function isListedStartup(startup: MarketplaceStartupPublic): boolean {
+  return !NON_PUBLIC_STARTUP_SLUGS.has(startup.slug);
+}
+
 /** Listado público: solo published, vía vista sin columnas privadas. */
 export async function getPublishedStartups(): Promise<MarketplaceStartupPublic[]> {
   const supabase = createPublicClient();
@@ -96,7 +106,7 @@ export async function getPublishedStartups(): Promise<MarketplaceStartupPublic[]
     )
     .order("published_at", { ascending: false });
   if (error || !data) return [];
-  return (data as MarketplaceStartupPublic[]).map(asStartup);
+  return (data as MarketplaceStartupPublic[]).map(asStartup).filter(isListedStartup);
 }
 
 export async function getPublishedStartupBySlug(
@@ -111,7 +121,8 @@ export async function getPublishedStartupBySlug(
     .eq("slug", slug)
     .maybeSingle();
   if (error || !data) return null;
-  return asStartup(data as MarketplaceStartupPublic);
+  const startup = asStartup(data as MarketplaceStartupPublic);
+  return isListedStartup(startup) ? startup : null;
 }
 
 export async function getPublishedPedidos(): Promise<MarketplacePedidoPublic[]> {

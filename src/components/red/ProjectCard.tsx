@@ -80,9 +80,11 @@ export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
         <span className="flex items-center gap-1.5">
           <Users size={12} /> {project.contributors_count}
         </span>
-        <span className="flex items-center gap-1.5">
-          <Eye size={12} /> {project.followers_count}
-        </span>
+        {project.followers_count != null ? (
+          <span className="flex items-center gap-1.5">
+            <Eye size={12} /> {project.followers_count}
+          </span>
+        ) : null}
         {project.demo_url && (
           <a
             href={project.demo_url}

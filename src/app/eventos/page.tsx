@@ -25,13 +25,15 @@ import { cn } from "@/lib/utils";
 import { WHATSAPP_COMMUNITY_URL } from "@/lib/community";
 import TrackedOutboundLink from "@/components/TrackedOutboundLink";
 import { Button } from "@/components/piedra/button";
+import { pageMeta } from "@/lib/seo/site";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Eventos",
-  description:
-    "Meetups, workshops, charlas y hackatones de la comunidad IT de Mar del Plata.",
-  alternates: { canonical: "/eventos" },
-};
+  description: "Meetups, workshops, charlas y hackatones de la comunidad tech de Mar del Plata.",
+  path: "/eventos",
+  ogTitle: "Eventos en Mar del Plata",
+  ogEyebrow: "Calendario",
+});
 
 // ISR: mismos datos públicos que la home (sin cookies de sesión).
 export const revalidate = 300;

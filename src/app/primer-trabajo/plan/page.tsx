@@ -1,6 +1,15 @@
 import Link from "next/link";
 import PlanClient from "@/components/primer-trabajo/PlanClient";
 import { PageFrame } from "@/components/v3/Page";
+import { pageMeta } from "@/lib/seo/site";
+
+export const metadata = pageMeta({
+  title: "Plan de acción",
+  description: "Checklist para el primer trabajo tech, con el progreso guardado en el navegador.",
+  path: "/primer-trabajo/plan",
+  ogTitle: "Plan de acción",
+  ogEyebrow: "Primer trabajo",
+});
 
 export default function PlanPage() {
   return (

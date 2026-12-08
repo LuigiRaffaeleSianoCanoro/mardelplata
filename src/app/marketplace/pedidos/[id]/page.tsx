@@ -5,7 +5,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import MarketplaceShell from "@/components/marketplace/MarketplaceShell";
 import LeadForm from "@/components/marketplace/LeadForm";
 import { breadcrumbSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
-import { ogImageUrl } from "@/lib/seo/site";
+import { clampMeta, pageMeta } from "@/lib/seo/site";
 import {
   getPublishedPedidoById,
   getPublishedPedidos,
@@ -27,19 +27,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
   const pedido = await getPublishedPedidoById(id);
-  if (!pedido) return { title: "Pedido no encontrado" };
-  return {
-    title: pedido.title,
-    description: pedido.description.slice(0, 160),
-    alternates: { canonical: `/marketplace/pedidos/${pedido.id}` },
-    openGraph: {
-      title: `${pedido.title} — MdPDev`,
-      description: pedido.description.slice(0, 160),
-      url: `/marketplace/pedidos/${pedido.id}`,
-      type: "website",
-      images: [ogImageUrl(pedido.title, "Marketplace · pedido")],
-    },
-  };
+  if (!pedido) return { title: "Pedido no encontrado", robots: { index: false, follow: false } };
+  return pageMeta({
+    title: clampMeta(pedido.title, 46),
+    description: clampMeta(pedido.description, 155),
+    path: `/marketplace/pedidos/${pedido.id}`,
+    ogTitle: clampMeta(pedido.title, 42),
+    ogEyebrow: "Marketplace · pedido",
+  });
 }
 
 export default async function MarketplacePedidoPage({ params }: PageProps) {

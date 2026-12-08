@@ -25,6 +25,7 @@ export function EventsPanel({
   past,
   press,
   jobs,
+  jobsLocked = false,
   view,
   onView,
   onEvent,
@@ -38,6 +39,7 @@ export function EventsPanel({
   past: EventVM[];
   press: PressVM[];
   jobs: JobVM[];
+  jobsLocked?: boolean;
   view: "proximos" | "pasados";
   onView: (v: "proximos" | "pasados") => void;
   onEvent: (slug: string) => void;
@@ -141,14 +143,22 @@ export function EventsPanel({
         <div className="min-w-0 flex-1">
           <Label className="!text-[10px]">Empleos</Label>
           <div className="mt-1 text-[13.5px]">
-            {jobs.length > 0
-              ? `${jobs.length} ${jobs.length === 1 ? "búsqueda abierta" : "búsquedas abiertas"} en la comunidad.`
-              : "Por ahora no hay búsquedas. ¿Contratás? Publicá la primera."}
+            {jobsLocked
+              ? "Los avisos se ven con una cuenta de la comunidad."
+              : jobs.length > 0
+                ? `${jobs.length} ${jobs.length === 1 ? "búsqueda abierta" : "búsquedas abiertas"} en la comunidad.`
+                : "Por ahora no hay búsquedas. ¿Contratás? Publicá la primera."}
           </div>
         </div>
-        <Button variant="outline" size="sm" className="h-8 text-[12.5px]" onClick={jobs.length > 0 ? onJobs : onPublish}>
-          {jobs.length > 0 ? "Ver" : "Publicar"}
-        </Button>
+        {jobsLocked ? (
+          <Button variant="outline" size="sm" className="h-8 text-[12.5px]" asChild>
+            <Link href="/auth/login?next=/bolsa">Entrar</Link>
+          </Button>
+        ) : (
+          <Button variant="outline" size="sm" className="h-8 text-[12.5px]" onClick={jobs.length > 0 ? onJobs : onPublish}>
+            {jobs.length > 0 ? "Ver" : "Publicar"}
+          </Button>
+        )}
       </div>
     </div>
   );
@@ -189,7 +199,40 @@ export function PressPanel({
 
 /* ── Empleos ─────────────────────────────────────────────────────────── */
 
-export function JobsPanel({ jobs, onPublish }: { jobs: JobVM[]; onPublish: () => void }) {
+export function JobsPanel({
+  jobs,
+  jobsLocked = false,
+  onPublish,
+}: {
+  jobs: JobVM[];
+  jobsLocked?: boolean;
+  onPublish: () => void;
+}) {
+  if (jobsLocked) {
+    return (
+      <div className={panelCls}>
+        <Empty className="v3-glass flex-1 justify-center gap-4 rounded-xl border border-dashed p-6 short:gap-3 short:p-4">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <Briefcase strokeWidth={ICON_STROKE} />
+            </EmptyMedia>
+            <EmptyTitle className="text-[17px] tracking-[-0.02em]">La bolsa pide una cuenta.</EmptyTitle>
+            <EmptyDescription>
+              Los avisos, los votos y las publicaciones son de la gente de la comunidad. Entrá para verlos.
+            </EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent className="flex-row justify-center gap-2">
+            <Button className="h-11 lg:h-9" asChild>
+              <Link href="/auth/login?next=/bolsa">Entrar</Link>
+            </Button>
+            <Button variant="outline" className="h-11 lg:h-9" asChild>
+              <Link href="/primer-trabajo">Primer trabajo</Link>
+            </Button>
+          </EmptyContent>
+        </Empty>
+      </div>
+    );
+  }
   if (jobs.length === 0) {
     return (
       <div className={panelCls}>

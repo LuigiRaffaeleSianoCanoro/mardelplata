@@ -5,14 +5,18 @@ import PatternGuideList from "@/components/primer-trabajo/PatternGuideList";
 import patternsCv from "@/content/primer-trabajo/patterns-cv.json";
 import type { GuideBundle } from "@/lib/primer-trabajo/guideTypes";
 import { PageFrame } from "@/components/v3/Page";
+import { pageMeta } from "@/lib/seo/site";
 
 const bundle = patternsCv as GuideBundle;
 
-export const metadata: Metadata = {
-  title: "Guía CV (PDF) — Primer Trabajo OS — Mar del Plata Devs",
+export const metadata: Metadata = pageMeta({
+  title: "Guía de CV",
   description:
-    "Patrones concretos de CV para primer trabajo en tech: ejemplos malo/bien, cómo te lee quien selecciona en Argentina y pasos para mejorar el PDF antes de postular.",
-};
+    "Patrones de CV para el primer trabajo tech: ejemplos, cómo te lee quien selecciona en Argentina y cómo mejorar el PDF antes de postular.",
+  path: "/primer-trabajo/guia/cv",
+  ogTitle: "Guía de CV",
+  ogEyebrow: "Primer trabajo",
+});
 
 export default function GuiaCvPage() {
   return (

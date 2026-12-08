@@ -7,31 +7,23 @@ import SourceTag from "@/components/nomad/SourceTag";
 import LangSwitcher from "@/components/nomad/LangSwitcher";
 import Faq from "@/components/nomad/Faq";
 import { breadcrumbSchema, faqPageSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
-import { ogImageUrl } from "@/lib/seo/site";
+import { pageMeta } from "@/lib/seo/site";
 import { living } from "@/content/nomad";
 import { roomixUrl, ROOMIX_PRESETS } from "@/lib/integrations/roomix";
 
-export const metadata: Metadata = {
-  title: "Vivir y trabajar remoto en Mar del Plata",
+export const metadata: Metadata = pageMeta({
+  title: "Vivir y trabajar remoto",
   description:
-    "Guía honesta para nómades digitales: costo de vida, internet, barrios y visa en Mar del Plata. Trabajá remoto con vista al mar, en el huso horario de las Américas.",
-  alternates: {
-    canonical: "/vivir-en-mardelplata",
-    languages: {
-      es: "/vivir-en-mardelplata",
-      en: "/en/live-in-mar-del-plata",
-      "x-default": "/vivir-en-mardelplata",
-    },
+    "Costo de vida, internet, barrios y visa para vivir y trabajar remoto en Mar del Plata, en el huso de las Américas.",
+  path: "/vivir-en-mardelplata",
+  ogTitle: "Vivir en Mar del Plata",
+  ogEyebrow: "Remoto, con vista al mar",
+  languages: {
+    es: "/vivir-en-mardelplata",
+    en: "/en/live-in-mar-del-plata",
+    "x-default": "/vivir-en-mardelplata",
   },
-  openGraph: {
-    title: "Vivir y trabajar remoto en Mar del Plata — MdPDev",
-    description:
-      "Costo de vida, internet, barrios y visa para nómades digitales en la costa atlántica.",
-    url: "/vivir-en-mardelplata",
-    type: "website",
-    images: [ogImageUrl("Vivir en Mar del Plata", "Remoto, con vista al mar")],
-  },
-};
+});
 
 const ROUTES = [
   { href: "/trabajar", label: "Dónde trabajar", desc: "Cafés y coworkings work-friendly." },

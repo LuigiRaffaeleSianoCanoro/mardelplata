@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "Primer Trabajo OS — Mar del Plata Devs",
+export const metadata = pageMeta({
+  title: "Primer trabajo",
   description:
-    "Evaluación y plan de acción para conseguir tu primer trabajo en tech en Argentina: diagnóstico, señales de empleabilidad, checklist y mercado local.",
-};
+    "Diagnóstico y plan para conseguir tu primer trabajo tech en Argentina: señales de empleabilidad, checklist y mercado local.",
+  path: "/primer-trabajo",
+  ogTitle: "Primer trabajo",
+  ogEyebrow: "Herramienta",
+});
 
 export default function PrimerTrabajoLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

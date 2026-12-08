@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import HrInterviewQuizClient from "@/components/primer-trabajo/HrInterviewQuizClient";
 import { PageFrame } from "@/components/v3/Page";
+import { pageMeta } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "HR Interview Simulator (English) — Primer Trabajo OS — Mar del Plata Devs",
+export const metadata: Metadata = pageMeta({
+  title: "HR interview simulator",
   description:
-    "English screening-style interview questions with immediate feedback. Score is saved in the browser and updates the interview-readiness signal in the main diagnostic.",
-  alternates: { canonical: "/primer-trabajo/entrevista-hr-en" },
-};
+    "English screening-style interview questions with immediate feedback. The score stays in the browser and updates the diagnostic.",
+  path: "/primer-trabajo/entrevista-hr-en",
+  ogTitle: "HR interview simulator",
+  ogEyebrow: "Primer trabajo",
+  locale: "en_US",
+});
 
 export default function EntrevistaHrEnPage() {
   return (

@@ -5,24 +5,19 @@ import MarketplaceShell from "@/components/marketplace/MarketplaceShell";
 import MarketplaceEmpty from "@/components/marketplace/MarketplaceEmpty";
 import StartupCard from "@/components/marketplace/StartupCard";
 import { breadcrumbSchema, itemListSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
-import { ogImageUrl } from "@/lib/seo/site";
+import { pageMeta } from "@/lib/seo/site";
 import { getPublishedStartups } from "@/lib/marketplace";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Startups de Mar del Plata",
+export const metadata: Metadata = pageMeta({
+  title: "Startups de la costa",
   description:
     "Listado público de startups aprobadas de Mar del Plata y la costa. Contacto moderado, decks privados.",
-  alternates: { canonical: "/marketplace/startups" },
-  openGraph: {
-    title: "Startups — Marketplace MdPDev",
-    description: "Fichas públicas de startups de la costa, solo después de aprobación.",
-    url: "/marketplace/startups",
-    type: "website",
-    images: [ogImageUrl("Startups de la costa", "Marketplace · Oferta")],
-  },
-};
+  path: "/marketplace/startups",
+  ogTitle: "Startups de la costa",
+  ogEyebrow: "Marketplace · Oferta",
+});
 
 export default async function MarketplaceStartupsPage() {
   const startups = await getPublishedStartups();
@@ -54,7 +49,7 @@ export default async function MarketplaceStartupsPage() {
           {startups.length === 0 ? (
             <MarketplaceEmpty
               title="Listado vacío, a propósito"
-              body="Hasta que Luigi apruebe la primera startup, acá no hay cards. Aplicá y queda en pending."
+              body="Todavía no hay startups publicadas. Si tenés una, cargala: la revisamos antes de mostrarla."
               href="/marketplace/aplicar/startup"
               cta="Aplicar"
             />

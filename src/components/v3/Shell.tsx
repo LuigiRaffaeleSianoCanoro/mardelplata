@@ -369,6 +369,7 @@ export default function Shell({ data }: { data: ShellData }) {
                 onPressAll={() => openOverlay({ kind: "prensa" })}
                 onPublish={() => setDialog("publicar")}
                 onJobs={() => setTab("empleos")}
+                jobsLocked={data.jobsLocked}
               />
             </TabPanel>
             <TabPanel value="comunidad" className="v3-panel h-full">
@@ -383,7 +384,7 @@ export default function Shell({ data }: { data: ShellData }) {
               <PressPanel press={press} onPress={openPress} onPressAll={() => openOverlay({ kind: "prensa" })} />
             </TabPanel>
             <TabPanel value="empleos" className="v3-panel h-full">
-              <JobsPanel jobs={jobs} onPublish={() => setDialog("publicar")} />
+              <JobsPanel jobs={jobs} jobsLocked={data.jobsLocked} onPublish={() => setDialog("publicar")} />
             </TabPanel>
           </aside>
         </main>

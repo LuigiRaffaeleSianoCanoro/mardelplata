@@ -4,16 +4,19 @@ import JsonLd from "@/components/seo/JsonLd";
 import { eventSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
 import { isOnlineEvent } from "@/lib/events/format";
 import { getShellData } from "@/lib/v3/shell-data";
-import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo/site";
+import { SITE_DESCRIPTION, SITE_NAME, pageMeta } from "@/lib/seo/site";
 
 // ISR: los datos (eventos curados + Supabase) no necesitan ser en tiempo real.
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: { absolute: `${SITE_NAME} — El Club Tech de Mar del Plata` },
+export const metadata: Metadata = pageMeta({
+  title: `${SITE_NAME} — El Club Tech de Mar del Plata`,
   description: SITE_DESCRIPTION,
-  alternates: { canonical: "/" },
-};
+  path: "/",
+  ogTitle: "El Club Tech de Mar del Plata",
+  ogEyebrow: "Comunidad dev",
+  absoluteTitle: true,
+});
 
 /**
  * Home v3 «Piedra & Código»: una sola pantalla, sin scroll del documento.
@@ -33,6 +36,7 @@ export default async function Home() {
       locationName: [e.venueName, e.venueAddress].filter(Boolean).join(" · ") || null,
       url: e.registrationUrl,
       isOnline: isOnlineEvent(e.venueName, e.tags),
+      isAccessibleForFree: e.price ? /gratis/i.test(e.price) : undefined,
     }),
   );
 

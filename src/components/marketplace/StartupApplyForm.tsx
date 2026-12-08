@@ -112,9 +112,8 @@ export default function StartupApplyForm() {
       <div className="shell-card" style={{ textAlign: "center" }}>
         <h2 className="shell-card__title">Quedó en cola 🦭</h2>
         <p className="shell-card__desc">
-          Luigi o un admin de MdPDev revisan cada ficha antes de publicarla. No va a
-          aparecer en el listado hasta que esté aprobada. El email y el deck quedan
-          privados.
+          Revisamos cada ficha antes de publicarla. Aparece en el listado cuando está
+          aprobada. El email y el deck quedan privados.
         </p>
       </div>
     );

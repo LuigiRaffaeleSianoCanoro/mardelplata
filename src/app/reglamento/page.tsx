@@ -1,11 +1,14 @@
-import type { Metadata } from "next";
 import { PageFrame } from "@/components/v3/Page";
+import { pageMeta } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "Código de Conducta",
+export const metadata = pageMeta({
+  title: "Reglamento",
   description:
-    "Reglamento y código de conducta de la comunidad de desarrolladores de Mar del Plata.",
-};
+    "Reglamento de convivencia de mardelplata.dev.ar: respeto, inclusión y cómo avisar si algo se sale de lugar.",
+  path: "/reglamento",
+  ogTitle: "Reglamento",
+  ogEyebrow: "Comunidad",
+});
 
 const sections = [
   {
@@ -52,7 +55,7 @@ export default function ReglamentoPage() {
       <div className="reglamento-x">
         <header className="reglamento-x-header shell-section shell-section--lg">
           <div className="shell-inner shell-inner--narrow" style={{ textAlign: "center" }}>
-            <p className="shell-eyebrow">CÓDIGO DE CONDUCTA</p>
+            <p className="shell-eyebrow">REGLAMENTO</p>
             <h1 className="shell-title shell-title--xl">
               Reglamento de la <em>comunidad.</em>
             </h1>
