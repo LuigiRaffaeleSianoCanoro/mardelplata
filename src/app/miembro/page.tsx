@@ -35,11 +35,10 @@ function MemberContent() {
       }
 
       const supabase = createClient();
-      const { data } = await supabase
-        .from("profiles_public")
-        .select("full_name, bio, avatar_url, github_url, linkedin_url, twitter_url, huevsite_username, created_at")
-        .eq("qr_code", qrCode)
-        .single();
+      const { data: rows } = await supabase.rpc("member_profile_by_qr_code", {
+        p_qr_code: qrCode,
+      });
+      const data = Array.isArray(rows) ? rows[0] : rows;
 
       if (!data) {
         setNotFound(true);

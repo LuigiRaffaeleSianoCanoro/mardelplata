@@ -98,6 +98,14 @@ async function main() {
       },
     },
     {
+      name: "profiles_public no expone qr_code",
+      run: async () => {
+        const r = await rest("/rest/v1/profiles_public?select=qr_code&limit=1", { key: anon });
+        if (r.ok && Array.isArray(r.json)) return "qr_code expuesto en profiles_public";
+        return null;
+      },
+    },
+    {
       name: "anon no lee contact_email de marketplace_startups",
       run: async () => {
         const r = await rest("/rest/v1/marketplace_startups?select=contact_email&limit=5", { key: anon });

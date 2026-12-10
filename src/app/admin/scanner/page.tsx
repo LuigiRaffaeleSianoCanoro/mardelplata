@@ -68,7 +68,7 @@ export default function ScannerPage() {
       .select(`
         id,
         scanned_at,
-        profiles_public!event_attendance_user_id_fkey (
+        profiles!event_attendance_user_id_fkey (
           id,
           full_name,
           avatar_url,
@@ -80,11 +80,11 @@ export default function ScannerPage() {
 
     if (data) {
       const members = data.map((a) => ({
-        id: (a.profiles_public as unknown as ScannedMember).id,
-        full_name: (a.profiles_public as unknown as ScannedMember).full_name,
+        id: (a.profiles as unknown as ScannedMember).id,
+        full_name: (a.profiles as unknown as ScannedMember).full_name,
         email: null,
-        avatar_url: (a.profiles_public as unknown as ScannedMember).avatar_url,
-        qr_code: (a.profiles_public as unknown as ScannedMember).qr_code,
+        avatar_url: (a.profiles as unknown as ScannedMember).avatar_url,
+        qr_code: (a.profiles as unknown as ScannedMember).qr_code,
         scanned_at: a.scanned_at,
       }));
       setScannedMembers(members);
@@ -203,7 +203,7 @@ export default function ScannerPage() {
 
     try {
       const { data: profile } = await supabase
-        .from("profiles_public")
+        .from("profiles")
         .select("id, full_name, avatar_url, qr_code")
         .eq("qr_code", qrCode)
         .single();

@@ -12,6 +12,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { loadEnv, isPlaceholder } from "./lib/env.mjs";
+import { pgClientConfig } from "./lib/pg-ssl.mjs";
 
 const env = loadEnv();
 const dbUrl = env.DATABASE_URL || env.SUPABASE_DB_URL;
@@ -40,7 +41,7 @@ async function main() {
   }
 
   const sql = readFileSync(resolve(file), "utf8");
-  const client = new pg.default.Client({ connectionString: dbUrl, ssl: { rejectUnauthorized: false } });
+  const client = new pg.default.Client(pgClientConfig(dbUrl, env));
 
   try {
     await client.connect();
