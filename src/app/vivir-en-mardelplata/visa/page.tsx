@@ -4,23 +4,18 @@ import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/seo/JsonLd";
 import Faq from "@/components/nomad/Faq";
 import { breadcrumbSchema, faqPageSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
-import { ogImageUrl } from "@/lib/seo/site";
+import { pageMeta } from "@/lib/seo/site";
 import { visa } from "@/content/nomad";
 
-export const metadata: Metadata = {
-  title: "Visa de nómade digital en Argentina",
+export const metadata: Metadata = pageMeta({
+  title: "Visa de nómade digital",
   description:
-    "Residencia transitoria para nómades digitales en Argentina: duración, requisitos y cómo tramitarla. Resumen práctico para trabajar remoto desde Mar del Plata.",
-  alternates: { canonical: "/vivir-en-mardelplata/visa" },
-  openGraph: {
-    title: "Visa de nómade digital en Argentina — MdPDev",
-    description:
-      "Residencia transitoria para nómades digitales: duración, requisitos y trámite.",
-    url: "/vivir-en-mardelplata/visa",
-    type: "article",
-    images: [ogImageUrl("Visa de nómade digital en Argentina", "Trabajar remoto desde Argentina")],
-  },
-};
+    "Residencia transitoria para nómades digitales en Argentina: duración, requisitos y cómo tramitarla para trabajar remoto desde Mar del Plata.",
+  path: "/vivir-en-mardelplata/visa",
+  ogTitle: "Visa de nómade digital",
+  ogEyebrow: "Trabajar remoto desde Argentina",
+  type: "article",
+});
 
 export default function VisaPage() {
   const schemas: JsonLdObject[] = [

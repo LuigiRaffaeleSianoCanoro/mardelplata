@@ -67,9 +67,8 @@ export default function PrimerTrabajoPage() {
               Primer Trabajo <em>OS.</em>
             </h1>
             <p className="shell-lead">
-              No es un curso: es un sistema para evaluar cómo te ven quienes seleccionan
-              candidatos en Argentina y qué corregir primero. Tono directo, foco en CV,
-              LinkedIn, portfolio, búsqueda y mercado local.
+              Diagnóstico y plan para ver cómo te leen quienes seleccionan en tech en
+              Argentina, y qué corregir primero. Foco en CV, LinkedIn, portfolio y el mercado local.
             </p>
 
             <div className="primer-trabajo-grid">

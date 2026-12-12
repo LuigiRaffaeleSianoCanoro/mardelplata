@@ -76,9 +76,11 @@ export default function IdeaCard({ idea, onOpen }: IdeaCardProps) {
         <span className="flex items-center gap-1.5">
           <GitBranch size={12} /> {idea.projects_count} {idea.projects_count === 1 ? "proyecto" : "proyectos"}
         </span>
-        <span className="flex items-center gap-1.5">
-          <Eye size={12} /> {idea.followers_count}
-        </span>
+        {idea.followers_count != null ? (
+          <span className="flex items-center gap-1.5">
+            <Eye size={12} /> {idea.followers_count}
+          </span>
+        ) : null}
       </div>
     </article>
   );

@@ -5,7 +5,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import SourceTag from "@/components/nomad/SourceTag";
 import Faq from "@/components/nomad/Faq";
 import { breadcrumbSchema, faqPageSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
-import { ogImageUrl } from "@/lib/seo/site";
+import { pageMeta } from "@/lib/seo/site";
 import { institutions, type Institution } from "@/content/nomad";
 
 const ESTUDIAR_FAQ = [
@@ -26,20 +26,14 @@ const ESTUDIAR_FAQ = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: "Estudiar tecnología en Mar del Plata",
+export const metadata: Metadata = pageMeta({
+  title: "Estudiar tecnología",
   description:
-    "Universidades e institutos de Mar del Plata con carreras de programación, sistemas, informática, ciberseguridad e IA. La oferta local de formación tech.",
-  alternates: { canonical: "/estudiar" },
-  openGraph: {
-    title: "Estudiar tecnología en Mar del Plata — MdPDev",
-    description:
-      "Carreras de programación, sistemas, informática y ciberseguridad en las universidades e institutos de Mar del Plata.",
-    url: "/estudiar",
-    type: "website",
-    images: [ogImageUrl("Estudiar tech en Mar del Plata", "El talento se forma acá")],
-  },
-};
+    "Universidades e institutos de Mar del Plata con carreras de programación, sistemas, informática, ciberseguridad e IA. La UNMDP es pública y gratuita.",
+  path: "/estudiar",
+  ogTitle: "Estudiar tech en Mar del Plata",
+  ogEyebrow: "El talento se forma acá",
+});
 
 function educationalOrgSchema(inst: Institution): JsonLdObject {
   return {

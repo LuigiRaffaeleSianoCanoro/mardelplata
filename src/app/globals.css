@@ -7726,6 +7726,7 @@ a.event-card:hover {
   .jobs-x-title em,
   .pillars-x em,
   .hero-x-title em,
+  .shell-title em,
   .pillar-card-icon-img,
   .valor-card-icon-img,
   .manifesto-x-wave-img,
@@ -8733,7 +8734,7 @@ a.shell-card:hover {
   font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.72);
   margin-bottom: 0.2rem;
 }
 
@@ -8813,6 +8814,8 @@ a.shell-card:hover {
 
 .prensa-x-archive-body a {
   color: #93c5fd;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .prensa-x-archive-body ul {

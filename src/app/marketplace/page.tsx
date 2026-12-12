@@ -10,7 +10,7 @@ import MarketplaceEmpty from "@/components/marketplace/MarketplaceEmpty";
 import StartupCard from "@/components/marketplace/StartupCard";
 import PedidoCard from "@/components/marketplace/PedidoCard";
 import { breadcrumbSchema, faqPageSchema, itemListSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
-import { ogImageUrl } from "@/lib/seo/site";
+import { pageMeta } from "@/lib/seo/site";
 import {
   getPublishedPedidos,
   getPublishedStartups,
@@ -19,20 +19,14 @@ import {
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Marketplace de startups en Mar del Plata",
+export const metadata: Metadata = pageMeta({
+  title: "Marketplace de startups",
   description:
     "Tablero de la comunidad: startups de la costa y pedidos de producto, capital o cofounders. Contacto moderado, sin emails públicos.",
-  alternates: { canonical: "/marketplace" },
-  openGraph: {
-    title: "Marketplace de startups — MdPDev",
-    description:
-      "Oferta y demanda de startups en Mar del Plata. Fichas públicas solo después de aprobación.",
-    url: "/marketplace",
-    type: "website",
-    images: [ogImageUrl("Marketplace de startups", "Oferta y demanda de la costa")],
-  },
-};
+  path: "/marketplace",
+  ogTitle: "Marketplace de startups",
+  ogEyebrow: "Oferta y demanda de la costa",
+});
 
 interface PageProps {
   searchParams: Promise<{ cara?: string }>;
@@ -66,8 +60,8 @@ export default async function MarketplacePage({ searchParams }: PageProps) {
             Startups de la <em>costa.</em>
           </h1>
           <p className="shell-lead" style={{ marginInline: "auto" }}>
-            Dos caras del mismo tablero: quiénes están construyendo, y qué se está
-            pidiendo. No es un closing de equity. Es señal + contacto moderado.
+            Dos caras del mismo tablero: quiénes están construyendo en la costa, y qué se está
+            pidiendo. Contacto moderado: cada parte hace su propia due diligence.
           </p>
           <div className="marketplace-cta-row">
             <Link className="shell-btn-primary" href="/marketplace/aplicar/startup">
@@ -89,7 +83,7 @@ export default async function MarketplacePage({ searchParams }: PageProps) {
             startups.length === 0 ? (
               <MarketplaceEmpty
                 title="Todavía no hay startups publicadas"
-                body="Las fichas quedan pendientes hasta que Luigi o un admin las aprueben. Si tenés un proyecto con ancla en MdP, aplicá."
+                body="Cuando haya una ficha aprobada, aparece acá. Si tenés un proyecto en Mar del Plata, cargalo."
                 href="/marketplace/aplicar/startup"
                 cta="Aplicar con mi startup"
               />

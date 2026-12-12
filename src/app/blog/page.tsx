@@ -2,6 +2,7 @@ import { Rss } from "lucide-react";
 import FeedCard from "@/components/blog/FeedCard";
 import type { FeedItem } from "@/lib/feeds/types";
 import { PageFrame } from "@/components/v3/Page";
+import { pageMeta } from "@/lib/seo/site";
 
 // Server component. Por ahora hay solo dos lecturas curadas — items
 // hardcodeados aca. Cuando haya mas voces locales republicando volvemos
@@ -9,11 +10,13 @@ import { PageFrame } from "@/components/v3/Page";
 
 export const revalidate = 1800;
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Lectura",
-  description:
-    "Lecturas curadas de la red de mar del plata.",
-};
+  description: "Lecturas de la comunidad tech de Mar del Plata. El link abre el texto original.",
+  path: "/blog",
+  ogTitle: "Lectura",
+  ogEyebrow: "La red",
+});
 
 const ITEMS: FeedItem[] = [
   {
@@ -25,18 +28,6 @@ const ITEMS: FeedItem[] = [
     publishedAt: "2026-04-15T00:00:00.000Z",
     excerpt:
       "Learn how to build an MCP app using xmcp out-of-the-box support.",
-  },
-  {
-    source: "luigipavla",
-    sourceLabel: "Substack",
-    sourceKind: "substack",
-    title:
-      "Pavla: la plataforma argentina que está transformando la gestión clínica de psicólogos con IA",
-    url: "https://luigipavla.substack.com/p/pavla-la-plataforma-argentina-que",
-    publishedAt: "2026-04-10T00:00:00.000Z",
-    excerpt:
-      "En un contexto donde los profesionales de la salud mental enfrentan cada vez más carga administrativa, Pavla emerge como una solución tecnológica diseñada para optimizar el tiempo clínico de psicólog@s y permitirles concentrarse en lo que realmente importa.",
-    author: "Luigi Pavla",
   },
 ];
 
@@ -58,7 +49,7 @@ export default async function BlogPage() {
           .
         </h1>
         <p className="text-muted-foreground leading-relaxed">
-          Lecturas curadas de la red. Click te lleva al original.
+          Lecturas de la red. El título abre el original.
         </p>
       </header>
 

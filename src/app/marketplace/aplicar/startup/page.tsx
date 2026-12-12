@@ -4,22 +4,16 @@ import JsonLd from "@/components/seo/JsonLd";
 import MarketplaceShell from "@/components/marketplace/MarketplaceShell";
 import StartupApplyForm from "@/components/marketplace/StartupApplyForm";
 import { breadcrumbSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
-import { ogImageUrl } from "@/lib/seo/site";
+import { pageMeta } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Aplicar con tu startup",
-  description:
-    "Alta de startup para el Marketplace de MdPDev. Queda pendiente hasta que un admin la apruebe.",
-  alternates: { canonical: "/marketplace/aplicar/startup" },
-  robots: { index: false, follow: true },
-  openGraph: {
-    title: "Aplicar startup — MdPDev",
-    description: "Formulario de alta. No se publica hasta la aprobación de Luigi / admin.",
-    url: "/marketplace/aplicar/startup",
-    type: "website",
-    images: [ogImageUrl("Aplicar con tu startup", "Marketplace")],
-  },
-};
+  description: "Alta de startup para el marketplace de mardelplata.dev.ar. Se publica después de la revisión.",
+  path: "/marketplace/aplicar/startup",
+  ogTitle: "Aplicar con tu startup",
+  ogEyebrow: "Marketplace",
+  noIndex: true,
+});
 
 export default function AplicarStartupPage() {
   const schemas: JsonLdObject[] = [

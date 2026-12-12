@@ -167,11 +167,11 @@ export default function ProjectSheet({ slug, onClose }: ProjectSheetProps) {
     setBusy("follow");
     const next = !membership.is_follower;
     setMembership((m) => ({ ...m, is_follower: next }));
-    setProject((p) => (p ? { ...p, followers_count: p.followers_count + (next ? 1 : -1) } : p));
+    setProject((p) => (p ? { ...p, followers_count: (p.followers_count ?? 0) + (next ? 1 : -1) } : p));
     const ok = await toggleFollowProject(project.id, userId, next);
     if (!ok) {
       setMembership((m) => ({ ...m, is_follower: !next }));
-      setProject((p) => (p ? { ...p, followers_count: p.followers_count + (next ? -1 : 1) } : p));
+      setProject((p) => (p ? { ...p, followers_count: (p.followers_count ?? 0) + (next ? -1 : 1) } : p));
     }
     setBusy(null);
   }, [project, userId, membership.is_follower, busy]);
@@ -262,9 +262,11 @@ export default function ProjectSheet({ slug, onClose }: ProjectSheetProps) {
         <span className="inline-flex items-center gap-1.5">
           <Users size={12} /> {project.contributors_count} contributors
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          <Eye size={12} /> {project.followers_count} siguen
-        </span>
+        {project.followers_count != null ? (
+          <span className="inline-flex items-center gap-1.5">
+            <Eye size={12} /> {project.followers_count} siguen
+          </span>
+        ) : null}
         <span className="inline-flex items-center gap-1.5">
           <GitCommit size={12} /> {changes.length} cambios
         </span>

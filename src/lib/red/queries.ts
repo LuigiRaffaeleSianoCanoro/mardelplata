@@ -125,7 +125,6 @@ export async function listPublicProjects(): Promise<ProjectCardData[]> {
     .select(
       `id, slug, name, description, status, repo_url, demo_url, is_public,
        created_by, created_at, updated_at,
-       followers:project_followers(count),
        contributors:project_contributors(count)`,
     )
     .eq("is_public", true)
@@ -152,7 +151,6 @@ export async function listMyProjects(userId: string): Promise<ProjectCardData[]>
     .select(
       `id, slug, name, description, status, repo_url, demo_url, is_public,
        created_by, created_at, updated_at,
-       followers:project_followers(count),
        contributors:project_contributors(count)`,
     )
     .in("id", Array.from(ids))
@@ -168,7 +166,6 @@ export async function listIdeas(): Promise<IdeaCardData[]> {
     .from("ideas")
     .select(
       `id, slug, title, description, tags, status, created_by, created_at, updated_at,
-       followers:idea_followers(count),
        projects:idea_projects(count)`,
     )
     .order("updated_at", { ascending: false });
@@ -216,7 +213,7 @@ function toProjectCardData(row: ProjectRow): ProjectCardData {
     created_by: row.created_by,
     created_at: row.created_at,
     updated_at: row.updated_at,
-    followers_count: pickCount(row.followers),
+    followers_count: row.followers === undefined ? null : pickCount(row.followers),
     contributors_count: pickCount(row.contributors),
   };
 }
@@ -246,7 +243,7 @@ function toIdeaCardData(row: IdeaRow): IdeaCardData {
     created_by: row.created_by,
     created_at: row.created_at,
     updated_at: row.updated_at,
-    followers_count: pickCount(row.followers),
+    followers_count: row.followers === undefined ? null : pickCount(row.followers),
     projects_count: pickCount(row.projects),
   };
 }
@@ -441,7 +438,6 @@ export async function getProjectBySlug(slug: string): Promise<ProjectCardData | 
     .select(
       `id, slug, name, description, status, repo_url, demo_url, is_public,
        created_by, created_at, updated_at,
-       followers:project_followers(count),
        contributors:project_contributors(count)`,
     )
     .eq("slug", slug)
@@ -457,7 +453,6 @@ export async function getIdeaBySlug(slug: string): Promise<IdeaCardData | null> 
     .from("ideas")
     .select(
       `id, slug, title, description, tags, status, created_by, created_at, updated_at,
-       followers:idea_followers(count),
        projects:idea_projects(count)`,
     )
     .eq("slug", slug)
@@ -701,7 +696,7 @@ export async function toggleFollowProject(
     if (follow) MOCK_PROJECT_FOLLOWERS.add(key);
     else MOCK_PROJECT_FOLLOWERS.delete(key);
     const target = MOCK_PROJECTS.find((p) => p.id === projectId);
-    if (target) target.followers_count += follow ? 1 : -1;
+    if (target) target.followers_count = (target.followers_count ?? 0) + (follow ? 1 : -1);
     return true;
   }
   const supabase = createClient();
@@ -762,7 +757,7 @@ export async function toggleFollowIdea(
     if (follow) MOCK_IDEA_FOLLOWERS.add(key);
     else MOCK_IDEA_FOLLOWERS.delete(key);
     const target = MOCK_IDEAS.find((i) => i.id === ideaId);
-    if (target) target.followers_count += follow ? 1 : -1;
+    if (target) target.followers_count = (target.followers_count ?? 0) + (follow ? 1 : -1);
     return true;
   }
   const supabase = createClient();
@@ -877,7 +872,6 @@ export async function createProject(args: {
     .select(
       `id, slug, name, description, status, repo_url, demo_url, is_public,
        created_by, created_at, updated_at,
-       followers:project_followers(count),
        contributors:project_contributors(count)`,
     )
     .maybeSingle();
@@ -926,7 +920,6 @@ export async function createIdea(args: {
     })
     .select(
       `id, slug, title, description, tags, status, created_by, created_at, updated_at,
-       followers:idea_followers(count),
        projects:idea_projects(count)`,
     )
     .maybeSingle();

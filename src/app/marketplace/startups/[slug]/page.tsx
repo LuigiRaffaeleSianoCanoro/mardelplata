@@ -5,7 +5,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import MarketplaceShell from "@/components/marketplace/MarketplaceShell";
 import LeadForm from "@/components/marketplace/LeadForm";
 import { breadcrumbSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
-import { ogImageUrl } from "@/lib/seo/site";
+import { clampMeta, pageMeta } from "@/lib/seo/site";
 import { normalizeExternalUrl } from "@/lib/urls";
 import {
   getPublishedStartupBySlug,
@@ -31,19 +31,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const startup = await getPublishedStartupBySlug(slug);
-  if (!startup) return { title: "Startup no encontrada" };
-  return {
-    title: `${startup.name} — startup en Mar del Plata`,
-    description: startup.one_liner,
-    alternates: { canonical: `/marketplace/startups/${startup.slug}` },
-    openGraph: {
-      title: `${startup.name} — MdPDev`,
-      description: startup.one_liner,
-      url: `/marketplace/startups/${startup.slug}`,
-      type: "website",
-      images: [ogImageUrl(startup.name, "Marketplace · startup")],
-    },
-  };
+  if (!startup) return { title: "Startup no encontrada", robots: { index: false, follow: false } };
+  return pageMeta({
+    title: clampMeta(`${startup.name} en Mar del Plata`, 42),
+    description: clampMeta(startup.one_liner, 155),
+    path: `/marketplace/startups/${startup.slug}`,
+    ogTitle: startup.name,
+    ogEyebrow: "Marketplace · startup",
+  });
 }
 
 function startupSchema(startup: MarketplaceStartupPublic): JsonLdObject {

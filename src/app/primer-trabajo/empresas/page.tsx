@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import EmpresasClient from "@/components/primer-trabajo/EmpresasClient";
 import { PageFrame } from "@/components/v3/Page";
+import { pageMeta } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "Empresas — Primer Trabajo OS — Mar del Plata Devs",
+export const metadata: Metadata = pageMeta({
+  title: "Empresas para el primer trabajo",
   description:
-    "Directorio de referencia de empresas tech en Mar del Plata y remotas en Argentina: enlaces para investigar y preparar contacto.",
-};
+    "Directorio de empresas tech en Mar del Plata y remotas en Argentina, con enlaces para investigar y preparar el contacto.",
+  path: "/primer-trabajo/empresas",
+  ogTitle: "Empresas para el primer trabajo",
+  ogEyebrow: "Primer trabajo",
+});
 
 export default function EmpresasPage() {
   return (

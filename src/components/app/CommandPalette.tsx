@@ -3,11 +3,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
-import { Search, GitBranch, Lightbulb, Boxes, X, CornerDownLeft } from "lucide-react";
+import { Search, GitBranch, Lightbulb, Boxes, Compass, X, CornerDownLeft } from "lucide-react";
 import { listPublicProjects, listIdeas, listModules } from "@/lib/red/queries";
 import type { ProjectCardData, IdeaCardData, ModuleCardData } from "@/lib/red/types";
 
-type ResultKind = "project" | "idea" | "module";
+type ResultKind = "project" | "idea" | "module" | "page";
 
 interface Result {
   kind: ResultKind;
@@ -70,7 +70,16 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
   const results = useMemo<Result[]>(() => {
     const q = query.trim().toLowerCase();
+    const pages: Result[] = q
+      ? SITE_PAGES.filter(
+          (page) =>
+            page.title.toLowerCase().includes(q) ||
+            page.hint.toLowerCase().includes(q) ||
+            page.href.toLowerCase().includes(q),
+        )
+      : [];
     const all: Result[] = [
+      ...pages,
       ...projects.map<Result>((p) => ({
         kind: "project",
         id: p.id,
@@ -140,6 +149,7 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
   // Group results by kind for a clearer visual hierarchy.
   const grouped: Array<[ResultKind, Result[]]> = [
+    ["page", results.filter((r) => r.kind === "page")],
     ["project", results.filter((r) => r.kind === "project")],
     ["idea", results.filter((r) => r.kind === "idea")],
     ["module", results.filter((r) => r.kind === "module")],
@@ -194,11 +204,13 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
               return (
                 <div key={kind}>
                   <p className="cmdk-group-label">
-                    {kind === "project"
-                      ? "Proyectos"
-                      : kind === "idea"
-                        ? "Ideas"
-                        : "Módulos"}
+                    {kind === "page"
+                      ? "En el sitio"
+                      : kind === "project"
+                        ? "Proyectos"
+                        : kind === "idea"
+                          ? "Ideas"
+                          : "Módulos"}
                   </p>
                   {rs.map((r) => {
                     const idx = flatOrder.indexOf(r);
@@ -252,8 +264,18 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
   );
 }
 
+const SITE_PAGES: Result[] = [
+  { kind: "page", id: "estudiar", slug: "estudiar", title: "Estudiar", hint: "UTN UNMDP UFASTA universidad", href: "/estudiar" },
+  { kind: "page", id: "eventos", slug: "eventos", title: "Eventos", hint: "agenda meetup UTN", href: "/eventos" },
+  { kind: "page", id: "trabajar", slug: "trabajar", title: "Cafés y coworkings", hint: "wifi trabajar", href: "/trabajar" },
+  { kind: "page", id: "bolsa", slug: "bolsa", title: "Bolsa de trabajo", hint: "empleos", href: "/bolsa" },
+  { kind: "page", id: "vivir", slug: "vivir", title: "Vivir en Mar del Plata", hint: "visa costo", href: "/vivir-en-mardelplata" },
+  { kind: "page", id: "invertir", slug: "invertir", title: "Invertir", hint: "polo ATICMA", href: "/invertir" },
+];
+
 const ICONS: Record<ResultKind, typeof GitBranch> = {
   project: GitBranch,
   idea: Lightbulb,
   module: Boxes,
+  page: Compass,
 };

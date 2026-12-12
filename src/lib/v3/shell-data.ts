@@ -143,6 +143,17 @@ function toEventVM(
   };
 }
 
+/** La home no abre con un titular que nombra marcas que este proyecto no usa. */
+function pressForHome(items: PressItem[]): PressItem[] {
+  const sorted = [...items].sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+  );
+  const offLead = (title: string) => /spacex|space\s*x|embajador/i.test(title);
+  const lead = sorted.find((item) => !offLead(item.title)) ?? sorted[0];
+  if (!lead) return sorted;
+  return [lead, ...sorted.filter((item) => item.id !== lead.id)];
+}
+
 function toPressVM(item: PressItem): PressVM {
   // Las fechas de prensa son días calendario (YYYY-MM-DD): las leemos en UTC.
   const d = new Date(`${item.date}T12:00:00Z`);
@@ -175,7 +186,13 @@ function shellLinks(): ShellLink[] {
     { href: "/primer-trabajo", label: "Primer trabajo", description: "Guía para tu primer empleo IT", group: "aprender" },
     { href: "/primer-trabajo/entrevista-hr", label: "Entrevista con HR", description: "Práctica de entrevista", group: "aprender" },
     { href: "/primer-trabajo/entrevista-hr-en", label: "HR interview (EN)", group: "aprender" },
-    { href: "/estudiar", label: "Estudiar", description: "Carreras tech en la ciudad", group: "aprender" },
+    {
+      href: "/estudiar",
+      label: "Estudiar",
+      description: "Carreras tech en la ciudad",
+      keywords: "UTN UNMDP UFASTA universidad facultad sistemas",
+      group: "aprender",
+    },
     { href: "/vivir-en-mardelplata", label: "Vivir en Mar del Plata", description: "Costo de vida, internet y visa", group: "ciudad" },
     { href: "/trabajar", label: "Cafés y coworkings", description: "Lugares work-friendly", group: "ciudad" },
     { href: "/que-hacer", label: "Qué hacer", description: "Playas, naturaleza y cultura", group: "ciudad" },
@@ -215,7 +232,25 @@ export async function getShellData(): Promise<ShellData> {
     extras.set(c.id, { price: c.price, capacity: c.capacity, agenda: c.agenda });
   }
 
-  const [eventRows, jobRows, projectRows, memberRows] = await Promise.all([
+  let jobsLocked = !HAS_SUPABASE_CONFIG;
+  let jobRows: unknown[] | null = null;
+  if (HAS_SUPABASE_CONFIG) {
+    try {
+      const jobsRes = await supabase
+        .from("classified_listings")
+        .select("id, title, external_url, tags, created_at, author:profiles_public!author_id(full_name)")
+        .eq("kind", "job")
+        .gt("expires_at", new Date().toISOString())
+        .order("created_at", { ascending: false })
+        .limit(6);
+      if (jobsRes.error) jobsLocked = true;
+      else jobRows = jobsRes.data ?? [];
+    } catch {
+      jobsLocked = true;
+    }
+  }
+
+  const [eventRows, projectRows, memberRows] = await Promise.all([
     safeData<unknown[]>(
       () =>
         supabase
@@ -223,16 +258,6 @@ export async function getShellData(): Promise<ShellData> {
           .select("*")
           .eq("is_published", true)
           .order("date", { ascending: false }),
-    ),
-    safeData<unknown[]>(
-      () =>
-        supabase
-          .from("classified_listings")
-          .select("id, title, external_url, tags, created_at, author:profiles_public!author_id(full_name)")
-          .eq("kind", "job")
-          .gt("expires_at", new Date().toISOString())
-          .order("created_at", { ascending: false })
-          .limit(6),
     ),
     safeData<unknown[]>(
       () =>
@@ -307,10 +332,11 @@ export async function getShellData(): Promise<ShellData> {
   return {
     upcoming: upcoming.map((e) => toEventVM(e, extras, avatars)),
     past: past.map((e) => toEventVM(e, extras, avatars)),
-    press: getAllPressItems().map(toPressVM),
+    press: pressForHome(getAllPressItems()).map(toPressVM),
     jobs,
     projects,
     members,
     links: shellLinks(),
+    jobsLocked,
   };
 }

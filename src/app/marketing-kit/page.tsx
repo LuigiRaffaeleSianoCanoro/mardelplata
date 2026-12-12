@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
 import { PageFrame, PageHero } from "@/components/v3/Page";
 import { BRAND } from "@/lib/v3/brand";
+import { pageMeta } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "Marketing Kit",
-  description:
-    "Recursos de comunicación, templates de copy y materiales de difusión de mardelplata.dev.ar.",
-};
+export const metadata = pageMeta({
+  title: "Marketing kit",
+  description: "Recursos de comunicación, templates de copy y materiales de difusión de mardelplata.dev.ar.",
+  path: "/marketing-kit",
+  ogTitle: "Marketing kit",
+  ogEyebrow: "Comunicación",
+});
 
 // ── Helpers ───────────────────────────────────────────────────────────────
 
@@ -607,12 +609,12 @@ El próximo evento ya está en camino — seguinos para enterarte primero.`}
               </div>
 
               <a
-                href="https://www.linkedin.com/company/mardelplata-dev"
+                href="https://chat.whatsapp.com/LZEZd0oV7mD50PuESX4ybs"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 bg-ocean-600 hover:bg-ocean-700 text-foreground px-8 py-4 rounded-full font-semibold text-lg transition-[background-color,box-shadow,translate]  hover:shadow-ocean-600/30 "
               >
-                Hablemos por LinkedIn
+                Hablemos por WhatsApp
               </a>
             </div>
           </div>

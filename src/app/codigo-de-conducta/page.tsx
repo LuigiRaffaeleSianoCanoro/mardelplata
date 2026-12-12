@@ -4,15 +4,18 @@ import { PageFrame, PageHero } from "@/components/v3/Page";
 import { Button } from "@/components/shadcn/button";
 import { readCodeOfConductBodyMarkdown } from "@/content/codigo-de-conducta";
 import { markdownToHtml } from "@/lib/prensa/markdown";
+import { pageMeta } from "@/lib/seo/site";
 
 const REPORT_EMAIL = "mardevplata@gmail.com";
 
-export const metadata: Metadata = {
-  title: "Código de conducta — mardelplata.dev.ar",
+export const metadata: Metadata = pageMeta({
+  title: "Código de conducta",
   description:
     "Expectativas de convivencia, reportes y licencia CC BY 4.0 de la comunidad tech de Mar del Plata.",
-  alternates: { canonical: "/codigo-de-conducta" },
-};
+  path: "/codigo-de-conducta",
+  ogTitle: "Código de conducta",
+  ogEyebrow: "Comunidad",
+});
 
 const BODY_PROSE =
   "max-w-3xl [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:tracking-[-0.02em] [&_h2]:text-foreground [&_h2:first-child]:mt-0 [&_p]:text-[15px] [&_p]:leading-relaxed [&_p]:text-muted-foreground [&_ul]:my-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ul]:text-[15px] [&_ul]:leading-relaxed [&_ul]:text-muted-foreground [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 [&_strong]:font-medium [&_strong]:text-foreground";

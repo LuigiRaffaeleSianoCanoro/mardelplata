@@ -1,6 +1,14 @@
-"use client";
+import { SiteHeader, type HeaderEvent } from "@/components/v3/Chrome";
+import { loadCuratedEvents } from "@/lib/events/load-curated";
+import { brandify } from "@/lib/v3/brand";
 
-// Navbar — chrome Piedra & Código (header sticky + tokens + ⌘K).
-// Mantiene el mismo export para no tocar cada page.tsx.
-
-export { SiteHeader as default } from "@/components/v3/Chrome";
+/** Chrome público. Server component: le pasa los eventos curados al ⌘K. */
+export default function Navbar() {
+  const events: HeaderEvent[] = loadCuratedEvents().map((event) => ({
+    id: event.id,
+    title: brandify(event.title),
+    venue: `${event.venue} ${event.city}`,
+    tags: event.tags.join(" "),
+  }));
+  return <SiteHeader events={events} />;
+}

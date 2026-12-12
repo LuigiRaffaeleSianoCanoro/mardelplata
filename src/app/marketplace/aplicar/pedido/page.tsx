@@ -4,22 +4,16 @@ import JsonLd from "@/components/seo/JsonLd";
 import MarketplaceShell from "@/components/marketplace/MarketplaceShell";
 import PedidoApplyForm from "@/components/marketplace/PedidoApplyForm";
 import { breadcrumbSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
-import { ogImageUrl } from "@/lib/seo/site";
+import { pageMeta } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Publicar un pedido",
-  description:
-    "Requests for startups de la comunidad de Mar del Plata. Moderado por admin antes de salir a público.",
-  alternates: { canonical: "/marketplace/aplicar/pedido" },
-  robots: { index: false, follow: true },
-  openGraph: {
-    title: "Publicar pedido — MdPDev",
-    description: "Formulario de demanda. Queda pendiente hasta aprobación.",
-    url: "/marketplace/aplicar/pedido",
-    type: "website",
-    images: [ogImageUrl("Publicar un pedido", "Marketplace")],
-  },
-};
+  description: "Pedido de la comunidad de Mar del Plata. Se publica después de la revisión.",
+  path: "/marketplace/aplicar/pedido",
+  ogTitle: "Publicar un pedido",
+  ogEyebrow: "Marketplace",
+  noIndex: true,
+});
 
 export default function AplicarPedidoPage() {
   const schemas: JsonLdObject[] = [

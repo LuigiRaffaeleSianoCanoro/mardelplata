@@ -138,7 +138,7 @@ export function CommandMenu({
             <CommandShortcut className="font-mono">4</CommandShortcut>
           </CommandItem>
           {featured.map((l) => (
-            <CommandItem key={l.href} value={`${l.label} ${l.description ?? ""} ${l.href}`} onSelect={() => go(l.href)}>
+            <CommandItem key={l.href} value={`${l.label} ${l.description ?? ""} ${l.keywords ?? ""} ${l.href}`} onSelect={() => go(l.href)}>
               {l.href === "/primer-trabajo" ? (
                 <BookOpen className={iconCls} strokeWidth={ICON_STROKE} />
               ) : (
@@ -150,7 +150,7 @@ export function CommandMenu({
           {(searching ? rest : []).map((l) => (
             <CommandItem
               key={l.href}
-              value={`${l.label} ${l.description ?? ""} ${l.href}`}
+              value={`${l.label} ${l.description ?? ""} ${l.keywords ?? ""} ${l.href}`}
               onSelect={() => go(l.href)}
             >
               <Compass className={iconCls} strokeWidth={ICON_STROKE} />

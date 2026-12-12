@@ -6,32 +6,24 @@ import SourceTag from "@/components/nomad/SourceTag";
 import LangSwitcher from "@/components/nomad/LangSwitcher";
 import Faq from "@/components/nomad/Faq";
 import { breadcrumbSchema, faqPageSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
-import { ogImageUrl } from "@/lib/seo/site";
+import { pageMeta } from "@/lib/seo/site";
 import { livingEn } from "@/content/nomad";
 import { roomixUrl, ROOMIX_PRESETS } from "@/lib/integrations/roomix";
 
-export const metadata: Metadata = {
-  title: "Living and working remotely in Mar del Plata",
+export const metadata: Metadata = pageMeta({
+  title: "Living and working remotely",
   description:
-    "Honest guide for digital nomads: cost of living, internet, neighborhoods and visa in Mar del Plata. Work remotely with an ocean view, in the Americas time zone.",
-  alternates: {
-    canonical: "/en/live-in-mar-del-plata",
-    languages: {
-      es: "/vivir-en-mardelplata",
-      en: "/en/live-in-mar-del-plata",
-      "x-default": "/vivir-en-mardelplata",
-    },
+    "Cost of living, internet, neighborhoods and the digital nomad visa in Mar del Plata, in the Americas time zone.",
+  path: "/en/live-in-mar-del-plata",
+  ogTitle: "Living in Mar del Plata",
+  ogEyebrow: "Remote, with an ocean view",
+  locale: "en_US",
+  languages: {
+    es: "/vivir-en-mardelplata",
+    en: "/en/live-in-mar-del-plata",
+    "x-default": "/vivir-en-mardelplata",
   },
-  openGraph: {
-    title: "Living and working remotely in Mar del Plata — MdPDev",
-    description:
-      "Cost of living, internet, neighborhoods and visa for digital nomads on the Atlantic coast.",
-    url: "/en/live-in-mar-del-plata",
-    locale: "en_US",
-    type: "website",
-    images: [ogImageUrl("Living in Mar del Plata", "Remote, with an ocean view")],
-  },
-};
+});
 
 export default function LivePage() {
   const schemas: JsonLdObject[] = [

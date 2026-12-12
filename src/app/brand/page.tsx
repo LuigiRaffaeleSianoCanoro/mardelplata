@@ -1,11 +1,14 @@
-import type { Metadata } from "next";
 import { PageFrame, PageHero } from "@/components/v3/Page";
 import { BRAND } from "@/lib/v3/brand";
+import { pageMeta } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "Brand Book",
+export const metadata = pageMeta({
+  title: "Brand book",
   description: "Guía de identidad visual y tono de mardelplata.dev.ar.",
-};
+  path: "/brand",
+  ogTitle: "Brand book",
+  ogEyebrow: "Identidad",
+});
 
 // ── Sea Lion icon (same as Navbar/Footer) ──────────────────────────────────
 function SeaLionIcon({ size = 22, color = "white" }: { size?: number; color?: string }) {
@@ -288,7 +291,7 @@ Aletas tr  path     M17.5 17 C19.5 16 21 17.5 19.5 19
           <div className="bg-card/60 rounded-xl p-8 mb-6 border border-border">
             <div className="flex items-center justify-between mb-6">
               <h3 className="font-sans font-bold text-xl text-foreground">Sand — Acento cálido</h3>
-              <span className="text-xs bg-sand-200 text-sand-500 rounded-full px-3 py-1 font-semibold border border-sand-300">Solo acento</span>
+              <span className="text-xs bg-sand-200 text-ocean-900 rounded-full px-3 py-1 font-semibold border border-sand-300">Solo acento</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
               <Swatch hex="#D4B483" token="sand-500" label="Acento fuerte" />

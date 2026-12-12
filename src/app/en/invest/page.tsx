@@ -6,31 +6,23 @@ import StatCard from "@/components/nomad/StatCard";
 import LangSwitcher from "@/components/nomad/LangSwitcher";
 import Faq from "@/components/nomad/Faq";
 import { breadcrumbSchema, faqPageSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
-import { ogImageUrl } from "@/lib/seo/site";
+import { pageMeta } from "@/lib/seo/site";
+import { WHATSAPP_COMMUNITY_URL } from "@/lib/community";
 import { cityStatsEn } from "@/content/nomad";
 
-// B2B contact via LinkedIn (no WhatsApp CTA).
-const CONTACT_URL = "https://www.linkedin.com/company/mardelplata-dev";
+const CONTACT_URL = WHATSAPP_COMMUNITY_URL;
 const ATICMA_URL = "https://www.aticma.org.ar/";
 
-export const metadata: Metadata = {
-  title: "Invest in tech in Mar del Plata, Argentina",
+export const metadata: Metadata = pageMeta({
+  title: "Invest in tech in Mar del Plata",
   description:
-    "Why open your tech company in Mar del Plata: Argentina's 3rd tech hub and 1st AI cluster. 200+ companies, 10,000+ tech professionals, USD 600M revenue (source: ATICMA).",
-  alternates: {
-    canonical: "/en/invest",
-    languages: { es: "/invertir", en: "/en/invest", "x-default": "/invertir" },
-  },
-  openGraph: {
-    title: "Invest in tech in Mar del Plata — MdPDev",
-    description:
-      "Argentina's 3rd tech hub and 1st AI cluster. Talent, competitive costs and coastal quality of life.",
-    url: "/en/invest",
-    locale: "en_US",
-    type: "website",
-    images: [ogImageUrl("Bring your tech company to the coast", "The AI hub by the sea")],
-  },
-};
+    "Why open a tech company in Mar del Plata: Argentina's 3rd tech hub and 1st AI cluster. Source: ATICMA, 2025.",
+  path: "/en/invest",
+  ogTitle: "Bring your tech company to the coast",
+  ogEyebrow: "The AI hub by the sea",
+  locale: "en_US",
+  languages: { es: "/invertir", en: "/en/invest", "x-default": "/invertir" },
+});
 
 export default function InvestPage() {
   const schemas: JsonLdObject[] = [
@@ -156,7 +148,7 @@ export default function InvestPage() {
               </p>
               <div style={{ marginTop: "1.4rem" }}>
                 <a className="shell-btn-primary" href={CONTACT_URL} target="_blank" rel="noopener noreferrer">
-                  Let’s talk on LinkedIn
+                  Message us on WhatsApp
                 </a>
               </div>
             </Reveal>

@@ -58,13 +58,11 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  alternates: {
-    canonical: "/",
-  },
+  // Sin canonical ni og:url acá: si no, las rutas que no los pisan
+  // le dicen a Google y a WhatsApp que la canónica es la home.
   openGraph: {
     title: `${SITE_NAME} — Comunidad dev de Mar del Plata`,
     description: SITE_DESCRIPTION,
-    url: SITE_URL,
     siteName: SITE_NAME,
     locale: "es_AR",
     type: "website",

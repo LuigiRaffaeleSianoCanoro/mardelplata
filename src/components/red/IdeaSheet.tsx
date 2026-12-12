@@ -87,11 +87,11 @@ export default function IdeaSheet({ slug, onClose }: IdeaSheetProps) {
     setBusy(true);
     const next = !membership.is_follower;
     setMembership({ is_follower: next });
-    setIdea((i) => (i ? { ...i, followers_count: i.followers_count + (next ? 1 : -1) } : i));
+    setIdea((i) => (i ? { ...i, followers_count: (i.followers_count ?? 0) + (next ? 1 : -1) } : i));
     const ok = await toggleFollowIdea(idea.id, userId, next);
     if (!ok) {
       setMembership({ is_follower: !next });
-      setIdea((i) => (i ? { ...i, followers_count: i.followers_count + (next ? -1 : 1) } : i));
+      setIdea((i) => (i ? { ...i, followers_count: (i.followers_count ?? 0) + (next ? -1 : 1) } : i));
     }
     setBusy(false);
   }, [idea, userId, membership.is_follower, busy]);
@@ -146,9 +146,11 @@ export default function IdeaSheet({ slug, onClose }: IdeaSheetProps) {
         </div>
       )}
       <div className="flex items-center gap-5 text-muted-foreground text-[0.78rem]">
-        <span className="inline-flex items-center gap-1.5">
-          <Eye size={12} /> {idea.followers_count} siguen
-        </span>
+        {idea.followers_count != null ? (
+          <span className="inline-flex items-center gap-1.5">
+            <Eye size={12} /> {idea.followers_count} siguen
+          </span>
+        ) : null}
         <span className="inline-flex items-center gap-1.5">
           <GitBranch size={12} /> {idea.projects_count} {idea.projects_count === 1 ? "proyecto" : "proyectos"} linkeados
         </span>

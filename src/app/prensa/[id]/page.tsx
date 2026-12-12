@@ -6,7 +6,7 @@ import ArchiveNotice from "@/components/prensa/ArchiveNotice";
 import JsonLd from "@/components/seo/JsonLd";
 import { markdownToHtml } from "@/lib/prensa/markdown";
 import { breadcrumbSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
-import { ogImageUrl } from "@/lib/seo/site";
+import { clampMeta, pageMeta } from "@/lib/seo/site";
 import {
   getAllPressItems,
   getPressItemById,
@@ -28,17 +28,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const item = getPressItemById(id);
   if (!item) return { title: "No encontrado" };
 
+  const meta = pageMeta({
+    title: clampMeta(item.title, 46),
+    description: clampMeta(item.excerpt, 155),
+    path: `/prensa/${item.id}`,
+    ogTitle: clampMeta(item.title, 42),
+    ogEyebrow: item.outlet,
+    type: "article",
+  });
   return {
-    title: item.title,
-    description: item.excerpt,
-    alternates: { canonical: `/prensa/${item.id}` },
+    ...meta,
     openGraph: {
-      title: `${item.title} — Prensa MdPDev`,
-      description: item.excerpt,
-      url: `/prensa/${item.id}`,
+      ...meta.openGraph,
       type: "article",
       publishedTime: item.date,
-      images: [ogImageUrl(item.outlet, "Archivo de prensa")],
     },
   };
 }
@@ -59,7 +62,7 @@ export default async function PrensaDetailPage({ params }: PageProps) {
 
   const rawArchive = readArchive(item);
   const archiveMeta = rawArchive ? parseArchiveMeta(rawArchive) : null;
-  const archiveHtml = archiveMeta ? markdownToHtml(archiveMeta.body) : null;
+  const archiveHtml = archiveMeta ? markdownToHtml(archiveMeta.body, archiveMeta.source) : null;
   const capturedAt = item.capturedAt ?? archiveMeta?.capturedAt;
 
   const schemas: JsonLdObject[] = [

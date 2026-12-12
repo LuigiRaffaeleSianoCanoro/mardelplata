@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo/site";
-import { createClient } from "@/lib/supabase/server";
 import { companies } from "@/content/nomad";
 import { pressItems } from "@/content/prensa/items";
 import { getCafes, cafeSlug } from "@/lib/cafes";
@@ -27,7 +26,7 @@ const STATIC_ROUTES: StaticRoute[] = [
     path: "/vivir-en-mardelplata",
     changeFrequency: "monthly",
     priority: 0.9,
-    languages: { es: "/vivir-en-mardelplata", en: "/en/live-in-mar-del-plata" },
+    languages: { es: "/vivir-en-mardelplata", en: "/en/live-in-mar-del-plata", "x-default": "/vivir-en-mardelplata" },
   },
   { path: "/vivir-en-mardelplata/visa", changeFrequency: "monthly", priority: 0.7 },
   { path: "/trabajar", changeFrequency: "weekly", priority: 0.8 },
@@ -36,19 +35,19 @@ const STATIC_ROUTES: StaticRoute[] = [
     path: "/invertir",
     changeFrequency: "monthly",
     priority: 0.9,
-    languages: { es: "/invertir", en: "/en/invest" },
+    languages: { es: "/invertir", en: "/en/invest", "x-default": "/invertir" },
   },
   {
     path: "/en/invest",
     changeFrequency: "monthly",
     priority: 0.8,
-    languages: { es: "/invertir", en: "/en/invest" },
+    languages: { es: "/invertir", en: "/en/invest", "x-default": "/invertir" },
   },
   {
     path: "/en/live-in-mar-del-plata",
     changeFrequency: "monthly",
     priority: 0.8,
-    languages: { es: "/vivir-en-mardelplata", en: "/en/live-in-mar-del-plata" },
+    languages: { es: "/vivir-en-mardelplata", en: "/en/live-in-mar-del-plata", "x-default": "/vivir-en-mardelplata" },
   },
   { path: "/empresas", changeFrequency: "weekly", priority: 0.9 },
   { path: "/estudiar", changeFrequency: "monthly", priority: 0.7 },
@@ -57,6 +56,8 @@ const STATIC_ROUTES: StaticRoute[] = [
   { path: "/marketplace/startups", changeFrequency: "weekly", priority: 0.6 },
   { path: "/marketplace/pedidos", changeFrequency: "weekly", priority: 0.6 },
   { path: "/proyectos", changeFrequency: "weekly", priority: 0.7 },
+  { path: "/red/ideas", changeFrequency: "weekly", priority: 0.5 },
+  { path: "/red/modulos", changeFrequency: "weekly", priority: 0.5 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.6 },
   { path: "/prensa", changeFrequency: "monthly", priority: 0.5 },
   { path: "/primer-trabajo", changeFrequency: "monthly", priority: 0.7 },
@@ -73,39 +74,22 @@ const STATIC_ROUTES: StaticRoute[] = [
   { path: "/marketing-kit", changeFrequency: "yearly", priority: 0.3 },
 ];
 
-async function latestEventDate(): Promise<Date | null> {
-  const curated = getCuratedPublicEvents();
-  const curatedLatest = curated.reduce<Date | null>((acc, e) => {
-    const d = new Date(e.date);
-    if (Number.isNaN(d.getTime())) return acc;
-    return !acc || d > acc ? d : acc;
+function latestEventDate(): Date | null {
+  return getCuratedPublicEvents().reduce<Date | null>((acc, event) => {
+    const date = new Date(event.date);
+    if (Number.isNaN(date.getTime())) return acc;
+    return !acc || date > acc ? date : acc;
   }, null);
-
-  try {
-    const supabase = await createClient();
-    const { data } = await supabase
-      .from("events")
-      .select("date, updated_at")
-      .eq("is_published", true)
-      .order("date", { ascending: false })
-      .limit(1);
-    const row = data?.[0];
-    if (!row) return curatedLatest;
-    const d = new Date(row.updated_at ?? row.date);
-    if (Number.isNaN(d.getTime())) return curatedLatest;
-    return curatedLatest && curatedLatest > d ? curatedLatest : d;
-  } catch {
-    return curatedLatest;
-  }
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
-  const eventsLastMod = (await latestEventDate()) ?? now;
+  const eventsLastMod = latestEventDate();
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: absoluteUrl(route.path),
-    lastModified: route.path === "/eventos" ? eventsLastMod : now,
+    ...((route.path === "/" || route.path === "/eventos") && eventsLastMod
+      ? { lastModified: eventsLastMod }
+      : {}),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
     ...(route.languages
@@ -122,7 +106,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Rutas-entidad de empresas (curadas en JSON; se generan desde su fuente).
   const companyEntries: MetadataRoute.Sitemap = companies.companies.map((c) => ({
     url: absoluteUrl(`/empresas/${c.slug}`),
-    lastModified: now,
     changeFrequency: "monthly",
     priority: 0.6,
   }));
@@ -131,7 +114,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const cafes = await getCafes();
   const cafeEntries: MetadataRoute.Sitemap = cafes.map((c) => ({
     url: absoluteUrl(`/trabajar/${cafeSlug(c.name)}`),
-    lastModified: now,
+    lastModified: new Date(c.updated_at),
     changeFrequency: "monthly",
     priority: 0.6,
   }));
@@ -142,20 +125,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
   const marketplaceStartupEntries: MetadataRoute.Sitemap = publishedStartups.map((s) => ({
     url: absoluteUrl(`/marketplace/startups/${s.slug}`),
-    lastModified: s.published_at ? new Date(s.published_at) : now,
+    ...(s.published_at ? { lastModified: new Date(s.published_at) } : {}),
     changeFrequency: "weekly",
     priority: 0.5,
   }));
   const marketplacePedidoEntries: MetadataRoute.Sitemap = publishedPedidos.map((p) => ({
     url: absoluteUrl(`/marketplace/pedidos/${p.id}`),
-    lastModified: p.published_at ? new Date(p.published_at) : now,
+    ...(p.published_at ? { lastModified: new Date(p.published_at) } : {}),
     changeFrequency: "weekly",
     priority: 0.5,
   }));
 
   const prensaEntries: MetadataRoute.Sitemap = pressItems.map((item) => ({
     url: absoluteUrl(`/prensa/${item.id}`),
-    lastModified: now,
+    lastModified: new Date(`${item.date}T12:00:00Z`),
     changeFrequency: "yearly",
     priority: 0.4,
   }));
