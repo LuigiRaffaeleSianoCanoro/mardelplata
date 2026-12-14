@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, Suspense } from "react";
+import Link from "next/link";
+import { ArrowRight, LockKeyhole, Search } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
@@ -73,6 +75,10 @@ function buildVoteMap(
   return map;
 }
 
+function normalize(text: string) {
+  return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
 function BolsaInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -85,6 +91,7 @@ function BolsaInner() {
   const [dataLoading, setDataLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
 
+  const [query, setQuery] = useState("");
   const [filterKind, setFilterKind] = useState<"all" | ClassifiedKind>("all");
   const [modalListing, setModalListing] = useState<ClassifiedListing | null>(null);
   const [publishOpen, setPublishOpen] = useState(false);
@@ -292,94 +299,85 @@ function BolsaInner() {
   );
 
   const filtered = useMemo(() => {
-    if (filterKind === "all") return listings;
-    return listings.filter((l) => l.kind === filterKind);
-  }, [listings, filterKind]);
+    const terms = normalize(query.trim()).split(/\s+/);
+    return listings.filter((listing) => {
+      if (filterKind !== "all" && listing.kind !== filterKind) return false;
+      if (!query.trim()) return true;
+      const text = normalize([
+        listing.title, listing.description, ...listing.tags,
+        ...listing.positions.flatMap((position) => [position.title, position.description]),
+      ].join(" "));
+      return terms.every((term) => text.includes(term));
+    });
+  }, [listings, filterKind, query]);
 
-  if (authLoading) {
-    return (
-      <div className="min-h-[50vh] flex items-center justify-center">
-        <div className="bolsa-x-spinner" />
-      </div>
-    );
-  }
+  if (authLoading) return <Loading />;
 
   if (!user) {
     return (
-      <div className="shell-section">
-        <div className="shell-inner shell-inner--narrow bolsa-x-gate">
-          <p className="shell-eyebrow">BOLSA · ACCESO REQUERIDO</p>
-          <h2 className="shell-title">Bolsa de <em>trabajo.</em></h2>
-          <p className="shell-lead">
-            Para ver los clasificados, publicar avisos y votar, necesitás iniciar sesión con tu cuenta.
+      <section className="grid items-center gap-6 rounded-2xl border border-border-strong bg-card p-6 sm:p-9 md:grid-cols-[1fr_auto]">
+        <div>
+          <LockKeyhole className="mb-5 text-oxido" strokeWidth={1.5} aria-hidden />
+          <h2 className="text-2xl font-semibold tracking-tight">Entrá para ver los avisos</h2>
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+            Con tu cuenta también podés publicar una búsqueda y votar los clasificados.
           </p>
-          <div className="bolsa-x-gate-actions">
-            <a href="/auth/login" className="shell-btn-primary">Ingresar <span aria-hidden>→</span></a>
-            <a href="/auth/registro" className="shell-btn-ghost">Crear cuenta</a>
-          </div>
         </div>
-      </div>
+        <div className="grid gap-2 md:w-56">
+          <Link href="/auth/login" className="flex min-h-12 items-center justify-between rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+            Iniciar sesión <ArrowRight size={17} aria-hidden />
+          </Link>
+          <Link href="/auth/registro" className="flex min-h-12 items-center justify-center rounded-lg border border-border-strong text-sm font-medium hover:bg-accent">Crear cuenta</Link>
+        </div>
+      </section>
     );
   }
 
   return (
     <>
-      <div className="shell-section">
-        <div className="shell-inner">
-        <header className="bolsa-x-header">
-          <div>
-            <p className="shell-eyebrow">BOLSA · COMUNIDAD</p>
-            <h1 className="shell-title">Ofertas y <em>freelance.</em></h1>
-            <p className="shell-lead" style={{ marginTop: "0.6rem" }}>
-              Ofertas laborales y servicios freelance de la comunidad. Avisos de 30 días, estilo clasificados.
+      <section aria-label="Avisos">
+        <header className="mb-5 flex flex-wrap items-center gap-3">
+          <label className="flex min-h-12 min-w-0 flex-auto items-center gap-3 rounded-xl border border-border-strong bg-card px-4 focus-within:ring-2 focus-within:ring-ring">
+            <Search size={18} className="shrink-0 text-muted-foreground" aria-hidden />
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)}
+              aria-label="Buscar por puesto, servicio o tecnología" placeholder="Puesto, servicio o tecnología"
+              className="min-w-0 flex-1 bg-transparent outline-none" />
+          </label>
+          <button type="button" onClick={() => setPublishOpen(true)}
+            className="min-h-12 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+            + Publicar aviso
+          </button>
+          <div className="flex w-full flex-wrap items-center gap-2">
+            {([["all", "Todos"], ["job", "Trabajos"], ["freelance", "Freelance"]] as const).map(([value, label]) => (
+              <button key={value} type="button" aria-pressed={filterKind === value} onClick={() => setFilterKind(value)}
+                className={`min-h-11 rounded-full border px-3 text-sm font-medium ${filterKind === value ? "border-foreground bg-primary text-primary-foreground" : "border-border-strong hover:bg-accent"}`}>
+                {label}
+              </button>
+            ))}
+            <p role="status" className="ml-auto text-sm text-muted-foreground">
+              {!loadError && !dataLoading && `${filtered.length} ${filtered.length === 1 ? "aviso" : "avisos"}`}
             </p>
-          </div>
-          <div className="bolsa-x-filter">
-            <button
-              type="button"
-              onClick={() => setFilterKind("all")}
-              className={`bolsa-x-pill ${filterKind === "all" ? "is-active" : ""}`}
-            >
-              Todos
-            </button>
-            <button
-              type="button"
-              onClick={() => setFilterKind("job")}
-              className={`bolsa-x-pill ${filterKind === "job" ? "is-active" : ""}`}
-            >
-              Trabajos
-            </button>
-            <button
-              type="button"
-              onClick={() => setFilterKind("freelance")}
-              className={`bolsa-x-pill ${filterKind === "freelance" ? "is-active" : ""}`}
-            >
-              Freelance
-            </button>
-            <button
-              type="button"
-              onClick={() => setPublishOpen(true)}
-              className="shell-btn-primary bolsa-x-publish"
-            >
-              + Publicar
-            </button>
           </div>
         </header>
 
-        {loadError && (
-          <p className="bolsa-x-errmsg">
-            Error al cargar: {loadError}. Si acabás de crear las tablas, ejecutá el script SQL en Supabase.
-          </p>
-        )}
-
-        {dataLoading && listings.length === 0 ? (
-          <div className="flex justify-center py-12">
-            <div className="bolsa-x-spinner" />
+        {loadError ? (
+          <div role="alert" className="rounded-xl border p-6 text-center">
+            No pudimos cargar los avisos.{" "}
+            <button type="button" onClick={() => void loadListings()} className="underline underline-offset-4">Volvé a intentar</button>
           </div>
+        ) : dataLoading && listings.length === 0 ? (
+          <Loading />
         ) : filtered.length === 0 ? (
-          <p className="bolsa-x-empty">
-            No hay avisos en esta categoría todavía. ¡Sé el primero en publicar!
-          </p>
+          <div className="rounded-xl border border-dashed p-8 text-center text-sm">
+            {listings.length === 0 ? "Todavía no hay avisos vigentes." : (
+              <>
+                No encontramos avisos con esos filtros.{" "}
+                <button type="button" className="underline underline-offset-4" onClick={() => { setFilterKind("all"); setQuery(""); }}>
+                  Limpiar filtros
+                </button>
+              </>
+            )}
+          </div>
         ) : (
           <div className="bolsa-x-grid" key={filterKind}>
             {filtered.map((l) => {
@@ -400,8 +398,7 @@ function BolsaInner() {
             })}
           </div>
         )}
-      </div>
-      </div>
+      </section>
 
       {modalListing && (
         <ClassifiedModal
@@ -426,16 +423,14 @@ function BolsaInner() {
   );
 }
 
-export default function BolsaClient() {
+function Loading() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-[40vh] flex items-center justify-center">
-          <div className="bolsa-x-spinner" />
-        </div>
-      }
-    >
-      <BolsaInner />
-    </Suspense>
+    <div role="status" className="grid min-h-56 place-items-center rounded-2xl border bg-card text-sm text-muted-foreground">
+      Cargando la bolsa de trabajo…
+    </div>
   );
+}
+
+export default function BolsaClient() {
+  return <Suspense fallback={<Loading />}><BolsaInner /></Suspense>;
 }

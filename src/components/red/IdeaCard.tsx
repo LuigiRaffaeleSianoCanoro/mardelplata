@@ -31,7 +31,7 @@ export default function IdeaCard({ idea, onOpen }: IdeaCardProps) {
       tabIndex={onOpen ? 0 : -1}
       onClick={onOpen ? handleActivate : undefined}
       onKeyDown={(e) => {
-        if (!onOpen) return;
+        if (!onOpen || e.currentTarget !== e.target) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           handleActivate();
@@ -54,7 +54,7 @@ export default function IdeaCard({ idea, onOpen }: IdeaCardProps) {
 
       <h3 className="font-semibold tracking-[-0.04em] text-foreground text-xl mb-1 leading-tight">{idea.title}</h3>
       {idea.description && (
-        <p className="text-white/60 text-sm font-light leading-relaxed line-clamp-3 mb-4">
+        <p className="text-muted-foreground text-sm font-light leading-relaxed line-clamp-3 mb-4">
           {idea.description}
         </p>
       )}
@@ -64,7 +64,7 @@ export default function IdeaCard({ idea, onOpen }: IdeaCardProps) {
           {idea.tags.slice(0, 4).map((t) => (
             <span
               key={t}
-              className="text-[0.65rem] tracking-wide uppercase text-muted-foreground px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06]"
+              className="text-[0.65rem] tracking-wide uppercase text-muted-foreground px-2 py-0.5 rounded-md bg-muted border"
             >
               {t}
             </span>

@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
-import { Menu, Search, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Search, Moon, Sun, ArrowUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/piedra/button";
 import { Kbd } from "@/components/shadcn/kbd";
@@ -18,7 +18,7 @@ import {
 } from "@/components/shadcn/command";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/shadcn/tooltip";
 import { BRAND } from "@/lib/v3/brand";
-import { MARKETPLACE_NAV_ENABLED } from "@/lib/flags";
+import { destinations, Explore, SiteIndex } from "./Explore";
 import { WHATSAPP_COMMUNITY_URL } from "@/lib/community";
 import TrackedOutboundLink from "@/components/TrackedOutboundLink";
 import { Lockup } from "./Logo";
@@ -42,27 +42,7 @@ const PRIMARY: { href: string; label: string; match?: (p: string) => boolean }[]
   { href: "/eventos", label: "Eventos", match: (p) => p.startsWith("/eventos") },
   { href: "/?tab=comunidad", label: "Comunidad", match: (p) => p === "/" },
   { href: "/prensa", label: "Prensa", match: (p) => p.startsWith("/prensa") },
-  { href: "/bolsa", label: "Empleos", match: (p) => p.startsWith("/bolsa") || p.startsWith("/primer-trabajo") },
-];
-
-const MORE: { href: string; label: string; group: string }[] = [
-  { href: "/proyectos", label: "Proyectos", group: "Comunidad" },
-  { href: "/red", label: "Red", group: "Comunidad" },
-  { href: "/blog", label: "Lectura", group: "Comunidad" },
-  { href: "/codigo-de-conducta", label: "Código de conducta", group: "Comunidad" },
-  { href: "/primer-trabajo", label: "Primer trabajo", group: "Aprender" },
-  { href: "/primer-trabajo/entrevista-hr", label: "Entrevista con HR", group: "Aprender" },
-  { href: "/estudiar", label: "Estudiar", group: "Aprender" },
-  { href: "/vivir-en-mardelplata", label: "Vivir en Mar del Plata", group: "Ciudad" },
-  { href: "/trabajar", label: "Cafés y coworkings", group: "Ciudad" },
-  { href: "/que-hacer", label: "Qué hacer", group: "Ciudad" },
-  { href: "/empresas", label: "Empresas", group: "Ecosistema" },
-  { href: "/invertir", label: "Invertir", group: "Ecosistema" },
-  ...(MARKETPLACE_NAV_ENABLED
-    ? [{ href: "/marketplace", label: "Marketplace", group: "Ecosistema" }]
-    : []),
-  { href: "/brand", label: "Brand book", group: "Recursos" },
-  { href: "/marketing-kit", label: "Marketing kit", group: "Recursos" },
+  { href: "/bolsa", label: "Empleos", match: (p) => p.startsWith("/bolsa") },
 ];
 
 function isActive(pathname: string, href: string, match?: (p: string) => boolean) {
@@ -77,7 +57,7 @@ export function SiteHeader() {
   const user = useSessionUser();
   const [theme, setTheme] = useTheme();
   const [cmdOpen, setCmdOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+
   const [modKey, setModKey] = useState("⌘");
 
   useEffect(() => {
@@ -86,6 +66,7 @@ export function SiteHeader() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (document.querySelector("dialog[open]")) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setCmdOpen((v) => !v);
@@ -96,38 +77,32 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    setMobileOpen(false);
+    setCmdOpen(false);
   }, [pathname]);
 
-  const userName =
-    (user?.user_metadata?.full_name as string | undefined)?.trim() || user?.email || "";
+  const userName = (user?.user_metadata?.full_name as string | undefined)?.trim() || user?.email || "";
   const userAvatar = (user?.user_metadata?.avatar_url as string | undefined) ?? undefined;
-
-  const groups = useMemo(() => {
-    const m = new Map<string, typeof MORE>();
-    for (const item of MORE) {
-      const arr = m.get(item.group) ?? [];
-      arr.push(item);
-      m.set(item.group, arr);
-    }
-    return Array.from(m.entries());
-  }, []);
 
   return (
     <TooltipProvider delayDuration={400}>
       <PiedraRoot page />
       <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-sm">
         <div className="relative z-10 mx-auto flex h-14 min-w-0 max-w-[1200px] items-center justify-between gap-2 px-3 sm:px-4 lg:px-6">
-          <Link href="/" className="flex min-h-11 min-w-0 items-center rounded-lg" aria-label={`${BRAND} — inicio`}>
+          <Link
+            href="/"
+            className="flex min-h-11 min-w-0 items-center rounded-lg"
+            aria-label={`${BRAND} — inicio`}
+          >
             <Lockup textClassName="lg:text-[16px]" />
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Secciones">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Secciones">
             {PRIMARY.map((l) => {
               const active = isActive(pathname, l.href, l.match);
               return (
                 <Button
                   key={l.href}
+                  aria-current={active ? "page" : undefined}
                   variant={active ? "secondary" : "ghost"}
                   size="sm"
                   render={<Link href={l.href} />}
@@ -143,7 +118,7 @@ export function SiteHeader() {
             <Button
               variant="ghost"
               size="icon"
-              className="size-10 shrink-0 md:hidden sm:size-11"
+              className="size-10 shrink-0 lg:hidden sm:size-11"
               aria-label="Buscar"
               onClick={() => setCmdOpen(true)}
             >
@@ -151,7 +126,7 @@ export function SiteHeader() {
             </Button>
             <Tooltip>
               <TooltipTrigger asChild>
-                <span className="hidden md:inline-flex">
+                <span className="hidden lg:inline-flex">
                   <Button
                     variant="outline"
                     onClick={() => setCmdOpen(true)}
@@ -176,55 +151,18 @@ export function SiteHeader() {
                 onToggleTheme={() => setTheme(theme === "dark" ? "light" : "dark")}
               />
             ) : (
-              <Button variant="outline" href="/auth/login" className="h-10 shrink-0 px-3 text-[13px] sm:h-11 sm:px-4 lg:h-9 lg:px-3.5">
+              <Button
+                variant="outline"
+                href="/auth/login"
+                className="h-10 shrink-0 px-3 text-[13px] sm:h-11 sm:px-4 lg:h-9 lg:px-3.5"
+              >
                 Entrar
               </Button>
             )}
 
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-10 shrink-0 md:hidden sm:size-11"
-              aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
-              aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen((v) => !v)}
-            >
-              {mobileOpen ? (
-                <X className="size-[18px]" strokeWidth={ICON_STROKE} aria-hidden />
-              ) : (
-                <Menu className="size-[18px]" strokeWidth={ICON_STROKE} aria-hidden />
-              )}
-            </Button>
+            <Explore />
           </div>
         </div>
-
-        {mobileOpen ? (
-          <nav className="relative z-10 border-t bg-background/95 px-4 py-3 md:hidden" aria-label="Menú">
-            <ul className="flex flex-col gap-1">
-              {PRIMARY.map((l) => (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className={cn(
-                      "flex min-h-11 items-center rounded-lg px-3 text-[15px]",
-                      isActive(pathname, l.href, l.match) ? "bg-muted font-medium" : "text-muted-foreground",
-                    )}
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-              <li className="my-2 border-t" />
-              {MORE.slice(0, 8).map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="flex min-h-11 items-center rounded-lg px-3 text-[14px] text-muted-foreground">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ) : null}
       </header>
 
       <CommandDialog open={cmdOpen} onOpenChange={setCmdOpen}>
@@ -232,7 +170,12 @@ export function SiteHeader() {
         <CommandList>
           <CommandEmpty>Sin resultados.</CommandEmpty>
           <CommandGroup heading="Secciones">
-            <CommandItem onSelect={() => { setCmdOpen(false); router.push("/"); }}>
+            <CommandItem
+              onSelect={() => {
+                setCmdOpen(false);
+                router.push("/");
+              }}
+            >
               Inicio
             </CommandItem>
             {PRIMARY.map((l) => (
@@ -248,19 +191,21 @@ export function SiteHeader() {
             ))}
           </CommandGroup>
           <CommandSeparator />
-          {groups.map(([group, items]) => (
+          {destinations.map(({ title: group, links: items }) => (
             <CommandGroup key={group} heading={group}>
-              {items.map((l) => (
-                <CommandItem
-                  key={l.href}
-                  onSelect={() => {
-                    setCmdOpen(false);
-                    router.push(l.href);
-                  }}
-                >
-                  {l.label}
-                </CommandItem>
-              ))}
+              {items
+                .filter(([href]) => !PRIMARY.some((l) => l.href === href))
+                .map(([href, label]) => (
+                  <CommandItem
+                    key={href}
+                    onSelect={() => {
+                      setCmdOpen(false);
+                      router.push(href);
+                    }}
+                  >
+                    {label}
+                  </CommandItem>
+                ))}
             </CommandGroup>
           ))}
         </CommandList>
@@ -274,46 +219,38 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const [theme, setTheme] = useTheme();
   return (
-    <footer className="relative z-10 mt-auto min-w-0 overflow-x-clip border-t bg-background/70">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between lg:px-6">
-        <div>
-          <Lockup />
-          <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-muted-foreground">
-            El Club Tech de Mar del Plata. Meetups, hackathons, empleos y lo que sale en los medios.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-x-4 gap-y-2 text-[13px]">
-          <Link href="/eventos" className="text-muted-foreground hover:text-foreground">
-            Eventos
-          </Link>
-          <Link href="/prensa" className="text-muted-foreground hover:text-foreground">
-            Prensa
-          </Link>
-          <Link href="/bolsa" className="text-muted-foreground hover:text-foreground">
-            Empleos
-          </Link>
-          <Link href="/codigo-de-conducta" className="text-muted-foreground hover:text-foreground">
-            Código de conducta
-          </Link>
-          <Link href="/reglamento" className="text-muted-foreground hover:text-foreground">
-            Reglamento
+    <footer className="relative z-10 mt-auto border-t bg-background/90">
+      <div className="mx-auto max-w-[1100px] px-4 py-10 lg:px-6">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-5">
+          <Link href="/">
+            <Lockup markClassName="size-10" textClassName="text-xl" />
           </Link>
           <TrackedOutboundLink
             href={WHATSAPP_COMMUNITY_URL}
             trackSource="footer_sumate"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground"
+            className="rounded-lg bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"
           >
-            WhatsApp
+            Sumate al WhatsApp
           </TrackedOutboundLink>
         </div>
-      </div>
-      <div className="border-t">
-        <div className="mx-auto flex min-w-0 max-w-[1200px] items-center justify-between gap-3 px-4 py-3 font-mono text-[10.5px] tracking-[0.06em] text-muted-foreground uppercase lg:px-6">
-          <span>Fondo: piedra Mar del Plata</span>
-          <span>© {BRAND}</span>
+        <SiteIndex />
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 border-t pt-4 text-sm">
+          <span className="mr-auto text-muted-foreground">© {BRAND}</span>
+          <button
+            type="button"
+            className="flex min-h-11 items-center gap-2"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          >
+            {theme === "dark" ? <Sun size={16} aria-hidden /> : <Moon size={16} aria-hidden />}
+            Tema {theme === "dark" ? "claro" : "oscuro"}
+          </button>
+          <a href="#" className="flex min-h-11 items-center gap-2">
+            Volver arriba <ArrowUp size={16} aria-hidden />
+          </a>
         </div>
       </div>
     </footer>

@@ -3,8 +3,8 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Explore } from "./Explore";
 import { Search } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/piedra/button";
 import { Tabs, SegmentedTabList, SegmentedTab, TabPanel } from "@/components/piedra/tabs";
 import { HomeHero } from "@/components/piedra/hero";
@@ -63,12 +63,10 @@ function buildUrl(tab: TabId, overlay: Overlay): string {
 }
 
 function SegmentedTabs({
-  value,
   instant,
   className,
   triggerClassName,
 }: {
-  value: TabId;
   instant: boolean;
   className?: string;
   triggerClassName?: string;
@@ -230,6 +228,7 @@ export default function Shell({ data }: { data: ShellData }) {
   // Atajos: ⌘K, 1–4 (tabs), T (tema). Navegar por teclado no anima.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (document.querySelector("dialog[open]")) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setCmdOpen((v) => !v);
@@ -287,7 +286,7 @@ export default function Shell({ data }: { data: ShellData }) {
 
           {layout !== "mobile" ? (
             <nav className="hidden lg:block" aria-label="Secciones">
-              <SegmentedTabs value={tab} instant={instant} className="w-auto grid-cols-[repeat(4,auto)]" />
+              <SegmentedTabs instant={instant} className="w-auto grid-cols-[repeat(4,auto)]" />
             </nav>
           ) : (
             <span className="hidden lg:block" aria-hidden />
@@ -309,19 +308,20 @@ export default function Shell({ data }: { data: ShellData }) {
                   <Button
                     variant="outline"
                     onClick={() => setCmdOpen(true)}
-                    className="h-9 w-[min(220px,15vw)] justify-between pr-1.5 pl-3 text-[13px] font-normal text-muted-foreground"
+                    className="h-9 w-[min(180px,13vw)] justify-between pr-1.5 pl-3 text-[13px] font-normal text-muted-foreground"
                   >
                     <span className="flex items-center gap-2">
                       <Search className="size-4" strokeWidth={ICON_STROKE} aria-hidden />
                       Buscar…
                     </span>
-                    <Kbd>{modKey}K</Kbd>
+                    <Kbd className="hidden xl:inline-flex">{modKey}K</Kbd>
                   </Button>
                 </span>
               </TooltipTrigger>
               <TooltipContent>Eventos, secciones y acciones</TooltipContent>
             </Tooltip>
 
+            <Explore onCommunity={() => setTab("comunidad")} />
             {user ? (
               <UserMenu name={userName} avatarUrl={userAvatar} theme={theme} onToggleTheme={toggleTheme} />
             ) : (
@@ -335,24 +335,20 @@ export default function Shell({ data }: { data: ShellData }) {
         {/* ── Main ── */}
         <main className="relative z-10 flex min-h-0 min-w-0 flex-col overflow-x-clip lg:grid lg:grid-cols-[minmax(0,1fr)_clamp(400px,36vw,520px)]">
           <HomeHero
-            brand={BRAND}
             nextUrl={next?.registrationUrl}
-            onExplore={() => setCmdOpen(true)}
-            modKey={modKey}
-            venueName={next?.venueName}
-            venueAddress={next?.venueAddress}
-            city={next?.city}
+            nextTitle={next?.title}
+            onCalendar={() => openOverlay({ kind: "calendario" })}
           />
 
           {layout !== "desktop" ? (
             <nav className="relative min-w-0 shrink-0 px-3 pb-3 sm:px-4 lg:hidden" aria-label="Secciones">
-              <SegmentedTabs value={tab} instant={instant} className="w-full grid-cols-4" />
+              <SegmentedTabs instant={instant} className="w-full grid-cols-4" />
             </nav>
           ) : null}
 
           <aside
             ref={asideRef}
-            className="relative min-h-0 min-w-0 flex-1 overflow-hidden px-3 pb-3 sm:px-4 lg:bg-background/80 lg:p-6"
+            className="relative min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-3 pb-3 sm:px-4 lg:bg-background/80 lg:p-6"
             style={{ ["--v3-panel-dx" as string]: `${dx}px` }}
           >
             <TabPanel value="eventos" className="v3-panel h-full">
@@ -401,7 +397,7 @@ export default function Shell({ data }: { data: ShellData }) {
                 <span className="v3-dot !size-[5px]" aria-hidden />
                 MDQ · 38°00′S 57°33′W
               </Label>
-              <Label className="!text-[10.5px]">Fondo: piedra Mar del Plata</Label>
+              <Link href="/codigo-de-conducta" className="text-xs hover:underline">Código de conducta</Link>
             </span>
             <span className="flex items-center gap-4">
               <Label className="flex items-center gap-1.5 !text-[10.5px]">

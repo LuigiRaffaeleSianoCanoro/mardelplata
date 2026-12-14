@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageFrame } from "@/components/v3/Page";
-import Reveal from "@/components/Reveal";
+import DirectoryHero from "@/components/discovery/DirectoryHero";
 import JsonLd from "@/components/seo/JsonLd";
 import SourceTag from "@/components/nomad/SourceTag";
 import CompanyDirectory from "@/components/nomad/CompanyDirectory";
@@ -41,50 +41,20 @@ export default function EmpresasPage() {
   return (
     <PageFrame>
       <JsonLd schema={schemas} />
-      <main className="empresas-x">
-        <header className="shell-section shell-section--lg">
-          <div className="shell-inner shell-inner--narrow" style={{ textAlign: "center" }}>
-            <p className="shell-eyebrow">EL ECOSISTEMA, EN UN MAPA</p>
-            <h1 className="shell-title shell-title--xl">
-              Empresas tech de la <em>costa.</em>
-            </h1>
-            <p className="shell-lead" style={{ marginInline: "auto" }}>
-              {companies.intro}
-            </p>
-          </div>
-        </header>
-
-        <section className="shell-section shell-section--soft">
-          <div className="shell-inner">
-            <Reveal>
-              <CompanyDirectory companies={companies.companies} sectors={sectors} />
-            </Reveal>
-
-            <div style={{ marginTop: "1.6rem", display: "flex", flexDirection: "column", gap: "0.3rem" }}>
-              {companies.sources.map((s) => (
-                <SourceTag key={s.url} source={s.label} url={s.url} asOf={companies.updatedAt} />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="shell-section">
-          <div className="shell-inner shell-inner--narrow" style={{ textAlign: "center" }}>
-            <Reveal>
-              <h2 className="shell-title">¿Falta tu empresa?</h2>
-              <p className="shell-lead" style={{ marginInline: "auto" }}>
-                Este directorio se construye con la comunidad. Si tenés una empresa tech en Mar del
-                Plata, sumala y aparecé en el mapa del ecosistema.
-              </p>
-              <div style={{ marginTop: "1.2rem" }}>
-                <a className="shell-btn-primary" href={CONTACT_URL} target="_blank" rel="noopener noreferrer">
-                  Sumar mi empresa
-                </a>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      </main>
+      <DirectoryHero photo="puerto" eyebrow="Directorio local" title="Empresas tech de la costa" description={companies.intro} />
+      <CompanyDirectory companies={companies.companies} sectors={sectors} />
+      <div className="my-8 grid gap-2">
+        {companies.sources.map((s) => (
+          <SourceTag key={s.url} source={s.label} url={s.url} asOf={companies.updatedAt} />
+        ))}
+      </div>
+      <section className="flex flex-wrap items-center justify-between gap-5 rounded-xl border bg-card p-6">
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight">¿Falta tu empresa?</h2>
+          <p className="mt-2 text-muted-foreground">Si tenés una empresa tech en Mar del Plata, escribinos por LinkedIn.</p>
+        </div>
+        <a className="rounded-lg bg-primary px-5 py-3 text-sm font-medium text-primary-foreground" href={CONTACT_URL} target="_blank" rel="noopener noreferrer">Sumar mi empresa</a>
+      </section>
     </PageFrame>
   );
 }

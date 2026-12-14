@@ -117,7 +117,7 @@ const MOCK_IDEAS: IdeaCardData[] = [
 // Queries
 // =====================================================================
 
-export async function listPublicProjects(): Promise<ProjectCardData[]> {
+export async function listPublicProjects(options?: { throwOnError?: boolean }): Promise<ProjectCardData[]> {
   if (IS_MOCK) return MOCK_PROJECTS;
   const supabase = createClient();
   const { data, error } = await supabase
@@ -130,6 +130,7 @@ export async function listPublicProjects(): Promise<ProjectCardData[]> {
     )
     .eq("is_public", true)
     .order("updated_at", { ascending: false });
+  if (error && options?.throwOnError) throw error;
   if (error || !data) return [];
   return data.map(toProjectCardData);
 }
@@ -161,7 +162,7 @@ export async function listMyProjects(userId: string): Promise<ProjectCardData[]>
   return data.map(toProjectCardData);
 }
 
-export async function listIdeas(): Promise<IdeaCardData[]> {
+export async function listIdeas(options?: { throwOnError?: boolean }): Promise<IdeaCardData[]> {
   if (IS_MOCK) return MOCK_IDEAS;
   const supabase = createClient();
   const { data, error } = await supabase
@@ -172,6 +173,7 @@ export async function listIdeas(): Promise<IdeaCardData[]> {
        projects:idea_projects(count)`,
     )
     .order("updated_at", { ascending: false });
+  if (error && options?.throwOnError) throw error;
   if (error || !data) return [];
   return data.map(toIdeaCardData);
 }
@@ -668,6 +670,18 @@ export interface IdeaMembership {
   is_follower: boolean;
 }
 
+export async function followedIdeaIds(userId: string): Promise<Set<string>> {
+  if (IS_MOCK) {
+    return new Set(MOCK_IDEAS.filter(i => MOCK_IDEA_FOLLOWERS.has(memberKey(i.id, userId))).map(i => i.id));
+  }
+  const { data, error } = await createClient()
+    .from("idea_followers")
+    .select("idea_id")
+    .eq("user_id", userId);
+  if (error) throw error;
+  return new Set((data ?? []).map(row => row.idea_id));
+}
+
 export async function getIdeaMembership(
   ideaId: string,
   userId: string,
@@ -1130,7 +1144,7 @@ function toModuleCardData(row: ModuleRow): ModuleCardData {
   };
 }
 
-export async function listModules(): Promise<ModuleCardData[]> {
+export async function listModules(options?: { throwOnError?: boolean }): Promise<ModuleCardData[]> {
   if (IS_MOCK) {
     return MOCK_MODULES.map((m) => ({
       ...m,
@@ -1147,6 +1161,7 @@ export async function listModules(): Promise<ModuleCardData[]> {
     )
     .eq("is_public", true)
     .order("updated_at", { ascending: false });
+  if (error && options?.throwOnError) throw error;
   if (error || !data) return [];
   return (data as unknown as ModuleRow[]).map(toModuleCardData);
 }

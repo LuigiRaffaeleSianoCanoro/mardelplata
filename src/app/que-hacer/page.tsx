@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageFrame } from "@/components/v3/Page";
-import Reveal from "@/components/Reveal";
+import GuideSearch from "@/components/nomad/GuideSearch";
+import CityGuide from "@/components/nomad/CityGuide";
 import JsonLd from "@/components/seo/JsonLd";
 import Faq from "@/components/nomad/Faq";
 import { breadcrumbSchema, faqPageSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
@@ -47,51 +48,51 @@ export default function QueHacerPage() {
   return (
     <PageFrame>
       <JsonLd schema={schemas} />
-      <main className="que-hacer-x">
-        <header className="shell-section shell-section--lg">
-          <div className="shell-inner shell-inner--narrow" style={{ textAlign: "center" }}>
-            <p className="shell-eyebrow">CUANDO CERRÁS LA LAPTOP</p>
-            <h1 className="shell-title shell-title--xl">
-              Qué hacer en la <em>costa.</em>
-            </h1>
-            <p className="shell-lead" style={{ marginInline: "auto" }}>
-              {activities.intro}
-            </p>
-          </div>
-        </header>
-
-        {activities.categories.map((cat, i) => (
-          <section
-            key={cat.title}
-            className={`shell-section ${i % 2 === 0 ? "shell-section--soft" : ""}`}
-          >
-            <div className="shell-inner">
-              <Reveal>
-                <h2 className="shell-title">{cat.title}</h2>
-                <div className="shell-grid shell-grid--auto-280" style={{ marginTop: "1.4rem" }}>
-                  {cat.items.map((item) => (
-                    <div key={item.name} className="shell-card">
-                      <h3 className="shell-card__title">{item.name}</h3>
-                      <p className="shell-card__desc">{item.description}</p>
-                    </div>
-                  ))}
+      <CityGuide
+        guide="planes"
+        intro={activities.intro}
+        sections={{
+          ...Object.fromEntries(
+            activities.categories.map((category, i) => [`categoria-${i + 1}`, category.title]),
+          ),
+          preguntas: "Preguntas frecuentes",
+        }}
+      >
+        <GuideSearch
+          label="Buscá un lugar o un plan"
+          groups={activities.categories.map((cat, i) => ({
+            id: `categoria-${i + 1}`,
+            title: cat.title,
+            cards: cat.items.map((item) => ({
+              name: item.name,
+              text: item.description,
+              content: (
+                <div className="shell-card">
+                  <h3 className="shell-card__title">{item.name}</h3>
+                  <p className="shell-card__desc">{item.description}</p>
+                  <a
+                    className="shell-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.name + ", Mar del Plata, Argentina")}`}
+                    aria-label={`Buscar ${item.name} en Google Maps`}
+                  >
+                    Buscar en Google Maps <span aria-hidden>↗</span>
+                  </a>
                 </div>
-              </Reveal>
-            </div>
-          </section>
-        ))}
-
-        <section className="shell-section shell-section--soft">
+              ),
+            })),
+          }))}
+        />
+        <section tabIndex={-1} id="preguntas">
           <div className="shell-inner shell-inner--narrow">
-            <Reveal>
-              <h2 className="shell-title">Preguntas frecuentes</h2>
-              <div style={{ marginTop: "1.2rem" }}>
-                <Faq items={QUE_HACER_FAQ} />
-              </div>
-            </Reveal>
+            <h2>Preguntas frecuentes</h2>
+            <div style={{ marginTop: "1.2rem" }}>
+              <Faq items={QUE_HACER_FAQ} />
+            </div>
           </div>
         </section>
-      </main>
+      </CityGuide>
     </PageFrame>
   );
 }

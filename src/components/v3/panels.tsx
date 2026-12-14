@@ -1,7 +1,8 @@
 "use client";
 
+import "./events-panel.css";
 import Link from "next/link";
-import { ArrowUpRight, Briefcase, ChevronRight } from "lucide-react";
+import { ArrowUpRight, Briefcase, CalendarDays, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/shadcn/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/shadcn/toggle-group";
@@ -49,69 +50,73 @@ export function EventsPanel({
 }) {
   const next = upcoming[0] ?? null;
   const second = upcoming[1] ?? null;
-  const months = Array.from(new Set(upcoming.slice(0, 4).map((e) => e.monthLong)));
-  // En mobile no hay toggle: siempre «próximos».
   const showPast = view === "pasados";
 
   return (
-    <div className={panelCls}>
-      <div className="hidden shrink-0 items-center justify-between lg:flex">
+    <div className={cn(panelCls, "v3-events")}>
+      <div className="flex shrink-0 items-center justify-between gap-1">
         <ToggleGroup
           type="single"
           value={view}
-          onValueChange={(v) => v && onView(v as "proximos" | "pasados")}
+          onValueChange={(v) => v && onView(v as typeof view)}
           variant="outline"
           size="sm"
           aria-label="Filtrar eventos"
-          className="bg-muted/60 rounded-[10px] border p-[2px] shadow-none"
+          className="rounded-xl border bg-muted/60 p-0.5"
         >
-          <ToggleGroupItem value="proximos" className="h-7 rounded-[7px] border-0 px-3 text-[12.5px] data-[state=on]:bg-background data-[state=on]:shadow-[0_0_0_1px_var(--border-strong)]">
-            Próximos
-          </ToggleGroupItem>
-          <ToggleGroupItem value="pasados" className="h-7 rounded-[7px] border-0 px-3 text-[12.5px] data-[state=on]:bg-background data-[state=on]:shadow-[0_0_0_1px_var(--border-strong)]">
-            Pasados
-          </ToggleGroupItem>
+          {(["proximos", "pasados"] as const).map((key) => (
+            <ToggleGroupItem key={key} value={key} className="px-2 text-[13px] sm:px-3">
+              {key === "proximos" ? "Próximos" : "Pasados"}
+              <span className="hidden font-mono text-xs opacity-80 sm:inline">
+                {key === "proximos" ? upcoming.length : past.length}
+              </span>
+            </ToggleGroupItem>
+          ))}
         </ToggleGroup>
-        <button type="button" onClick={onCalendar} className="v3-label inline-flex h-8 items-center gap-1 hover-device:hover:text-foreground">
-          {showPast
-            ? `${past.length} pasados`
-            : `${upcoming.length} ${upcoming.length === 1 ? "evento" : "eventos"}${months.length ? ` · ${months.join(" / ")}` : ""}`}
-          <ChevronRight className="size-3" strokeWidth={ICON_STROKE} aria-hidden />
-        </button>
-      </div>
-
-      {/* Mobile siempre muestra próximos; desktop respeta el toggle. */}
-      <div className={cn("flex shrink-0 flex-col gap-3 lg:gap-4", showPast && "lg:hidden")}>
-        {next ? (
-          <NextEventCard event={next} onDetails={() => onEvent(next.slug)} />
-        ) : (
-          <div className="v3-glass flex shrink-0 flex-col gap-2 rounded-xl border p-4 lg:p-5">
-            <Label>Próximo evento</Label>
-            <p className="text-[15px]">Todavía no anunciamos la próxima juntada.</p>
-            <button type="button" onClick={onCalendar} className="v3-label inline-flex min-h-11 items-center gap-1 self-start hover-device:hover:text-foreground">
-              Ver eventos pasados <ChevronRight className="size-3" strokeWidth={ICON_STROKE} aria-hidden />
-            </button>
-          </div>
-        )}
-        {second ? <EventRow event={second} onOpen={() => onEvent(second.slug)} data-fit="2" /> : null}
         <button
           type="button"
           onClick={onCalendar}
-          data-fit="3"
-          className="v3-label flex h-11 shrink-0 items-center justify-between px-1 hover-device:hover:text-foreground lg:hidden shorter:hidden"
+          aria-label="Ver calendario completo"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg text-[13px] font-medium hover-device:hover:bg-muted sm:px-3"
         >
-          <span>Ver calendario completo</span>
-          <ChevronRight className="size-3.5" strokeWidth={ICON_STROKE} aria-hidden />
+          <CalendarDays className="size-4" strokeWidth={ICON_STROKE} aria-hidden />
+          <span className="hidden min-[380px]:inline">Calendario</span>
         </button>
       </div>
 
       {showPast ? (
-        <div className="hidden shrink-0 flex-col gap-3 lg:flex">
+        <div className="flex shrink-0 flex-col gap-3 lg:gap-4">
+          {past.length === 0 && <p className="p-4 text-sm">Todavía no hay encuentros en el archivo.</p>}
           {past.slice(0, 5).map((e, i) => (
-            <EventRow key={e.slug} event={e} onOpen={() => onEvent(e.slug)} data-fit={String(10 - i)} />
+            <EventRow key={e.slug} event={e} onOpen={() => onEvent(e.slug)} data-fit={i ? i + 6 : undefined} />
           ))}
         </div>
-      ) : null}
+      ) : (
+        <div className="v3-agenda flex shrink-0 flex-col gap-3 lg:gap-4">
+          {next ? (
+            <NextEventCard event={next} onDetails={() => onEvent(next.slug)} />
+          ) : (
+            <article className="v3-glass flex shrink-0 flex-col gap-3 rounded-xl border p-4 lg:p-5">
+              <Label>Próxima juntada</Label>
+              <h2 className="text-xl font-semibold leading-tight tracking-tight lg:text-2xl">
+                Todavía no anunciamos la fecha.
+              </h2>
+              {past.length > 0 && (
+                <button type="button" onClick={onCalendar} className="inline-flex min-h-11 items-center gap-2 self-start rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground">
+                  Ver encuentros anteriores <ChevronRight className="size-4" strokeWidth={ICON_STROKE} aria-hidden />
+                </button>
+              )}
+            </article>
+          )}
+          {second && <EventRow event={second} onOpen={() => onEvent(second.slug)} data-fit="2" />}
+          {!next && past[0] && (
+            <div className="flex flex-col gap-2" data-fit="2">
+              <Label>Último encuentro</Label>
+              <EventRow event={past[0]} onOpen={() => onEvent(past[0].slug)} />
+            </div>
+          )}
+        </div>
+      )}
 
       {press[0] ? (
         <PressTeaser item={press[0]} onOpen={() => onPress(press[0].id)} className="mt-auto lg:hidden short:hidden" data-fit="4" />

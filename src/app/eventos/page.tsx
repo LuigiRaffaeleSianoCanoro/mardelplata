@@ -1,19 +1,11 @@
-import Link from "next/link";
+import { Archive } from "@/components/v3/Archive";
 import { ArrowUpRight } from "lucide-react";
 import { PageFrame, PageHero, PageSection } from "@/components/v3/Page";
 import { Badge } from "@/components/shadcn/badge";
 import { createPublicClient } from "@/lib/supabase/public";
 import JsonLd from "@/components/seo/JsonLd";
-import {
-  breadcrumbSchema,
-  eventSchema,
-  type JsonLdObject,
-} from "@/lib/seo/jsonLd";
-import {
-  mergePublicEvents,
-  partitionEvents,
-  type PublicEvent,
-} from "@/lib/events";
+import { breadcrumbSchema, eventSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
+import { mergePublicEvents, partitionEvents, type PublicEvent } from "@/lib/events";
 import {
   formatEventDay,
   formatEventMonth,
@@ -28,8 +20,7 @@ import { Button } from "@/components/piedra/button";
 
 export const metadata = {
   title: "Eventos",
-  description:
-    "Meetups, workshops, charlas y hackatones de la comunidad IT de Mar del Plata.",
+  description: "Meetups, workshops, charlas y hackatones de la comunidad IT de Mar del Plata.",
   alternates: { canonical: "/eventos" },
 };
 
@@ -74,14 +65,15 @@ export default async function EventosPage() {
     <PageFrame>
       <JsonLd schema={schemas} />
       <PageHero
-        eyebrow="Calendario"
+        photo="meetup"
+        eyebrow="Agenda de la comunidad"
         title="Eventos en Mar del Plata"
-        description="Meetups, workshops, charlas y hackatones para aprender, enseñar y conectar en persona. Agenda sincronizada con Luma."
+        description="Elegí una charla, un taller o una juntada. Los horarios están en hora argentina."
       />
 
       <div className="mb-6 flex min-w-0 flex-col gap-3 rounded-xl border bg-card/70 p-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="min-w-0 text-[14px] leading-snug text-muted-foreground">
-          ¿Venís a un meetup? Sumate al grupo de WhatsApp de mardelplata.dev.ar para enterarte antes.
+          ¿Querés que te avisemos cuando haya una nueva fecha?
         </p>
         <Button
           className="h-11 w-full shrink-0 sm:w-auto lg:h-9"
@@ -107,41 +99,40 @@ export default async function EventosPage() {
           </div>
         ) : (
           <p className="rounded-xl border bg-card/60 p-5 text-[14px] text-muted-foreground">
-            No hay encuentros próximos publicados. Mirás el histórico más abajo o volvé a la{" "}
-            <Link href="/" className="text-foreground underline-offset-4 hover:underline">
-              home
-            </Link>
-            .
+            Todavía no hay fechas nuevas publicadas.
           </p>
         )}
       </PageSection>
 
-      {pastCommunity.length > 0 ? (
-        <PageSection title="Histórico — comunidad" muted>
-          <div className="grid min-w-0 gap-3 sm:grid-cols-2">
-            {pastCommunity.map((e) => (
-              <EventoCard key={e.id} event={e} past />
-            ))}
-          </div>
+      {hasPast && (
+        <PageSection title="Encuentros anteriores">
+          <Archive
+            placeholder="Buscá por evento, sede o mes"
+            filter="Comunidad y ciudad"
+            entries={[...pastCommunity, ...pastCity]
+              .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+              .map((e) => {
+                const city = pastCity.includes(e);
+                const date = new Date(e.date).toLocaleDateString("es-AR", {
+                  timeZone: "America/Argentina/Buenos_Aires",
+                  dateStyle: "long",
+                });
+                return {
+                  id: String(e.id),
+                  category: city ? "Ciudad" : "Comunidad",
+                  text: [
+                    e.is_mystery ? (e.codename ?? e.title) : e.title,
+                    e.location,
+                    date,
+                    getTagFlavor(e.tags).label,
+                    ...e.hosts,
+                  ].join(" "),
+                  card: <EventoCard event={e} past cityTone={city} />,
+                };
+              })}
+          />
         </PageSection>
-      ) : null}
-
-      {pastCity.length > 0 ? (
-        <PageSection title="En la ciudad" muted>
-          <p className="mb-4 text-[13.5px] text-muted-foreground">
-            Encuentros del ecosistema tech local que sumamos a la agenda.
-          </p>
-          <div className="grid min-w-0 gap-3 sm:grid-cols-2">
-            {pastCity.map((e) => (
-              <EventoCard key={e.id} event={e} past cityTone />
-            ))}
-          </div>
-        </PageSection>
-      ) : null}
-
-      {upcoming.length === 0 && !hasPast ? (
-        <p className="text-[14px] text-muted-foreground">Todavía no hay eventos publicados. Volvé pronto.</p>
-      ) : null}
+      )}
     </PageFrame>
   );
 }
@@ -161,14 +152,20 @@ function EventoCard({
   const tag = getTagFlavor(event.tags);
   const isMystery = event.is_mystery;
   const hostsLine = event.hosts.length > 0 ? event.hosts.join(" · ") : null;
-  const title = isMystery ? event.codename ?? event.title : event.title;
-  const desc = isMystery ? event.teaser ?? "" : event.subtitle ?? event.description ?? "";
+  const title = isMystery ? (event.codename ?? event.title) : event.title;
+  const desc = isMystery ? (event.teaser ?? "") : (event.subtitle ?? event.description ?? "");
 
   const body = (
     <>
-      <div className="flex size-[52px] shrink-0 flex-col items-center justify-center rounded-lg border bg-background font-mono">
-        <span className="text-[18px] font-semibold leading-none tracking-tight">{day}</span>
+      <div className="flex w-14 min-h-20 self-start shrink-0 flex-col items-center justify-center rounded-lg border bg-background font-mono">
+        <span className="text-2xl font-semibold leading-none tracking-tight">{day}</span>
         <span className="mt-0.5 text-[10px] uppercase tracking-[0.08em] text-muted-foreground">{month}</span>
+        <span className="text-xs">
+          {new Date(event.date).toLocaleDateString("es-AR", {
+            year: "numeric",
+            timeZone: "America/Argentina/Buenos_Aires",
+          })}
+        </span>
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
@@ -180,17 +177,25 @@ function EventoCard({
           <Badge variant="outline">{tag.label}</Badge>
           {cityTone ? <Badge variant="outline">Ciudad</Badge> : null}
         </div>
-        <h3 className="mt-1.5 text-[16px] font-semibold tracking-[-0.02em] text-foreground">{title}</h3>
-        {desc ? <p className="mt-1 line-clamp-2 text-[13.5px] leading-snug text-muted-foreground">{desc}</p> : null}
+        <h3 className="mt-1.5 text-lg leading-tight font-semibold tracking-[-0.02em] text-foreground">
+          {title}
+        </h3>
+        {desc ? (
+          <p className="mt-1 line-clamp-2 text-[13.5px] leading-snug text-muted-foreground">{desc}</p>
+        ) : null}
         {hostsLine ? <p className="mt-1.5 text-[12px] text-muted-foreground">{hostsLine}</p> : null}
-        <p className="mt-2 truncate font-mono text-[11px] tracking-[0.02em] text-muted-foreground">
+        <p className="mt-2 break-words font-mono text-[11px] tracking-[0.02em] text-muted-foreground">
           {time}
           {event.location ? ` · ${event.location}` : ""}
           {event.city ? ` · ${event.city}` : ""}
         </p>
         {event.registration_url ? (
           <span className="mt-3 inline-flex items-center gap-1 text-[12.5px] text-foreground">
-            {event.registration_url.includes("luma.com") ? "Ver en Luma" : "Inscripción"}{" "}
+            {event.registration_url.includes("luma.com")
+              ? "Ver en Luma"
+              : past
+                ? "Ver evento"
+                : "Inscripción"}{" "}
             <ArrowUpRight className="size-3.5" strokeWidth={1.75} aria-hidden />
           </span>
         ) : null}
@@ -200,7 +205,7 @@ function EventoCard({
 
   const cls = cn(
     "v3-press flex min-w-0 gap-4 overflow-hidden rounded-xl border bg-card/70 p-4 transition-colors hover-device:hover:bg-card",
-    past && "opacity-80",
+    !past && "border-l-4 border-l-[var(--oxido)] sm:first:col-span-2 sm:first:p-7 sm:first:[&_h3]:text-3xl",
   );
 
   if (event.registration_url) {

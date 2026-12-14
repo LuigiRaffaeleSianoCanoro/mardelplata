@@ -211,7 +211,7 @@ html:has(.v3-shell) body:has([data-vaul-drawer][data-state="open"]) {
     -webkit-mask-image: radial-gradient(85% 80% at 72% 58%, #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
     mask-image: radial-gradient(85% 80% at 72% 58%, #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
   }
-  .v3-hero-photo img { opacity: 0.68; }
+  .v3-hero-photo img { opacity: 0.48; }
 }
 html[data-mdp-theme="light"] .v3-hero-photo img { opacity: 0.22; filter: grayscale(0.4); }
 @media (prefers-reduced-motion: no-preference) {
@@ -1046,4 +1046,9 @@ html:has(.v3-shell) input,
 html:has(.v3-shell) select,
 html:has(.v3-shell) textarea {
   font-size: max(16px, 1em);
+}
+
+/* El índice modal contiene su propio desplazamiento, incluso en celulares. */
+html:has(dialog[aria-labelledby="explore-heading"][open]) {
+  overflow: hidden;
 }

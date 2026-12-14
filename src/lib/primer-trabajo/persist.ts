@@ -3,34 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { runDiagnostic } from "./engine";
 import { pickInterviewReadinessScore } from "./hr-quiz";
-import type { DiagnosticResult, HrQuizResult, PrimerTrabajoPersisted } from "./types";
-
-const STORAGE_KEY = "mdpdev-primer-trabajo-v1";
-
-function read(): PrimerTrabajoPersisted {
-  if (typeof window === "undefined") {
-    return { schemaVersion: 1, checklistCheckedIds: [] };
-  }
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { schemaVersion: 1, checklistCheckedIds: [] };
-    const parsed = JSON.parse(raw) as PrimerTrabajoPersisted;
-    if (parsed.schemaVersion !== 1) return { schemaVersion: 1, checklistCheckedIds: [] };
-    return {
-      schemaVersion: 1,
-      diagnosticResult: parsed.diagnosticResult,
-      checklistCheckedIds: Array.isArray(parsed.checklistCheckedIds) ? parsed.checklistCheckedIds : [],
-      hrQuizResult: parsed.hrQuizResult,
-      hrQuizEnResult: parsed.hrQuizEnResult,
-    };
-  } catch {
-    return { schemaVersion: 1, checklistCheckedIds: [] };
-  }
-}
-
-function write(data: PrimerTrabajoPersisted) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-}
+import type { DiagnosticResult, HrQuizResult } from "./types";
+import { read, write } from "./storage";
 
 export function usePrimerTrabajoPersist() {
   const [hydrated, setHydrated] = useState(false);

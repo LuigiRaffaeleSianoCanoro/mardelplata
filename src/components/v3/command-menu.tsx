@@ -87,17 +87,17 @@ export function CommandMenu({
         if (!o) setQ("");
       }}
       title="Buscar"
-      description="Buscá eventos, gente, proyectos…"
+      description="Buscá eventos, notas o secciones…"
       showCloseButton={false}
       className="top-[max(16px,12dvh)] translate-y-0 rounded-xl border-border-strong p-0 sm:max-w-[640px] lg:top-[132px]"
     >
-      <CommandInput placeholder="Buscá eventos, gente, proyectos…" value={q} onValueChange={setQ} />
+      <CommandInput placeholder="Buscá eventos, notas o secciones…" value={q} onValueChange={setQ} />
       <CommandList className="max-h-[min(420px,60dvh)]">
         <CommandEmpty>Nada por acá. Probá con otra palabra.</CommandEmpty>
         {upcoming.length > 0 ? (
           <CommandGroup heading="Eventos">
             {upcoming.map((e) => (
-              <CommandItem key={e.slug} value={`evento ${e.title} ${e.venueName ?? ""} ${e.tags.join(" ")}`} onSelect={() => run(() => onEvent(e.slug))}>
+              <CommandItem key={e.slug} value={`evento ${e.title} ${e.dateLong} ${e.dateShort} ${e.venueName ?? ""} ${e.tags.join(" ")}`} onSelect={() => run(() => onEvent(e.slug))}>
                 <CalendarDays className={iconCls} strokeWidth={ICON_STROKE} />
                 <span className="flex-1 truncate">{e.title}</span>
                 <CommandShortcut className="font-mono tracking-normal">{e.dateShort}</CommandShortcut>
@@ -108,7 +108,7 @@ export function CommandMenu({
         {searching && past.length > 0 ? (
           <CommandGroup heading="Eventos pasados">
             {past.map((e) => (
-              <CommandItem key={e.slug} value={`pasado ${e.title} ${e.venueName ?? ""} ${e.tags.join(" ")}`} onSelect={() => run(() => onEvent(e.slug))}>
+              <CommandItem key={e.slug} value={`pasado ${e.title} ${e.dateLong} ${e.dateShort} ${e.venueName ?? ""} ${e.tags.join(" ")}`} onSelect={() => run(() => onEvent(e.slug))}>
                 <CalendarDays className={iconCls} strokeWidth={ICON_STROKE} />
                 <span className="flex-1 truncate">{e.title}</span>
                 <CommandShortcut className="font-mono tracking-normal">{e.dateShort}</CommandShortcut>
@@ -147,7 +147,7 @@ export function CommandMenu({
               <span className="flex-1">{l.label}</span>
             </CommandItem>
           ))}
-          {(searching ? rest : []).map((l) => (
+          {rest.map((l) => (
             <CommandItem
               key={l.href}
               value={`${l.label} ${l.description ?? ""} ${l.href}`}
