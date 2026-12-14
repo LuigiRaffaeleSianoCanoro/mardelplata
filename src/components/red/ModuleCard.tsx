@@ -37,7 +37,7 @@ export default function ModuleCard({ module: mod, onOpen }: ModuleCardProps) {
       tabIndex={onOpen ? 0 : -1}
       onClick={onOpen ? handleActivate : undefined}
       onKeyDown={(e) => {
-        if (!onOpen) return;
+        if (!onOpen || e.currentTarget !== e.target) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           handleActivate();
@@ -62,7 +62,7 @@ export default function ModuleCard({ module: mod, onOpen }: ModuleCardProps) {
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
             className="text-muted-foreground hover:text-foreground transition-colors"
-            aria-label="Source"
+            aria-label="Código fuente"
           >
             <ExternalLink size={13} />
           </a>
@@ -71,7 +71,7 @@ export default function ModuleCard({ module: mod, onOpen }: ModuleCardProps) {
 
       <h3 className="font-semibold tracking-[-0.04em] text-foreground text-xl mb-1 leading-tight">{mod.name}</h3>
       {mod.description && (
-        <p className="text-white/60 text-sm font-light leading-relaxed line-clamp-3 mb-4">
+        <p className="text-muted-foreground text-sm font-light leading-relaxed line-clamp-3 mb-4">
           {mod.description}
         </p>
       )}

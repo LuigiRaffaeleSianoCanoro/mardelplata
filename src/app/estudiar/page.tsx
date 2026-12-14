@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageFrame } from "@/components/v3/Page";
-import Reveal from "@/components/Reveal";
+import GuideSearch from "@/components/nomad/GuideSearch";
+import CityGuide from "@/components/nomad/CityGuide";
 import JsonLd from "@/components/seo/JsonLd";
 import SourceTag from "@/components/nomad/SourceTag";
 import Faq from "@/components/nomad/Faq";
@@ -65,12 +66,28 @@ function educationalOrgSchema(inst: Institution): JsonLdObject {
 function InstitutionCard({ inst }: { inst: Institution }) {
   const inner = (
     <>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", alignItems: "baseline", justifyContent: "space-between" }}>
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "0.5rem",
+          alignItems: "baseline",
+          justifyContent: "space-between",
+        }}
+      >
         <h3 className="shell-card__title">{inst.name}</h3>
         <span className="shell-tag shell-tag--cyan">{inst.kind}</span>
       </div>
       {inst.address && <p className="shell-card__meta">{inst.address}</p>}
-      <ul style={{ margin: "0.4rem 0 0", paddingLeft: "1.1rem", display: "flex", flexDirection: "column", gap: "0.25rem" }}>
+      <ul
+        style={{
+          margin: "0.4rem 0 0",
+          paddingLeft: "1.1rem",
+          display: "flex",
+          flexDirection: "column",
+          gap: "0.25rem",
+        }}
+      >
         {inst.careers.map((c) => (
           <li key={c} className="shell-card__desc" style={{ listStyle: "disc" }}>
             {c}
@@ -107,61 +124,44 @@ export default function EstudiarPage() {
   return (
     <PageFrame>
       <JsonLd schema={schemas} />
-      <main className="estudiar-x">
-        <header className="shell-section shell-section--lg">
-          <div className="shell-inner shell-inner--narrow" style={{ textAlign: "center" }}>
-            <p className="shell-eyebrow">EL TALENTO SE FORMA ACÁ</p>
-            <h1 className="shell-title shell-title--xl">
-              Estudiar tech en la <em>costa.</em>
-            </h1>
-            <p className="shell-lead" style={{ marginInline: "auto" }}>
-              {institutions.intro}
-            </p>
-          </div>
-        </header>
-
-        <section className="shell-section shell-section--soft">
-          <div className="shell-inner">
-            <Reveal>
-              <h2 className="shell-title">Universidades</h2>
-              <div className="shell-grid shell-grid--auto-280" style={{ marginTop: "1.4rem" }}>
-                {institutions.universities.map((u) => (
-                  <InstitutionCard key={u.name} inst={u} />
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="shell-section">
-          <div className="shell-inner">
-            <Reveal>
-              <h2 className="shell-title">Institutos y terciarios</h2>
-              <div className="shell-grid shell-grid--auto-280" style={{ marginTop: "1.4rem" }}>
-                {institutions.institutes.map((i) => (
-                  <InstitutionCard key={i.name} inst={i} />
-                ))}
-              </div>
-              <div style={{ marginTop: "1.6rem", display: "flex", flexDirection: "column", gap: "0.3rem" }}>
-                {institutions.sources.map((s) => (
-                  <SourceTag key={s.url} source={s.label} url={s.url} asOf={institutions.updatedAt} />
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="shell-section shell-section--soft">
+      <CityGuide
+        guide="estudiar"
+        intro={institutions.intro}
+        sections={{
+          universidades: "Universidades",
+          institutos: "Institutos",
+          preguntas: "Preguntas frecuentes",
+        }}
+      >
+        <GuideSearch
+          label="Buscá una carrera o institución"
+          groups={[
+            { id: "universidades", title: "Universidades", entries: institutions.universities },
+            { id: "institutos", title: "Institutos y terciarios", entries: institutions.institutes },
+          ].map(({ id, title, entries }) => ({
+            id,
+            title,
+            cards: entries.map((inst) => ({
+              name: inst.name,
+              text: [inst.kind, inst.address, ...inst.careers].join(" "),
+              content: <InstitutionCard inst={inst} />,
+            })),
+          }))}
+        />
+        <div className="flex flex-col gap-2">
+          {institutions.sources.map((s) => (
+            <SourceTag key={s.url} source={s.label} url={s.url} asOf={institutions.updatedAt} />
+          ))}
+        </div>
+        <section tabIndex={-1} id="preguntas">
           <div className="shell-inner shell-inner--narrow">
-            <Reveal>
-              <h2 className="shell-title">Preguntas frecuentes</h2>
-              <div style={{ marginTop: "1.2rem" }}>
-                <Faq items={ESTUDIAR_FAQ} />
-              </div>
-            </Reveal>
+            <h2>Preguntas frecuentes</h2>
+            <div style={{ marginTop: "1.2rem" }}>
+              <Faq items={ESTUDIAR_FAQ} />
+            </div>
           </div>
         </section>
-      </main>
+      </CityGuide>
     </PageFrame>
   );
 }

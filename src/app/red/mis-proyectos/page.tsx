@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Plus } from "lucide-react";
 import RedHeader from "@/components/red/RedHeader";
 import ProjectCard from "@/components/red/ProjectCard";
@@ -45,13 +46,15 @@ export default function MyProjectsPage() {
       <RedHeader
         eyebrow="red · mis proyectos"
         title="Lo que sigo y construyo."
-        description="Proyectos donde sos contributor o que estás siguiendo. Un solo lugar para tu actividad."
-        action={
+        description="Acá encontrás los proyectos que seguís y aquellos en los que colaborás."
+        action={authReady && !userId ? (
+          <Link href="/auth/login" className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm text-primary-foreground">Iniciá sesión para ver tus proyectos</Link>
+        ) :
           <button
             type="button"
             onClick={() => setCreatingOpen(true)}
             disabled={!userId}
-            className="btn-app-primary !text-[0.78rem] !py-2 !px-4 inline-flex items-center gap-2 disabled:opacity-50"
+            className="rounded-lg bg-primary text-primary-foreground min-h-11 text-sm px-4 inline-flex items-center gap-2 disabled:opacity-50"
           >
             <Plus size={14} /> Nuevo proyecto
           </button>
@@ -61,14 +64,16 @@ export default function MyProjectsPage() {
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {[0, 1].map((i) => (
-            <div key={i} className="glass-night p-5 h-[200px] animate-pulse opacity-50" />
+            <div key={i} className="rounded-xl border bg-card p-5 h-[200px] animate-pulse opacity-50" />
           ))}
         </div>
+      ) : !userId ? (
+        <Link href="/proyectos" className="inline-flex min-h-11 items-center underline">Ver proyectos públicos</Link>
       ) : projects.length === 0 ? (
-        <div className="glass-night p-10 text-center">
-          <p className="text-white/65 font-light mb-2">Todavía no estás siguiendo ni construyendo nada.</p>
-          <p className="text-white/45 text-sm font-light">
-            Pasate por <span className="text-white/75">Open source</span> y sumate a un proyecto, o arrancá el tuyo.
+        <div className="rounded-xl border bg-card p-10 text-center">
+          <p className="text-muted-foreground font-light mb-2">Todavía no estás siguiendo ni construyendo nada.</p>
+          <p className="text-muted-foreground text-sm font-light">
+            Pasate por <Link href="/red" className="text-foreground underline">Proyectos</Link> y sumate a un proyecto, o arrancá el tuyo.
           </p>
         </div>
       ) : (

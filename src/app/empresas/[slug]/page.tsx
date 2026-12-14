@@ -73,55 +73,40 @@ export default async function CompanyPage({ params }: PageProps) {
   return (
     <PageFrame>
       <JsonLd schema={schemas} />
-      <main className="empresa-x">
-        <header className="shell-section shell-section--lg">
-          <div className="shell-inner shell-inner--narrow">
-            <Link href="/empresas" className="shell-link" style={{ marginBottom: "1rem" }}>
-              <span aria-hidden>←</span> Volver al directorio
-            </Link>
-            <h1 className="shell-title shell-title--xl">{company.name}</h1>
-            <p className="shell-lead">{company.tagline}</p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginTop: "1rem" }}>
-              {company.sectors.map((s) => (
-                <span key={s} className="shell-tag shell-tag--violet">
-                  {s}
-                </span>
-              ))}
-              {company.exports && <span className="shell-tag shell-tag--emerald">Exporta servicios</span>}
-            </div>
-            {company.website && (
-              <div style={{ marginTop: "1.4rem" }}>
-                <a className="shell-btn-primary" href={company.website} target="_blank" rel="noopener noreferrer">
-                  Visitar sitio web
-                </a>
-              </div>
-            )}
+      <Link href="/empresas" className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:underline">
+        <span aria-hidden>←</span> Volver al directorio
+      </Link>
+      <article className="mt-6 grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:gap-12">
+        <div>
+          <h1 className="v3-display text-[clamp(2.5rem,6vw,5.5rem)] [overflow-wrap:anywhere]">{company.name}</h1>
+          <p className="mt-5 text-xl leading-snug tracking-tight md:text-2xl">{company.tagline}</p>
+          <div className="my-5 flex flex-wrap gap-2">
+            {company.sectors.map((s) => (
+              <span key={s} className="rounded-lg border bg-card px-3 py-1 text-sm">{s}</span>
+            ))}
+            {company.exports && <span className="flex items-center gap-2 px-2 text-sm"><span className="v3-dot" aria-hidden /> Exporta servicios</span>}
           </div>
-        </header>
-
-        <section className="shell-section shell-section--soft">
-          <div className="shell-inner shell-inner--narrow">
-            <p className="shell-lead">{company.description}</p>
-            <div className="shell-grid shell-grid--auto-220" style={{ marginTop: "1.4rem" }}>
-              {company.neighborhood && (
-                <div className="shell-card">
-                  <h3 className="shell-card__title">Ubicación</h3>
-                  <p className="shell-card__desc">{company.neighborhood}, Mar del Plata</p>
-                </div>
-              )}
-              {company.founded && (
-                <div className="shell-card">
-                  <h3 className="shell-card__title">Desde</h3>
-                  <p className="shell-card__desc">{company.founded}</p>
-                </div>
-              )}
-            </div>
-            <div style={{ marginTop: "1.4rem" }}>
-              <SourceTag source={company.source} asOf={companies.updatedAt} url={company.sourceUrl} />
-            </div>
+          <p className="mb-5 border-t pt-6 leading-relaxed text-muted-foreground">{company.description}</p>
+          <SourceTag source={company.source} asOf={companies.updatedAt} url={company.sourceUrl} />
+        </div>
+        <aside className="grid content-start gap-5 self-start rounded-xl border bg-card p-6">
+          <div>
+            <h2 className="v3-label mb-2">Ubicación</h2>
+            <p>{[company.neighborhood, "Mar del Plata"].filter(Boolean).join(", ")}</p>
           </div>
-        </section>
-      </main>
+          {company.founded && (
+            <div>
+              <h2 className="v3-label mb-2">Desde</h2>
+              <p>{company.founded}</p>
+            </div>
+          )}
+          {company.website && (
+            <a className="rounded-lg bg-primary p-3 text-center text-sm font-medium text-primary-foreground" href={company.website} target="_blank" rel="noopener noreferrer">
+              Visitar sitio web <span aria-hidden>↗</span>
+            </a>
+          )}
+        </aside>
+      </article>
     </PageFrame>
   );
 }

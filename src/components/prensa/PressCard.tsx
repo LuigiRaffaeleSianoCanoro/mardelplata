@@ -17,7 +17,7 @@ export default function PressCard({ item }: { item: PressItem }) {
   const archived = hasArchive(item);
 
   return (
-    <article className="flex min-w-0 flex-col gap-2 overflow-hidden rounded-xl border bg-card/70 p-4 transition-colors hover-device:hover:bg-card">
+    <article className="flex min-w-0 flex-col gap-2 overflow-hidden rounded-xl border bg-card/70 p-5 transition-colors hover-device:hover:bg-card">
       <div className="flex min-w-0 items-center justify-between gap-3 font-mono text-[11px] tracking-[0.04em] text-muted-foreground">
         <span className="truncate uppercase">{item.outlet}</span>
         <time dateTime={item.date} className="shrink-0">
@@ -25,7 +25,7 @@ export default function PressCard({ item }: { item: PressItem }) {
         </time>
       </div>
 
-      <h2 className="text-[16px] font-semibold tracking-[-0.02em] leading-snug">
+      <h2 className="text-xl font-semibold tracking-[-0.02em] leading-snug">
         <Link href={`/prensa/${item.id}`} className="hover:underline underline-offset-4">
           {item.title}
         </Link>

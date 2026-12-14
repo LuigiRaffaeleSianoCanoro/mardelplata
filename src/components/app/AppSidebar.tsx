@@ -149,7 +149,7 @@ function PillarButton({
             ? pillar.accent
             : hovered
               ? `${pillar.accent}cc`
-              : "rgba(255,255,255,0.55)",
+              : "var(--muted-foreground)",
         }}
       />
       <Shimmer hovered={hovered} />
@@ -223,10 +223,10 @@ function TabButton({
         className="relative z-10 transition-colors duration-200"
         style={{
           color: isActive
-            ? "rgba(255,255,255,0.95)"
+            ? "var(--foreground)"
             : hovered
               ? hoverColor
-              : "rgba(255,255,255,0.45)",
+              : "var(--muted-foreground)",
         }}
       />
       <Shimmer hovered={hovered} />
@@ -294,10 +294,10 @@ function FooterButton({
         className="relative z-10 transition-colors duration-200"
         style={{
           color: active
-            ? "rgba(255,255,255,0.95)"
+            ? "var(--foreground)"
             : hovered
-              ? "rgba(255,255,255,0.85)"
-              : "rgba(255,255,255,0.45)",
+              ? "var(--foreground)"
+              : "var(--muted-foreground)",
         }}
       />
       <Shimmer hovered={hovered} />

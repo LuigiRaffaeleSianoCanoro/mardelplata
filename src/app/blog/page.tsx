@@ -1,4 +1,4 @@
-import { Rss } from "lucide-react";
+import DirectoryHero from "@/components/discovery/DirectoryHero";
 import FeedCard from "@/components/blog/FeedCard";
 import type { FeedItem } from "@/lib/feeds/types";
 import { PageFrame } from "@/components/v3/Page";
@@ -45,43 +45,13 @@ export default async function BlogPage() {
 
   return (
     <PageFrame>
-      
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 pt-32 sm:pt-32">
-      <header className="mb-10 sm:mb-14 max-w-2xl">
-        <p className="kicker text-muted-foreground mb-3 flex items-center gap-2">
-          <Rss size={11} className="text-[var(--oxido)]" />
-          lectura · feed
-        </p>
-        <h1 className="display-thin text-foreground text-4xl sm:text-5xl leading-[1.05] tracking-[-0.01em] mb-4">
-          Lo que la red{" "}
-          <em className="not-italic text-[var(--oxido)]">está leyendo</em>
-          .
-        </h1>
-        <p className="text-muted-foreground leading-relaxed">
-          Lecturas curadas de la red. Click te lleva al original.
-        </p>
-      </header>
-
-      {items.length === 0 ? (
-        <div className="rounded-2xl border border-border bg-card p-10 text-center">
-          <p className="text-muted-foreground mb-2">
-            Por ahora no hay lecturas curadas.
-          </p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {items.map((item) => (
-            <FeedCard key={`${item.source}:${item.url}`} item={item} />
-          ))}
-        </div>
-      )}
-
-      <footer className="mt-14 pt-6 border-t border-white/[0.06] flex items-center justify-between gap-4 text-[0.72rem] text-muted-foreground font-light">
-        <span>{items.length} lecturas curadas</span>
-      </footer>
-      </div>
-      
+      <DirectoryHero eyebrow="Lecturas de la comunidad" photo="mesa"
+        title="Lo que la red está leyendo"
+        description="Elegimos artículos de quienes hacen tecnología. Cada enlace abre la publicación original en otra pestaña." />
+      {items.length === 0 && <p>Por ahora no hay lecturas curadas.</p>}
+      {items.map((item) => (
+        <FeedCard key={item.url} item={item} />
+      ))}
     </PageFrame>
   );
-
 }

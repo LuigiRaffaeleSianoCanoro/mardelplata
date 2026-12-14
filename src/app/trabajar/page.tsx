@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageFrame } from "@/components/v3/Page";
-import Reveal from "@/components/Reveal";
+import CityGuide from "@/components/nomad/CityGuide";
 import JsonLd from "@/components/seo/JsonLd";
 import CafeDirectory from "@/components/cafes/CafeDirectory";
 import CafeSubmitForm from "@/components/cafes/CafeSubmitForm";
@@ -20,8 +20,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/trabajar" },
   openGraph: {
     title: "Dónde trabajar en Mar del Plata — MdPDev",
-    description:
-      "Cafés work-friendly y coworkings con WiFi, verificados por la comunidad.",
+    description: "Cafés work-friendly y coworkings con WiFi, verificados por la comunidad.",
     url: "/trabajar",
     type: "website",
     images: [ogImageUrl("Dónde trabajar en Mar del Plata", "Cafés y coworkings work-friendly")],
@@ -31,6 +30,7 @@ export const metadata: Metadata = {
 export default async function TrabajarPage() {
   const cafes = await getCafes();
   const zonas = cafeZonas(cafes);
+  const hasMap = cafes.some((c) => c.lat != null && c.lng != null);
 
   const schemas: JsonLdObject[] = [
     breadcrumbSchema([
@@ -43,51 +43,38 @@ export default async function TrabajarPage() {
   return (
     <PageFrame>
       <JsonLd schema={schemas} />
-      <main className="trabajar-x">
-        <header className="shell-section shell-section--lg">
-          <div className="shell-inner shell-inner--narrow" style={{ textAlign: "center" }}>
-            <p className="shell-eyebrow">ABRÍ LA LAPTOP DONDE QUIERAS</p>
-            <h1 className="shell-title shell-title--xl">
-              Dónde trabajar en la <em>costa.</em>
-            </h1>
-            <p className="shell-lead" style={{ marginInline: "auto" }}>
-              Cafés work-friendly y coworkings de Mar del Plata, con WiFi y enchufes verificados por
-              la comunidad. ¿Trabajaste en uno? Sumá tu voto y ayudá a los que llegan.
-            </p>
-          </div>
-        </header>
-
-        {cafes.some((c) => c.lat != null && c.lng != null) && (
-          <section className="shell-section">
+      <CityGuide
+        guide="trabajar"
+        intro="Cafés work-friendly y coworkings de Mar del Plata, con WiFi y enchufes verificados por la comunidad. ¿Trabajaste en uno? Sumá tu voto y ayudá a los que llegan."
+        sections={{ ...(hasMap ? { mapa: "Mapa" } : {}), lugares: "Lugares", sumar: "Sumá un lugar" }}
+      >
+        {hasMap && (
+          <section tabIndex={-1} id="mapa">
             <div className="shell-inner">
-              <Reveal>
-                <h2 className="shell-title" style={{ marginBottom: "1rem" }}>En el mapa</h2>
-                <CafeMap cafes={cafes} />
-              </Reveal>
+              <h2 style={{ marginBottom: "1rem" }}>En el mapa</h2>
+              <CafeMap cafes={cafes} />
             </div>
           </section>
         )}
 
-        <section className="shell-section shell-section--soft">
+        <section tabIndex={-1} id="lugares">
           <div className="shell-inner">
+            <h2>Cafés y coworkings</h2>
             {cafes.length === 0 ? (
-              <p className="bolsa-x-empty">Estamos cargando los lugares. Volvé pronto.</p>
+              <p className="bolsa-x-empty">Por ahora no hay lugares para mostrar. Si conocés uno, podés proponerlo abajo.</p>
             ) : (
-              <Reveal>
-                <CafeDirectory cafes={cafes} zonas={zonas} />
-              </Reveal>
+              <CafeDirectory cafes={cafes} zonas={zonas} />
             )}
           </div>
         </section>
 
-        <section className="shell-section">
+        <section tabIndex={-1} id="sumar">
           <div className="shell-inner shell-inner--narrow">
-            <Reveal>
-              <CafeSubmitForm />
-            </Reveal>
+            <h2>Sumá un lugar</h2>
+            <CafeSubmitForm />
           </div>
         </section>
-      </main>
+      </CityGuide>
     </PageFrame>
   );
 }

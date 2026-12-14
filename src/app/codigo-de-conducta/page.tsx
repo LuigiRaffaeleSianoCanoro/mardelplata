@@ -21,7 +21,7 @@ export default function CodigoDeConductaPage() {
   const bodyHtml = markdownToHtml(readCodeOfConductBodyMarkdown());
 
   return (
-    <PageFrame>
+    <PageFrame className="max-w-[840px]">
       <PageHero
         align="center"
         eyebrow="Comunidad"
@@ -34,9 +34,13 @@ export default function CodigoDeConductaPage() {
         description="Un espacio para aprender, compartir y conocernos con respeto. Este documento explica qué esperamos, qué no toleramos y cómo reportar si algo sale mal."
       />
 
+      <nav aria-label="Ayuda" className="mb-10 flex flex-wrap justify-center gap-3">
+        <a href="#reportar" className="rounded-lg bg-primary px-4 py-3 text-sm text-primary-foreground">Cómo reportar una situación</a>
+        <Link href="/reglamento" className="rounded-lg border bg-card px-4 py-3 text-sm">Leer el resumen</Link>
+      </nav>
       <div className={BODY_PROSE} dangerouslySetInnerHTML={{ __html: bodyHtml }} />
 
-      <div className="mt-12 max-w-3xl rounded-xl border bg-card/70 p-6 lg:p-8">
+      <div id="reportar" tabIndex={-1} className="mt-12 scroll-mt-20 max-w-3xl rounded-xl border bg-card/70 p-6 lg:p-8">
         <p className="text-[15px] leading-relaxed text-muted-foreground">
           Si te pasó algo, lo viste o tenés dudas, escribinos a{" "}
           <a href={`mailto:${REPORT_EMAIL}`} className="text-primary underline underline-offset-2">
