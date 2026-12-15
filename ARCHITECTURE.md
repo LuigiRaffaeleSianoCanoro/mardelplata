@@ -204,7 +204,8 @@ mardelplata/
 │   └── 013_profiles_huevsite.sql            # columna huevsite_username
 │   ├── 018_profiles_public_security_invoker.sql  # vista profiles_public (security_invoker) + RPC admin
 │   ├── 019_cafes.sql                             # tablas cafes + cafe_votes + RLS (antes de 015 view)
-│   └── 020_marketplace.sql                       # startups + pedidos + leads + RLS
+│   ├── 020_marketplace.sql                       # startups + pedidos + leads + RLS
+│   └── 021_profiles_public_hide_qr_code.sql      # quita qr_code de profiles_public + RPC member_profile_by_qr_code
 ├── public/
 │   ├── avatar-icons/                       # presets servidos a /perfil
 │   ├── avatars/
@@ -236,7 +237,7 @@ mardelplata/
 | `/marketing-kit` | Static | — |
 | `/prensa` | Static (RSC) | JSON `content/prensa/items.ts` + markdown `archives/` |
 | `/prensa/[id]` | SSG (`generateStaticParams`) | Ítem + archivo markdown por clipping |
-| `/miembro?code=:qr_code` | Client (Suspense) | Supabase: `profiles` por `qr_code` |
+| `/miembro?code=:qr_code` | Client (Suspense) | RPC `member_profile_by_qr_code` (sin listar QR en REST) |
 | `/auth/login` | Client | Supabase Auth (`signInWithPassword`) |
 | `/auth/registro` | Client | Supabase Auth (`signUp`) + cooldown sessionStorage |
 | `/auth/callback` | Client (Suspense) | `exchangeCodeForSession` + upsert de `profiles` |
@@ -330,8 +331,9 @@ profiles
   created_at, updated_at TIMESTAMPTZ
 
 profiles_public (VIEW, security_invoker=true)
-  Columnas públicas de profiles (sin email ni is_admin). Lectura vía policy
+  Columnas públicas de profiles (sin email, is_admin ni qr_code). Lectura vía policy
   `profiles_select_public` + grants de columna segura en `profiles`.
+  Lookup por QR para `/miembro`: RPC `member_profile_by_qr_code()` (021).
   Admins listan perfiles completos con RPC `admin_list_profiles()` (018).
 
 events

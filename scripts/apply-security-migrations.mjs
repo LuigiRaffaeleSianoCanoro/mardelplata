@@ -9,6 +9,7 @@ import { readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadEnv, isPlaceholder } from "./lib/env.mjs";
+import { pgClientConfig } from "./lib/pg-ssl.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SCRIPTS_DIR = resolve(__dirname);
@@ -39,10 +40,7 @@ async function main() {
     process.exit(1);
   }
 
-  const client = new pg.default.Client({
-    connectionString: dbUrl,
-    ssl: { rejectUnauthorized: false },
-  });
+  const client = new pg.default.Client(pgClientConfig(dbUrl, env));
 
   try {
     await client.connect();
