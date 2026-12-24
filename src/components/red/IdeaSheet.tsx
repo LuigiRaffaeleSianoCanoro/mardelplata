@@ -219,7 +219,19 @@ export default function IdeaSheet({ slug, onClose }: IdeaSheetProps) {
             </p>
           </div>
         )}
-        {idea && tab === "proyectos" && (
+        {idea && tab === "proyectos" && linkDialogOpen ? (
+          <LinkProjectDialog
+            inline
+            open
+            onClose={() => setLinkDialogOpen(false)}
+            ideaId={idea.id}
+            ideaTitle={idea.title}
+            userId={userId}
+            alreadyLinkedProjectIds={linked.map((l) => l.project.id)}
+            onLinked={handleLinked}
+          />
+        ) : null}
+        {idea && tab === "proyectos" && !linkDialogOpen && (
           <div className="p-6 sm:p-8 space-y-2">
             {linked.length === 0 ? (
               <div className="py-10 text-center">
@@ -254,17 +266,6 @@ export default function IdeaSheet({ slug, onClose }: IdeaSheetProps) {
         )}
       </BottomSheet>
 
-      {idea && (
-        <LinkProjectDialog
-          open={linkDialogOpen}
-          onClose={() => setLinkDialogOpen(false)}
-          ideaId={idea.id}
-          ideaTitle={idea.title}
-          userId={userId}
-          alreadyLinkedProjectIds={linked.map((l) => l.project.id)}
-          onLinked={handleLinked}
-        />
-      )}
     </>
   );
 }

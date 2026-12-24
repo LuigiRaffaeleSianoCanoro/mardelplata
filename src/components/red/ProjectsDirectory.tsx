@@ -11,7 +11,7 @@ import Link from "next/link";
 import { searchKey } from "@/components/discovery/search";
 import { LogIn, Plus } from "lucide-react";
 import RedHeader from "@/components/red/RedHeader";
-import ProjectCard from "@/components/red/ProjectCard";
+import ProjectCard, { ProjectCardSkeleton } from "@/components/red/ProjectCard";
 import ProjectSheet from "@/components/red/ProjectSheet";
 import NewProjectDialog from "@/components/red/NewProjectDialog";
 import { listPublicProjects } from "@/lib/red/queries";
@@ -63,7 +63,10 @@ export default function ProjectsDirectory() {
           userId ? (
             <button
               type="button"
-              onClick={() => setCreatingOpen(true)}
+              onClick={() => {
+                setOpenSlug(null);
+                setCreatingOpen(true);
+              }}
               className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground"
             >
               <Plus size={14} /> Nuevo proyecto
@@ -99,8 +102,8 @@ export default function ProjectsDirectory() {
       )}
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="rounded-xl border border-border bg-card/70 p-5 h-[200px] animate-pulse opacity-50" />
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <ProjectCardSkeleton key={i} />
           ))}
         </div>
       ) : failed ? (

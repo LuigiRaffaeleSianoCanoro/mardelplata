@@ -45,9 +45,7 @@ export default async function BlogPage() {
 
   return (
     <PageFrame>
-      <DirectoryHero eyebrow="Lecturas de la comunidad" photo="mesa"
-        title="Lo que la red está leyendo"
-        description="Elegimos artículos de quienes hacen tecnología. Cada enlace abre la publicación original en otra pestaña." />
+      <DirectoryHero eyebrow="Lecturas de la comunidad" photo="mesa" title="Lo que la red está leyendo" />
       {items.length === 0 && <p>Por ahora no hay lecturas curadas.</p>}
       {items.map((item) => (
         <FeedCard key={item.url} item={item} />

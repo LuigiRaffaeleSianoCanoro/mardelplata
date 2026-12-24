@@ -90,7 +90,11 @@ export function NextEventCard({
   return (
     <article className="v3-glass flex min-w-0 shrink-0 flex-col gap-3 overflow-hidden rounded-xl border p-4 lg:gap-3.5 lg:p-5">
       <div className="flex min-w-0 items-center justify-between gap-2">
-        {isUpcoming ? <UpcomingBadge /> : <Badge variant="outline">Pasado</Badge>}
+        {isUpcoming ? (
+          <UpcomingBadge />
+        ) : (
+          <Label className="text-muted-foreground">Pasado</Label>
+        )}
         <Label className="min-w-0 truncate">
           {event.dateShort} · {event.timeShort}
         </Label>
