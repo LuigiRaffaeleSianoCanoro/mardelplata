@@ -38,7 +38,9 @@ export default function PressCard({ item }: { item: PressItem }) {
       <p className="line-clamp-3 text-[13.5px] leading-snug text-muted-foreground">{item.excerpt}</p>
 
       <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
-        <Badge variant="outline">{PRESS_TYPE_LABELS[item.type]}</Badge>
+        <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
+          {PRESS_TYPE_LABELS[item.type]}
+        </span>
         {archived ? <Badge variant="outline">Archivo</Badge> : null}
       </div>
     </article>

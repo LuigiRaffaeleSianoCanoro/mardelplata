@@ -5,7 +5,6 @@ import { ArrowUpRight, ChevronRight, MapPin, Newspaper, Ticket } from "lucide-re
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/shadcn/avatar";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/shadcn/hover-card";
-import { Badge } from "@/components/shadcn/badge";
 import type { EventHostVM, EventVM, PressVM } from "@/lib/v3/types";
 import { Button } from "./button";
 import { Label } from "./label";
@@ -14,10 +13,10 @@ export const ICON_STROKE = 1.75;
 
 export function UpcomingBadge({ label = "Próximo" }: { label?: string }) {
   return (
-    <Badge variant="outline" className="text-foreground">
+    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[color:var(--oxido)]">
       <span className="v3-dot" aria-hidden />
       {label}
-    </Badge>
+    </span>
   );
 }
 
@@ -90,7 +89,11 @@ export function NextEventCard({
   return (
     <article className="v3-glass flex min-w-0 shrink-0 flex-col gap-3 overflow-hidden rounded-xl border p-4 lg:gap-3.5 lg:p-5">
       <div className="flex min-w-0 items-center justify-between gap-2">
-        {isUpcoming ? <UpcomingBadge /> : <Badge variant="outline">Pasado</Badge>}
+        {isUpcoming ? (
+          <UpcomingBadge />
+        ) : (
+          <Label className="text-muted-foreground">Pasado</Label>
+        )}
         <Label className="min-w-0 truncate">
           {event.dateShort} · {event.timeShort}
         </Label>

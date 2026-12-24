@@ -12,6 +12,8 @@ interface NewChangeDialogProps {
   projectId: string;
   authorId: string;
   onCreated: (change: ProjectChange) => void;
+  /** When true, render inside the parent sheet (no portal overlay). */
+  inline?: boolean;
 }
 
 const KINDS: { id: ChangeKind; label: string }[] = [
@@ -27,6 +29,7 @@ export default function NewChangeDialog({
   projectId,
   authorId,
   onCreated,
+  inline = false,
 }: NewChangeDialogProps) {
   const [mounted, setMounted] = useState(false);
   const [kind, setKind] = useState<ChangeKind>("feature");
@@ -57,7 +60,7 @@ export default function NewChangeDialog({
     }
   }, [open]);
 
-  if (!mounted || !open) return null;
+  if ((!inline && !mounted) || !open) return null;
 
   const handleSubmit = async () => {
     if (!title.trim() || submitting) return;
@@ -77,10 +80,13 @@ export default function NewChangeDialog({
     }
   };
 
-  return createPortal(
-    <div className="red-dialog-root">
-      <button type="button" onClick={onClose} aria-label="Cerrar" className="red-dialog-backdrop" />
-      <div className="red-dialog-panel" role="dialog" aria-modal="true" aria-label="Nuevo cambio">
+  const panel = (
+      <div
+        className={inline ? "red-inline-panel p-6 sm:p-8" : "red-dialog-panel"}
+        role={inline ? undefined : "dialog"}
+        aria-modal={inline ? undefined : true}
+        aria-label={inline ? undefined : "Nuevo cambio"}
+      >
         <div className="flex items-center justify-between mb-4">
           <div>
             <p className="font-mono text-[11px] tracking-[0.08em] uppercase text-muted-foreground mb-1">red · cambio</p>
@@ -165,6 +171,14 @@ export default function NewChangeDialog({
           </button>
         </div>
       </div>
+  );
+
+  if (inline) return panel;
+
+  return createPortal(
+    <div className="red-dialog-root">
+      <button type="button" onClick={onClose} aria-label="Cerrar" className="red-dialog-backdrop" />
+      {panel}
     </div>,
     document.body,
   );

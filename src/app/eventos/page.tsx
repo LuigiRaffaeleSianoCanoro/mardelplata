@@ -1,7 +1,6 @@
 import { Archive } from "@/components/v3/Archive";
 import { ArrowUpRight } from "lucide-react";
 import { PageFrame, PageHero, PageSection } from "@/components/v3/Page";
-import { Badge } from "@/components/shadcn/badge";
 import { createPublicClient } from "@/lib/supabase/public";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, eventSchema, type JsonLdObject } from "@/lib/seo/jsonLd";
@@ -174,8 +173,10 @@ function EventoCard({
               <span className="v3-dot" aria-hidden /> Próximo
             </span>
           ) : null}
-          <Badge variant="outline">{tag.label}</Badge>
-          {cityTone ? <Badge variant="outline">Ciudad</Badge> : null}
+          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">{tag.label}</span>
+          {cityTone ? (
+            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">Ciudad</span>
+          ) : null}
         </div>
         <h3 className="mt-1.5 text-lg leading-tight font-semibold tracking-[-0.02em] text-foreground">
           {title}
@@ -205,7 +206,7 @@ function EventoCard({
 
   const cls = cn(
     "v3-press flex min-w-0 gap-4 overflow-hidden rounded-xl border bg-card/70 p-4 transition-colors hover-device:hover:bg-card",
-    !past && "border-l-4 border-l-[var(--oxido)] sm:first:col-span-2 sm:first:p-7 sm:first:[&_h3]:text-3xl",
+    !past && "sm:first:col-span-2 sm:first:p-7 sm:first:[&_h3]:text-3xl",
   );
 
   if (event.registration_url) {

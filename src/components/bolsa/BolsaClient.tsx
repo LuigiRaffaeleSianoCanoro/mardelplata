@@ -195,6 +195,7 @@ function BolsaInner() {
 
   const openModal = useCallback(
     (l: ClassifiedListing) => {
+      setPublishOpen(false);
       setModalListing(l);
       setDeepLink(l.id);
     },
@@ -343,8 +344,14 @@ function BolsaInner() {
               aria-label="Buscar por puesto, servicio o tecnología" placeholder="Puesto, servicio o tecnología"
               className="min-w-0 flex-1 bg-transparent outline-none" />
           </label>
-          <button type="button" onClick={() => setPublishOpen(true)}
-            className="min-h-12 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+          <button
+            type="button"
+            onClick={() => {
+              setModalListing(null);
+              setPublishOpen(true);
+            }}
+            className="min-h-12 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+          >
             + Publicar aviso
           </button>
           <div className="flex w-full flex-wrap items-center gap-2">
@@ -425,9 +432,26 @@ function BolsaInner() {
 
 function Loading() {
   return (
-    <div role="status" className="grid min-h-56 place-items-center rounded-2xl border bg-card text-sm text-muted-foreground">
-      Cargando la bolsa de trabajo…
+    <div className="bolsa-x-grid" role="status" aria-label="Cargando avisos">
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <ClassifiedCardSkeleton key={i} />
+      ))}
     </div>
+  );
+}
+
+function ClassifiedCardSkeleton() {
+  return (
+    <article className="shell-card classified-card animate-pulse" aria-hidden>
+      <div className="mb-3 h-2.5 w-14 rounded bg-muted" />
+      <div className="mb-2 h-4 w-[85%] rounded bg-muted" />
+      <div className="mb-1 h-3 w-full rounded bg-muted/80" />
+      <div className="mb-1 h-3 w-[92%] rounded bg-muted/80" />
+      <div className="h-3 w-[70%] rounded bg-muted/80" />
+      <div className="mt-4 border-t border-border-strong pt-3">
+        <div className="h-3 w-24 rounded bg-muted" />
+      </div>
+    </article>
   );
 }
 
