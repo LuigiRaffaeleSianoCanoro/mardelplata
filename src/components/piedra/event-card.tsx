@@ -5,7 +5,6 @@ import { ArrowUpRight, ChevronRight, MapPin, Newspaper, Ticket } from "lucide-re
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/shadcn/avatar";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/shadcn/hover-card";
-import { Badge } from "@/components/shadcn/badge";
 import type { EventHostVM, EventVM, PressVM } from "@/lib/v3/types";
 import { Button } from "./button";
 import { Label } from "./label";
@@ -14,10 +13,10 @@ export const ICON_STROKE = 1.75;
 
 export function UpcomingBadge({ label = "Próximo" }: { label?: string }) {
   return (
-    <Badge variant="outline" className="text-foreground">
+    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[color:var(--oxido)]">
       <span className="v3-dot" aria-hidden />
       {label}
-    </Badge>
+    </span>
   );
 }
 
