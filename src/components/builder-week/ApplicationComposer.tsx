@@ -23,7 +23,7 @@ const EMPTY: ApplicationDraft = {
 };
 
 const fieldClass =
-  "mt-1.5 w-full rounded-lg border border-input bg-background px-3 py-2.5 text-[15px] text-foreground outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50";
+  "mt-1.5 w-full rounded-lg border border-border-strong bg-background px-3 py-2 text-[15px] text-foreground outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
 function ready(draft: ApplicationDraft): boolean {
   return Boolean(
@@ -59,78 +59,84 @@ export function ApplicationComposer() {
 
   return (
     <form
-      className="grid gap-4"
+      className="grid gap-3"
       onSubmit={(event) => {
         event.preventDefault();
         void copyMessage();
       }}
     >
-      <Field name="builderName">
-        <FieldLabel className="text-sm font-medium">Tu nombre</FieldLabel>
-        <Input
-          className={fieldClass}
-          autoComplete="name"
-          value={draft.builderName}
-          onValueChange={(value) => update("builderName", value)}
-          required
-        />
-      </Field>
-      <Field name="projectName">
-        <FieldLabel className="text-sm font-medium">Nombre del proyecto</FieldLabel>
-        <Input
-          className={fieldClass}
-          value={draft.projectName}
-          onValueChange={(value) => update("projectName", value)}
-          required
-        />
-      </Field>
-      <Field name="whatItDoes">
-        <FieldLabel className="text-sm font-medium">Qué hace</FieldLabel>
-        <Textarea
-          className={`${fieldClass} min-h-24`}
-          rows={3}
-          value={draft.whatItDoes}
-          onValueChange={(value) => update("whatItDoes", value)}
-          required
-        />
-      </Field>
-      <Field name="whatItSolves">
-        <FieldLabel className="text-sm font-medium">Qué resuelve</FieldLabel>
-        <Textarea
-          className={`${fieldClass} min-h-24`}
-          rows={3}
-          value={draft.whatItSolves}
-          onValueChange={(value) => update("whatItSolves", value)}
-          required
-        />
-      </Field>
-      <Field name="projectUrl">
-        <FieldLabel className="text-sm font-medium">Link, si está online</FieldLabel>
-        <Input
-          className={fieldClass}
-          type="url"
-          inputMode="url"
-          autoComplete="url"
-          value={draft.projectUrl}
-          onValueChange={(value) => update("projectUrl", value)}
-        />
-      </Field>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field name="builderName">
+          <FieldLabel className="text-sm font-medium">Tu nombre</FieldLabel>
+          <Input
+            className={fieldClass}
+            autoComplete="name"
+            value={draft.builderName}
+            onValueChange={(value) => update("builderName", value)}
+            required
+          />
+        </Field>
+        <Field name="projectName">
+          <FieldLabel className="text-sm font-medium">Nombre del proyecto</FieldLabel>
+          <Input
+            className={fieldClass}
+            value={draft.projectName}
+            onValueChange={(value) => update("projectName", value)}
+            required
+          />
+        </Field>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field name="whatItDoes">
+          <FieldLabel className="text-sm font-medium">Qué hace</FieldLabel>
+          <Textarea
+            className={`${fieldClass} min-h-20`}
+            rows={2}
+            value={draft.whatItDoes}
+            onValueChange={(value) => update("whatItDoes", value)}
+            required
+          />
+        </Field>
+        <Field name="whatItSolves">
+          <FieldLabel className="text-sm font-medium">Qué resuelve</FieldLabel>
+          <Textarea
+            className={`${fieldClass} min-h-20`}
+            rows={2}
+            value={draft.whatItSolves}
+            onValueChange={(value) => update("whatItSolves", value)}
+            required
+          />
+        </Field>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field name="projectUrl">
+          <FieldLabel className="text-sm font-medium">Link, si está online</FieldLabel>
+          <Input
+            className={fieldClass}
+            type="url"
+            inputMode="url"
+            autoComplete="url"
+            value={draft.projectUrl}
+            onValueChange={(value) => update("projectUrl", value)}
+          />
+        </Field>
+        <Field name="links">
+          <FieldLabel className="text-sm font-medium">Links o arrobas</FieldLabel>
+          <Input
+            className={fieldClass}
+            value={draft.links}
+            onValueChange={(value) => update("links", value)}
+            required
+          />
+        </Field>
+      </div>
       <Field name="background">
         <FieldLabel className="text-sm font-medium">Tu recorrido</FieldLabel>
         <Textarea
-          className={`${fieldClass} min-h-24`}
-          rows={3}
+          className={`${fieldClass} min-h-20`}
+          rows={2}
           value={draft.background}
           onValueChange={(value) => update("background", value)}
-          required
-        />
-      </Field>
-      <Field name="links">
-        <FieldLabel className="text-sm font-medium">Links o arrobas</FieldLabel>
-        <Input
-          className={fieldClass}
-          value={draft.links}
-          onValueChange={(value) => update("links", value)}
           required
         />
       </Field>

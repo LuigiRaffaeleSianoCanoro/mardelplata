@@ -58,7 +58,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   };
 }
 
-function statusCopy(view: BuilderWeekView, example: boolean): { label: string; detail: string } {
+function statusCopy(view: BuilderWeekView, example: boolean): { label: string; detail: string | null } {
   if (example) {
     return {
       label: "Vista de ejemplo",
@@ -71,16 +71,10 @@ function statusCopy(view: BuilderWeekView, example: boolean): { label: string; d
       detail: "Podés armar el texto y sumarte al grupo.",
     };
   }
-  if (view.phase === "open" && view.currentEdition && view.nextCloseAt) {
+  if (view.currentEdition) {
     return {
       label: `Edición ${view.currentEdition.number} en curso`,
-      detail: `Cierra el ${formatEditionInstant(view.nextCloseAt)}. Todavía no hay ganadores.`,
-    };
-  }
-  if (view.currentEdition && view.nextCloseAt) {
-    return {
-      label: `Edición ${view.currentEdition.number} en curso`,
-      detail: `Cierra el ${formatEditionInstant(view.nextCloseAt)}.`,
+      detail: null,
     };
   }
   return {
@@ -90,14 +84,6 @@ function statusCopy(view: BuilderWeekView, example: boolean): { label: string; d
 }
 
 function WinnerList({ winners, example }: { winners: BuilderWinner[]; example: boolean }) {
-  if (winners.length === 0) {
-    return (
-      <p className="rounded-xl border bg-card/60 p-5 text-[15px] leading-relaxed text-muted-foreground">
-        Todavía no hay ganadores.
-      </p>
-    );
-  }
-
   return (
     <ol className="grid gap-3">
       {winners.map((winner) => (
@@ -170,8 +156,8 @@ export default async function BuilderWeekPage({ searchParams }: PageProps) {
         <h1 className="v3-display max-w-[14ch] text-[clamp(42px,8vw,84px)] text-balance">
           Builder de la semana
         </h1>
-        <p className="mt-4 max-w-lg text-pretty text-white/90">
-          Cada viernes el grupo destaca un proyecto que alguien mostró funcionando. La postulación y el voto pasan en WhatsApp.
+        <p className="mt-4 max-w-xl text-pretty text-white/90">
+          Cada viernes el grupo destaca un proyecto que alguien mostró funcionando. Quien gana sale en Instagram, X y LinkedIn de mardelplata.dev.ar. Te postulás y votás en el grupo de WhatsApp.
         </p>
       </header>
 
@@ -184,7 +170,9 @@ export default async function BuilderWeekPage({ searchParams }: PageProps) {
               ? `Cierre: ${formatEditionInstant(view.nextCloseAt)}`
               : "Edición en curso"}
         </h2>
-        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">{status.detail}</p>
+        {status.detail ? (
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">{status.detail}</p>
+        ) : null}
         <div className="mt-5">
           <Button
             size="xl"
@@ -222,10 +210,10 @@ export default async function BuilderWeekPage({ searchParams }: PageProps) {
       <PageSection title="Cómo se vota y cuándo cierra">
         <div className="grid gap-4 text-[15px] leading-relaxed text-muted-foreground sm:grid-cols-2">
           <p>
-            Se reacciona al mensaje de la postulación. Cada persona cuenta un voto por postulación. Si hay empate, gana quien completó primero.
+            Se reacciona al mensaje de la postulación. Cada persona tiene un voto por postulación. Si hay empate, gana quien completó primero.
           </p>
           <p>
-            Cada edición va del viernes a las 11:00 al viernes siguiente a las 11:00, hora de Argentina. Si una semana no hay postulaciones completas, esa edición queda sin ganador. Quien gana sale ese mismo viernes en Instagram, X y LinkedIn de mardelplata.dev.ar.
+            Cada edición va del viernes a las 11:00 al viernes siguiente a las 11:00, hora de Argentina. Si una semana no hay postulaciones completas, esa edición queda sin ganador.
           </p>
         </div>
       </PageSection>
@@ -234,9 +222,11 @@ export default async function BuilderWeekPage({ searchParams }: PageProps) {
         <ApplicationComposer />
       </PageSection>
 
-      <PageSection title={example ? "Ganadores de ejemplo" : "Ganadores"}>
-        <WinnerList winners={view.winners} example={example} />
-      </PageSection>
+      {view.winners.length > 0 ? (
+        <PageSection title={example ? "Ganadores de ejemplo" : "Ganadores"}>
+          <WinnerList winners={view.winners} example={example} />
+        </PageSection>
+      ) : null}
 
       <PageSection title="En los encuentros">
         <p className="mb-4 text-[15px] leading-relaxed text-muted-foreground">
