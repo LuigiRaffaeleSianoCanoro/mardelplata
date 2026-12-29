@@ -168,6 +168,7 @@ function shellLinks(): ShellLink[] {
     { href: "/eventos", label: "Calendario completo", description: "Todos los eventos", group: "comunidad" },
     { href: "/prensa", label: "Archivo de prensa", description: "Notas sobre la comunidad", group: "comunidad" },
     { href: "/proyectos", label: "Proyectos", description: "Lo que construye la comunidad", group: "comunidad" },
+    { href: "/builder-de-la-semana", label: "Builder de la semana", description: "Postulación semanal en WhatsApp", group: "comunidad" },
     { href: "/red", label: "Red", description: "Ideas, módulos y proyectos", group: "comunidad" },
     { href: "/bolsa", label: "Bolsa de empleos", description: "Búsquedas y clasificados", group: "comunidad" },
     { href: "/blog", label: "Lectura", description: "Lo que la red está leyendo", group: "comunidad" },

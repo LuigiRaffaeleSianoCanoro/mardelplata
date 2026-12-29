@@ -13,6 +13,7 @@ export const destinations = [
       ["/eventos", "Eventos"],
       ["/?tab=comunidad", "Comunidad"],
       ["/proyectos", "Proyectos"],
+      ["/builder-de-la-semana", "Builder de la semana"],
       ["/red", "Red"],
       ["/red/ideas", "Ideas"],
       ["/red/modulos", "Módulos"],

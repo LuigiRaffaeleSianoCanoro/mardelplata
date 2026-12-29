@@ -262,6 +262,7 @@ mardelplata/
 | `/primer-trabajo/guia/cv` | Client | JSON bundle |
 | `/primer-trabajo/guia/linkedin` | Client | JSON bundle |
 | `/eventos` | Static + ISR (revalidate 5m) | Luma curado (`content/events`) + merge Supabase `events`; canonical de agenda |
+| `/builder-de-la-semana` | Dynamic (reloj ART) | Ediciones y ganadores tipados en `src/lib/builder-week/`. Sin Supabase. `?vista=ejemplo` solo en desarrollo local. |
 | `/invertir` | Static (RSC en AppShell) | JSON `content/nomad/city-stats.json` |
 | `/estudiar` | Static (RSC en AppShell) | JSON `content/nomad/institutions.json` |
 | `/vivir-en-mardelplata` | Static (RSC en AppShell) | JSON `content/nomad/living.json` + deep-link Roomix |
