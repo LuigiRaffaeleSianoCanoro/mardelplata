@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 40" role="img" aria-label="mardelplata.dev.ar">
+  <g fill="#0a0a0a">
+    <path
+      fill-rule="evenodd"
+      transform="translate(0, 4) scale(0.53125)"
+      d="M 2.60 47.60 C 4.00 46.40 6.00 46.80 7.60 48.00 C 9.20 49.20 10.60 50.40 12.60 50.80 C 18.20 49.60 22.80 46.40 26.20 42.00 C 30.20 36.80 31.60 31.20 32.20 26.00 C 33.00 18.00 38.00 12.60 44.60 12.40 C 48.20 12.30 50.80 13.40 52.60 14.80 C 54.20 14.00 56.20 13.40 57.80 14.00 C 59.60 14.80 59.60 17.80 57.80 18.80 C 55.40 20.20 52.40 20.80 49.80 22.60 C 46.60 26.40 46.00 31.60 47.80 36.60 C 49.60 41.40 49.40 46.00 48.00 48.60 C 51.00 49.60 54.20 50.80 56.80 52.60 C 58.80 53.30 58.40 55.00 56.60 55.00 L 14.60 55.00 C 9.60 55.00 5.40 52.60 3.00 49.80 C 2.40 49.11 2.20 48.20 2.60 47.60 Z M43.00 17.60 a2.20 2.20 0 1 0 4.40 0 a2.20 2.20 0 1 0 -4.40 0 Z"
+    />
+  </g>
+  <text
+    x="38"
+    y="26"
+    fill="#0a0a0a"
+    font-family="Inter, ui-sans-serif, system-ui, sans-serif"
+    font-size="15"
+    font-weight="600"
+    letter-spacing="-0.035em"
+  >
+    mardelplata
+  </text>
+  <text
+    x="136"
+    y="26"
+    fill="#6b6b6b"
+    font-family="ui-monospace, SFMono-Regular, monospace"
+    font-size="15"
+    letter-spacing="-0.04em"
+  >
+    .dev.ar
+  </text>
+</svg>

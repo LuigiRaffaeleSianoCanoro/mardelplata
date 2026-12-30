@@ -232,8 +232,8 @@ mardelplata/
 | `/` | Static + ISR (revalidate 5m) | Luma curado (`content/events`) + merge Supabase `events`, `profiles_public`, jobs |
 | `/reglamento` | Static | — |
 | `/codigo-de-conducta` | Static | Markdown `content/codigo-de-conducta/codigo-de-conducta.md` |
-| `/brand` | Static | — |
-| `/marketing-kit` | Static | — |
+| `/brand` | Static | Brand kit v3 (tokens `v3.css`, `Logo.tsx`); ver `docs/brand/BRAND.md` |
+| `/marketing-kit` | Static | Copy de difusión; complementa `/brand` |
 | `/prensa` | Static (RSC) | JSON `content/prensa/items.ts` + markdown `archives/` |
 | `/prensa/[id]` | SSG (`generateStaticParams`) | Ítem + archivo markdown por clipping |
 | `/miembro?code=:qr_code` | Client (Suspense) | Supabase: `profiles` por `qr_code` |
