@@ -61,22 +61,13 @@ export function KitPanel({ children, className }: { children: ReactNode; classNa
 export function KitCrossLinks() {
   return (
     <p className="mt-14 border-t border-border pt-8 text-[15px] text-muted-foreground">
-      <Link href="/marketing-kit" className="text-foreground underline underline-offset-2">
-        Marketing kit
-      </Link>
-      {" · "}
       <Link href="/brand" className="text-foreground underline underline-offset-2">
         Brand kit
       </Link>
       {" · "}
-      <a
-        href="https://github.com/LuigiRaffaeleSianoCanoro/mardelplata/blob/main/docs/brand/BRAND.md"
-        className="text-foreground underline underline-offset-2"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        docs/brand/BRAND.md
-      </a>
+      <Link href="/marketing-kit" className="text-foreground underline underline-offset-2">
+        Marketing kit
+      </Link>
     </p>
   );
 }

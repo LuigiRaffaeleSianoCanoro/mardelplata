@@ -76,7 +76,7 @@ export default function MarketingKitPage() {
             </a>
             . Medios citados en{" "}
             <Link href="/prensa" className="text-foreground underline underline-offset-2">
-              /prensa
+              archivo de prensa
             </Link>
             .
           </p>
@@ -244,8 +244,8 @@ Saludos,
 function ExportNote() {
   return (
     <p className="mb-6 text-[15px] text-muted-foreground">
-      Tamaño de referencia de la comunidad: {COMMUNITY_SIZE_LABEL} personas (dato interno aprobado en docs). No uses otros
-      números en piezas públicas sin confirmación.
+      Si mencionás cuánta gente hay en la comunidad, usá {COMMUNITY_SIZE_LABEL} personas. No inventes otras cifras sin
+      confirmación.
     </p>
   );
 }
