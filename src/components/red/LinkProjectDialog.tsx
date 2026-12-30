@@ -17,6 +17,7 @@ interface LinkProjectDialogProps {
   userId: string;
   alreadyLinkedProjectIds: string[];
   onLinked: (projectId: string, linkType: IdeaLinkType) => void;
+  inline?: boolean;
 }
 
 export default function LinkProjectDialog({
@@ -27,6 +28,7 @@ export default function LinkProjectDialog({
   userId,
   alreadyLinkedProjectIds,
   onLinked,
+  inline = false,
 }: LinkProjectDialogProps) {
   const [mounted, setMounted] = useState(false);
   const [projects, setProjects] = useState<ProjectCardData[]>([]);
@@ -68,7 +70,7 @@ export default function LinkProjectDialog({
       .filter((p) => !q || p.name.toLowerCase().includes(q) || p.slug.includes(q));
   }, [projects, query, alreadyLinkedProjectIds]);
 
-  if (!mounted || !open) return null;
+  if ((!inline && !mounted) || !open) return null;
 
   const handleSubmit = async () => {
     if (!selected || submitting) return;
@@ -81,10 +83,13 @@ export default function LinkProjectDialog({
     }
   };
 
-  return createPortal(
-    <div className="red-dialog-root">
-      <button type="button" onClick={onClose} aria-label="Cerrar" className="red-dialog-backdrop" />
-      <div className="red-dialog-panel" role="dialog" aria-modal="true" aria-label="Linkear proyecto">
+  const panel = (
+      <div
+        className={inline ? "red-inline-panel p-6 sm:p-8" : "red-dialog-panel"}
+        role={inline ? undefined : "dialog"}
+        aria-modal={inline ? undefined : true}
+        aria-label={inline ? undefined : "Linkear proyecto"}
+      >
         <div className="flex items-center justify-between mb-4">
           <div>
             <p className="font-mono text-[11px] tracking-[0.08em] uppercase text-muted-foreground mb-1">red · linkear</p>
@@ -184,6 +189,14 @@ export default function LinkProjectDialog({
           </button>
         </div>
       </div>
+  );
+
+  if (inline) return panel;
+
+  return createPortal(
+    <div className="red-dialog-root">
+      <button type="button" onClick={onClose} aria-label="Cerrar" className="red-dialog-backdrop" />
+      {panel}
     </div>,
     document.body,
   );

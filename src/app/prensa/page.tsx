@@ -38,12 +38,7 @@ export default function PrensaPage() {
   return (
     <PageFrame>
       <JsonLd schema={schemas} />
-      <PageHero
-        photo="mesa"
-        eyebrow="Archivo de prensa"
-        title="Lo que dicen los medios"
-        description="Buscá una nota sobre la comunidad por título, tema o medio. Cuando hay una copia de respaldo, la marcamos con la etiqueta Archivo."
-      />
+      <PageHero photo="mesa" eyebrow="Archivo de prensa" title="Lo que dicen los medios" />
 
       <PageSection title="Notas por tema">
         <Archive

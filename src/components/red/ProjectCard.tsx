@@ -10,6 +10,24 @@ interface ProjectCardProps {
   onOpen?: (slug: string) => void;
 }
 
+export function ProjectCardSkeleton() {
+  return (
+    <div className="flex min-w-0 flex-col rounded-xl border bg-card p-5 animate-pulse" aria-hidden>
+      <div className="mb-4 h-3 w-16 rounded bg-muted" />
+      <div className="mb-2 h-6 w-[75%] rounded bg-muted" />
+      <div className="mb-5 space-y-2">
+        <div className="h-3 w-full rounded bg-muted/80" />
+        <div className="h-3 w-[90%] rounded bg-muted/80" />
+        <div className="h-3 w-[60%] rounded bg-muted/80" />
+      </div>
+      <div className="mt-auto flex gap-3 border-t pt-2">
+        <div className="h-3 w-10 rounded bg-muted" />
+        <div className="h-3 w-10 rounded bg-muted" />
+      </div>
+    </div>
+  );
+}
+
 export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
   return (
     <article className="relative flex min-w-0 flex-col rounded-xl border bg-card p-5 hover:border-oxido focus-within:ring-2 focus-within:ring-ring">

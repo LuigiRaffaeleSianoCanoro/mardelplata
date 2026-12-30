@@ -2203,6 +2203,11 @@ html.lenis, html.lenis body { height: auto; }
   border-radius: 3px;
 }
 
+.red-inline-panel {
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
 .red-input {
   width: 100%;
   padding: 0.6rem 0.85rem;
@@ -9036,6 +9041,13 @@ a.shell-card:hover {
   padding: 0;
   cursor: pointer;
   color: inherit;
+  width: 100%;
+}
+.classified-card-open-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
 }
 .classified-card-body:focus-visible {
   outline: 2px solid rgba(168, 85, 247, 0.5);

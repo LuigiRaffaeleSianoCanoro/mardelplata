@@ -338,7 +338,22 @@ export default function ProjectSheet({ slug, onClose }: ProjectSheetProps) {
           <OverviewTab project={project} contributors={contributors} linkedIdeas={linkedIdeas} />
         )}
         {project && tab === "construyendo" && <ContributorsTab contributors={contributors} />}
-        {project && tab === "modulos" && (
+        {project && tab === "modulos" && importModuleOpen ? (
+          <ImportModuleDialog
+            inline
+            open
+            onClose={() => setImportModuleOpen(false)}
+            projectId={project.id}
+            projectName={project.name}
+            userId={userId}
+            alreadyUsedModuleIds={moduleUsages.map((u) => u.module.id)}
+            onImported={async () => {
+              const fresh = await listModuleUsagesByProject(project.id);
+              setModuleUsages(fresh);
+            }}
+          />
+        ) : null}
+        {project && tab === "modulos" && !importModuleOpen && (
           <ModulesTab
             usages={moduleUsages}
             canEdit={membership.is_contributor}
@@ -350,7 +365,17 @@ export default function ProjectSheet({ slug, onClose }: ProjectSheetProps) {
           />
         )}
         {project && tab === "ideas" && <IdeasTab linkedIdeas={linkedIdeas} />}
-        {project && tab === "cambios" && (
+        {project && tab === "cambios" && newChangeOpen ? (
+          <NewChangeDialog
+            inline
+            open
+            onClose={() => setNewChangeOpen(false)}
+            projectId={project.id}
+            authorId={userId}
+            onCreated={handleChangeAdded}
+          />
+        ) : null}
+        {project && tab === "cambios" && !newChangeOpen && (
           <ChangesTab
             changes={changes}
             canAdd={membership.is_contributor}
@@ -368,30 +393,6 @@ export default function ProjectSheet({ slug, onClose }: ProjectSheetProps) {
         )}
       </BottomSheet>
 
-      {project && (
-        <NewChangeDialog
-          open={newChangeOpen}
-          onClose={() => setNewChangeOpen(false)}
-          projectId={project.id}
-          authorId={userId}
-          onCreated={handleChangeAdded}
-        />
-      )}
-
-      {project && (
-        <ImportModuleDialog
-          open={importModuleOpen}
-          onClose={() => setImportModuleOpen(false)}
-          projectId={project.id}
-          projectName={project.name}
-          userId={userId}
-          alreadyUsedModuleIds={moduleUsages.map((u) => u.module.id)}
-          onImported={async () => {
-            const fresh = await listModuleUsagesByProject(project.id);
-            setModuleUsages(fresh);
-          }}
-        />
-      )}
     </>
   );
 }

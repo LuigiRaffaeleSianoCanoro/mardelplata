@@ -14,6 +14,7 @@ interface ImportModuleDialogProps {
   userId: string;
   alreadyUsedModuleIds: string[];
   onImported: () => void;
+  inline?: boolean;
 }
 
 export default function ImportModuleDialog({
@@ -24,6 +25,7 @@ export default function ImportModuleDialog({
   userId,
   alreadyUsedModuleIds,
   onImported,
+  inline = false,
 }: ImportModuleDialogProps) {
   const [mounted, setMounted] = useState(false);
   const [modules, setModules] = useState<ModuleCardData[]>([]);
@@ -65,7 +67,7 @@ export default function ImportModuleDialog({
       .filter((m) => !q || m.name.toLowerCase().includes(q) || m.slug.includes(q));
   }, [modules, query, alreadyUsedModuleIds]);
 
-  if (!mounted || !open) return null;
+  if ((!inline && !mounted) || !open) return null;
 
   const handleSubmit = async () => {
     if (!selected || submitting) return;
@@ -83,10 +85,13 @@ export default function ImportModuleDialog({
     }
   };
 
-  return createPortal(
-    <div className="red-dialog-root">
-      <button type="button" onClick={onClose} aria-label="Cerrar" className="red-dialog-backdrop" />
-      <div className="red-dialog-panel" role="dialog" aria-modal="true" aria-label="Importar módulo">
+  const panel = (
+      <div
+        className={inline ? "red-inline-panel p-6 sm:p-8" : "red-dialog-panel"}
+        role={inline ? undefined : "dialog"}
+        aria-modal={inline ? undefined : true}
+        aria-label={inline ? undefined : "Importar módulo"}
+      >
         <div className="flex items-center justify-between mb-4">
           <div>
             <p className="font-mono text-[11px] tracking-[0.08em] uppercase text-muted-foreground mb-1">red · importar</p>
@@ -175,6 +180,14 @@ export default function ImportModuleDialog({
           </button>
         </div>
       </div>
+  );
+
+  if (inline) return panel;
+
+  return createPortal(
+    <div className="red-dialog-root">
+      <button type="button" onClick={onClose} aria-label="Cerrar" className="red-dialog-backdrop" />
+      {panel}
     </div>,
     document.body,
   );

@@ -35,7 +35,7 @@ const Toaster = ({ theme = "dark", ...props }: ToasterProps) => {
       }
       toastOptions={{
         classNames: {
-          toast: "font-sans border-l-2 !border-l-[var(--oxido)]",
+          toast: "font-sans border border-border-strong",
           description: "!text-muted-foreground font-mono !text-[11px]",
         },
       }}

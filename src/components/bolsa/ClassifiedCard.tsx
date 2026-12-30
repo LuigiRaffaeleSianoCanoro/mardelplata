@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronRight } from "lucide-react";
 import type { ClassifiedListing } from "@/lib/types/classifieds";
 import { CLASSIFIED_NEW_DAYS } from "@/lib/types/classifieds";
 
@@ -41,32 +42,23 @@ export default function ClassifiedCard({
     (Date.now() - created.getTime()) / (1000 * 60 * 60 * 24) <= CLASSIFIED_NEW_DAYS;
 
   return (
-    <article className="shell-card classified-card">
-      <button
-        type="button"
-        onClick={onOpen}
-        className="classified-card-body"
-      >
-        <div className="flex items-start justify-between gap-1 mb-1">
-          <span className="classified-card-kind">
-            {listing.kind === "job" ? "Trabajo" : "Freelance"}
-          </span>
-          {isNew && (
-            <span className="classified-card-new">
-              Nuevo
-            </span>
-          )}
+    <article className="shell-card classified-card transition-colors hover-device:hover:border-border-strong">
+      <button type="button" onClick={onOpen} className="classified-card-body classified-card-open">
+        <div className="classified-card-open-main">
+          <div className="min-w-0 flex-1">
+            <div className="mb-1 flex items-start justify-between gap-1">
+              <span className="classified-card-kind">{listing.kind === "job" ? "Trabajo" : "Freelance"}</span>
+              {isNew ? <span className="classified-card-new">Nuevo</span> : null}
+            </div>
+            <h3 className="classified-card-title">{listing.title}</h3>
+            <p className="classified-card-desc">{previewText(listing.description, 140)}</p>
+            <p className="classified-card-author">
+              <span className="classified-card-author-prefix">Por </span>
+              {authorLabel(listing)}
+            </p>
+          </div>
+          <ChevronRight className="mt-1 size-4 shrink-0 text-muted-foreground" strokeWidth={1.75} aria-hidden />
         </div>
-        <h3 className="classified-card-title">
-          {listing.title}
-        </h3>
-        <p className="classified-card-desc">
-          {previewText(listing.description, 140)}
-        </p>
-        <p className="classified-card-author">
-          <span className="classified-card-author-prefix">Por </span>
-          {authorLabel(listing)}
-        </p>
       </button>
 
       {listing.tags && listing.tags.length > 0 && (
