@@ -57,6 +57,7 @@ const STATIC_ROUTES: StaticRoute[] = [
   { path: "/marketplace/startups", changeFrequency: "weekly", priority: 0.6 },
   { path: "/marketplace/pedidos", changeFrequency: "weekly", priority: 0.6 },
   { path: "/proyectos", changeFrequency: "weekly", priority: 0.7 },
+  { path: "/builder-de-la-semana", changeFrequency: "weekly", priority: 0.8 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.6 },
   { path: "/prensa", changeFrequency: "monthly", priority: 0.5 },
   { path: "/primer-trabajo", changeFrequency: "monthly", priority: 0.7 },
